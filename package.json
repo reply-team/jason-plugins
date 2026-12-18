@@ -1,0 +1,14 @@
+{
+  "name": "jason-plugins",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The catalog of plugins for Jason, the open-source AI SDR by Reply.io.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build-catalog.mjs",
+    "test": "node --test \"test/*.test.js\"",
+    "serve": "python3 -m http.server --directory site 8080"
+  }
+}

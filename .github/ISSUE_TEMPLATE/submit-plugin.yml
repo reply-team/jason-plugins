@@ -1,0 +1,61 @@
+name: Submit a plugin
+description: List a new community plugin in the Jason plugin catalog.
+title: "Submit: "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A check runs on the exact commit and answers in this issue. A maintainer then reads the package and approves it.
+        The catalog checks listings, not plugin security: you stay responsible for your code, documentation and license.
+  - type: input
+    id: repository
+    attributes:
+      label: Repository
+      description: The public GitHub repository of the plugin.
+      placeholder: https://github.com/yourname/jason-plugin-example
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Package path
+      description: The folder that holds plugin.yaml, when it is not the repository root. Leave empty for the root.
+      placeholder: plugins/example
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+      description: The full commit id to list. Leave empty for the newest commit of the default branch.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Outreach
+        - Channels
+        - Audience
+        - CRM
+        - Notifications
+        - Data & automation
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags
+      description: One to three lower-case tags, separated by commas.
+      placeholder: email, sequences
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you submit
+      options:
+        - label: The repository has a LICENSE, and I have the right to publish this code under it.
+          required: true
+        - label: The package holds no secret, and its manifest asks only for what the plugin needs.
+          required: true
+        - label: The README says what the plugin does, what it asks for and how to install it.
+          required: true

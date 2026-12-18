@@ -1,0 +1,50 @@
+{
+ "schemaVersion": 2,
+ "id": "attio",
+ "name": "Attio",
+ "description": "Mirrors Jason's contacts and conversation outcomes into an Attio list, one record per person.",
+ "author": "reply-team",
+ "version": null,
+ "kind": "subscriber",
+ "sourceType": "official",
+ "availability": "coming-soon",
+ "category": "CRM",
+ "tags": [
+  "crm"
+ ],
+ "repo": null,
+ "path": null,
+ "commit": null,
+ "digest": null,
+ "contracts": null,
+ "operations": [],
+ "capabilities": null,
+ "installCommand": null,
+ "license": null,
+ "stars": null,
+ "addedAt": null,
+ "repositoryUpdatedAt": null,
+ "verificationStatus": null,
+ "url": null,
+ "icon": "assets/icons/attio.svg",
+ "screenshots": [
+  {
+   "src": "assets/shots/attio-1.jpg",
+   "caption": "Outcomes mirrored into a list"
+  }
+ ],
+ "homepage": null,
+ "install": null,
+ "grantCommands": [],
+ "aiPrompt": null,
+ "execRequirements": [],
+ "binding": null,
+ "readmeHtml": null,
+ "changelogHtml": null,
+ "related": [
+  "hubspot",
+  "pipedrive",
+  "salesforce",
+  "journal-forwarder"
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "schemaVersion": 2,
+ "id": "lemlist",
+ "name": "lemlist",
+ "description": "Enrolls people into lemlist campaigns and reads their replies, with LinkedIn invitations where the seat allows them.",
+ "author": "reply-team",
+ "version": null,
+ "kind": "provider",
+ "sourceType": "official",
+ "availability": "coming-soon",
+ "category": "Outreach",
+ "tags": [
+  "email",
+  "linkedin",
+  "sequences"
+ ],
+ "repo": null,
+ "path": null,
+ "commit": null,
+ "digest": null,
+ "contracts": null,
+ "operations": [],
+ "capabilities": null,
+ "installCommand": null,
+ "license": null,
+ "stars": null,
+ "addedAt": null,
+ "repositoryUpdatedAt": null,
+ "verificationStatus": null,
+ "url": null,
+ "icon": "assets/icons/lemlist.svg",
+ "screenshots": [
+  {
+   "src": "assets/shots/lemlist-1.jpg",
+   "caption": "A campaign's steps, email and LinkedIn"
+  }
+ ],
+ "homepage": null,
+ "install": null,
+ "grantCommands": [],
+ "aiPrompt": null,
+ "execRequirements": [],
+ "binding": null,
+ "readmeHtml": null,
+ "changelogHtml": null,
+ "related": [
+  "reply",
+  "instantly",
+  "smartlead",
+  "gmail"
+ ]
+}

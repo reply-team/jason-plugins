@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jason plugins — plugins for Jason, the open-source AI SDR</title>
+  <meta name="description" content="Providers, notification channels and subscribers for Jason, the open-source AI SDR: the ones the Reply team publishes, and the ones it plans.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Jason plugins">
+  <meta property="og:title" content="Plugins for Jason">
+  <meta property="og:description" content="Providers, notification channels and subscribers for Jason, the open-source AI SDR: the ones the Reply team publishes, and the ones it plans.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/catalog.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="./">
+        <img src="assets/favicon.svg" alt="Reply" width="24" height="24">
+        <span>Jason plugins</span>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./" aria-current="page">Plugins</a>
+        <a href="install.html">Install</a>
+        <a class="site-nav__ext" href="https://github.com/reply-team/jason-ai/blob/main/docs/plugins.md" data-link="links.authoring">Docs</a>
+        <a href="https://github.com/reply-team/jason-plugins" data-link="marketplace">GitHub</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="publish.html">Build &amp; publish</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div>
+          <h1 id="hero-title">Plugins for Jason</h1>
+          <p class="hero__lede">Providers, notification channels and subscribers for Jason, the open-source AI SDR: the ones the Reply team publishes, and the ones it plans.</p>
+          <p class="hero__counts" id="counts"></p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#browse">Browse plugins</a>
+            <a class="btn btn--secondary" href="install.html">How install works</a>
+          </div>
+        </div>
+        <figure class="term" aria-label="Example, shortened: find a plugin and install it from the terminal">
+          <div class="term__bar"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term__title">jason</span></div>
+          <pre><code><span class="t-p">$</span> jason plugin search telegram --human
+<span class="t-o">  telegram  Telegram  notification, ready  (chat, mobile)</span>
+<span class="t-p">$</span> jason plugin install telegram --human
+<span class="t-o">Placed telegram 1.0.0 in /home/you/.jason/plugins/telegram.</span></code></pre>
+        </figure>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div id="store">
+        <section class="block" id="featured" aria-labelledby="featured-title" hidden>
+          <div class="block__head">
+            <h2 class="block__title" id="featured-title">Featured</h2>
+          </div>
+          <ul class="grid" role="list" id="featured-large"></ul>
+          <ul class="grid" role="list" id="featured-more"></ul>
+        </section>
+
+        <section class="block" id="recent" aria-labelledby="recent-title" hidden>
+          <div class="block__head">
+            <h2 class="block__title" id="recent-title">New and updated</h2>
+          </div>
+          <ul class="chiprow" role="list" id="recent-list"></ul>
+        </section>
+
+        <section class="block" id="cats" aria-labelledby="cats-title" hidden>
+          <div class="block__head">
+            <h2 class="block__title" id="cats-title">Browse by category</h2>
+          </div>
+          <ul class="cats" role="list" id="cat-list"></ul>
+        </section>
+      </div>
+
+      <section class="block" id="browse" aria-labelledby="list-title">
+        <div class="block__head">
+          <h2 class="block__title" id="list-title">All plugins</h2>
+        </div>
+
+        <div class="controls" role="search" aria-label="Search and filters">
+          <div class="controls__row">
+            <div class="search">
+              <svg class="icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+              <label class="sr-only" for="q">Search plugins</label>
+              <input id="q" type="search" placeholder="Search plugins" autocomplete="off" spellcheck="false" aria-describedby="q-help">
+              <kbd class="search__hint" id="q-hint" aria-hidden="true">Ctrl K</kbd>
+              <span class="sr-only" id="q-help">Plain words, or kind:provider, tag:crm, @author, op:message.send. Press Control K or Command K to focus.</span>
+            </div>
+
+            <div class="filter" role="group" aria-label="Kind" data-filter="kind">
+              <span class="filter__label" aria-hidden="true">Kind</span>
+              <button type="button" class="pill" data-value="" aria-pressed="true">All</button>
+              <button type="button" class="pill" data-value="provider" aria-pressed="false">Provider</button>
+              <button type="button" class="pill" data-value="notification" aria-pressed="false">Notification</button>
+              <button type="button" class="pill" data-value="subscriber" aria-pressed="false">Subscriber</button>
+            </div>
+
+            <div class="filter" role="group" aria-label="Source" data-filter="source">
+              <span class="filter__label" aria-hidden="true">Source</span>
+              <button type="button" class="pill" data-value="" aria-pressed="true">All</button>
+              <button type="button" class="pill" data-value="official" aria-pressed="false">Official</button>
+              <button type="button" class="pill" data-value="community" aria-pressed="false">Community</button>
+            </div>
+
+            <label class="sort">
+              <span class="filter__label">Sort</span>
+              <select id="sort">
+                <option value="added">Recently added</option>
+                <option value="updated">Recently updated</option>
+                <option value="az">A–Z</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="controls__row controls__row--chips">
+            <div class="filter" role="group" aria-label="Category" data-filter="category" id="categories">
+              <button type="button" class="pill" data-value="" aria-pressed="true">All</button>
+            </div>
+            <div class="controls__end">
+              <p class="result-count" id="count" aria-live="polite" aria-atomic="true"></p>
+              <div class="seg" role="group" aria-label="View" id="view">
+                <button type="button" data-view="grid" aria-pressed="true">
+                  <svg class="icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 2.5h4.5v4.5h-4.5zM9 2.5h4.5v4.5H9zM2.5 9h4.5v4.5h-4.5zM9 9h4.5v4.5H9z"/></svg>Grid
+                </button>
+                <button type="button" data-view="list" aria-pressed="false">
+                  <svg class="icon" width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11"/></svg>List
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="grid" role="list" id="list"></ul>
+        <div class="empty" id="empty" hidden>
+          <h3>No plugins found</h3>
+          <p>Nothing in the catalog matches this search and these filters.</p>
+          <button type="button" class="btn btn--secondary btn--sm" id="clear">Clear filters</button>
+        </div>
+        <noscript><p class="empty">The catalog needs JavaScript to read <a href="catalog.json">catalog.json</a>.</p></noscript>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__row">
+      <p>Jason plugins · MIT</p>
+      <ul role="list">
+        <li><a href="./">Catalog</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="publish.html">Build &amp; publish</a></li>
+        <li><a href="catalog.json">catalog.json</a></li>
+        <li><a href="llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/reply-team/jason-plugins" data-link="marketplace">GitHub</a></li>
+        <li><a href="https://github.com/reply-team/jason-ai">Jason by Reply.io</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

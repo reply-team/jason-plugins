@@ -1,0 +1,86 @@
+# A maintainer approves a checked submission by commenting `/approve <commit>` with the full commit id they read.
+# This workflow asks GitHub whether the commenter has write access to this repository, checks the package the issue
+# names once more AT THAT COMMIT, and opens a pull request that lists exactly that commit in registry.json. No
+# comment's content is read for the entry: the commit is the one the maintainer typed, the rest is the issue's form.
+# On a removal issue the maintainer types `/approve <plugin id>`: the id must be the one the issue names, the issue's
+# author must still own the repository the catalog lists for it (the owner GitHub names, or a public member of that
+# organisation), and the pull request takes the entry out.
+name: Approve submission
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  approve:
+    # A first filter only; scripts/approve-submission.mjs asks the API for the commenter's permission.
+    if: >-
+      (contains(github.event.issue.labels.*.name, 'submission') || contains(github.event.issue.labels.*.name, 'removal')) && !github.event.issue.pull_request &&
+      startsWith(github.event.comment.body, '/approve ') &&
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association)
+    concurrency:
+      group: approve-submission-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Check what the maintainer typed and write registry.json
+        id: entry
+        run: |
+          set +e
+          node scripts/approve-submission.mjs --out comment.md --pr-body pr-body.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          COMMENTER: ${{ github.event.comment.user.login }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE: ${{ github.event.issue.number }}
+          ASKER: ${{ github.event.issue.user.login }}
+          REMOVAL: ${{ contains(github.event.issue.labels.*.name, 'removal') }}
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Say why the approval was refused
+        if: steps.entry.outputs.code != '0'
+        run: |
+          gh issue comment "$ISSUE" --body-file comment.md
+          exit 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+      # GITHUB_TOKEN may not create pull requests in this organisation, so the listing branch is pushed and its pull
+      # request opened with the CI GitHub App's token, narrowed to this repository's contents and pull requests. A push
+      # made with that token also starts test.yml on the pull request, which a push with GITHUB_TOKEN would not.
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2.2.2
+        id: app-token
+        with:
+          app-id: ${{ vars.CI_APP_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open the pull request
+        run: |
+          branch="listing/$ID-$ISSUE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add registry.json
+          git commit -m "$TITLE"
+          git push --force "https://x-access-token:${APP_TOKEN}@github.com/${GH_REPO}.git" "$branch"
+          GH_TOKEN="$APP_TOKEN" gh pr create --base main --head "$branch" --title "$TITLE" --body-file pr-body.md \
+            || GH_TOKEN="$APP_TOKEN" gh pr edit "$branch" --body-file pr-body.md
+          gh issue comment "$ISSUE" --body-file comment.md
+          gh issue edit "$ISSUE" --add-label approved || true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          ID: ${{ steps.entry.outputs.id }}
+          TITLE: ${{ steps.entry.outputs.title }}

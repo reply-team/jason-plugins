@@ -1,0 +1,56 @@
+{
+ "schemaVersion": 2,
+ "id": "n8n",
+ "name": "n8n",
+ "description": "Triggers an n8n workflow for each journal line you grant it, on a local n8n or a host you name.",
+ "author": "reply-team",
+ "version": null,
+ "kind": "subscriber",
+ "sourceType": "official",
+ "availability": "coming-soon",
+ "category": "Data & automation",
+ "tags": [
+  "automation",
+  "webhook",
+  "self-hosted"
+ ],
+ "repo": null,
+ "path": null,
+ "commit": null,
+ "digest": null,
+ "contracts": null,
+ "operations": [],
+ "capabilities": null,
+ "installCommand": null,
+ "license": null,
+ "stars": null,
+ "addedAt": null,
+ "repositoryUpdatedAt": null,
+ "verificationStatus": null,
+ "url": null,
+ "icon": "assets/icons/n8n.svg",
+ "screenshots": [
+  {
+   "src": "assets/shots/n8n-1.jpg",
+   "caption": "A workflow started by a journal line"
+  },
+  {
+   "src": "assets/shots/n8n-2.jpg",
+   "caption": "Every line it handled"
+  }
+ ],
+ "homepage": null,
+ "install": null,
+ "grantCommands": [],
+ "aiPrompt": null,
+ "execRequirements": [],
+ "binding": null,
+ "readmeHtml": null,
+ "changelogHtml": null,
+ "related": [
+  "journal-forwarder",
+  "bigquery",
+  "google-sheets",
+  "notion"
+ ]
+}

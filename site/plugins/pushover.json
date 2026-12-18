@@ -1,0 +1,51 @@
+{
+ "schemaVersion": 2,
+ "id": "pushover",
+ "name": "Pushover",
+ "description": "Delivers Jason's pointer as a Pushover notification to your phone or watch.",
+ "author": "reply-team",
+ "version": null,
+ "kind": "notification",
+ "sourceType": "official",
+ "availability": "coming-soon",
+ "category": "Notifications",
+ "tags": [
+  "push",
+  "mobile"
+ ],
+ "repo": null,
+ "path": null,
+ "commit": null,
+ "digest": null,
+ "contracts": null,
+ "operations": [],
+ "capabilities": null,
+ "installCommand": null,
+ "license": null,
+ "stars": null,
+ "addedAt": null,
+ "repositoryUpdatedAt": null,
+ "verificationStatus": null,
+ "url": null,
+ "icon": "assets/icons/pushover.svg",
+ "screenshots": [
+  {
+   "src": "assets/shots/pushover-1.jpg",
+   "caption": "Jason's pointer on your wrist"
+  }
+ ],
+ "homepage": null,
+ "install": null,
+ "grantCommands": [],
+ "aiPrompt": null,
+ "execRequirements": [],
+ "binding": null,
+ "readmeHtml": null,
+ "changelogHtml": null,
+ "related": [
+  "ntfy",
+  "telegram",
+  "slack",
+  "discord"
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "schemaVersion": 2,
+ "id": "twilio-sms",
+ "name": "Twilio SMS",
+ "description": "Text messages through a Twilio number, with delivery status and STOP replies recorded as opt-outs.",
+ "author": "reply-team",
+ "version": null,
+ "kind": "provider",
+ "sourceType": "official",
+ "availability": "coming-soon",
+ "category": "Channels",
+ "tags": [
+  "sms"
+ ],
+ "repo": null,
+ "path": null,
+ "commit": null,
+ "digest": null,
+ "contracts": null,
+ "operations": [],
+ "capabilities": null,
+ "installCommand": null,
+ "license": null,
+ "stars": null,
+ "addedAt": null,
+ "repositoryUpdatedAt": null,
+ "verificationStatus": null,
+ "url": null,
+ "icon": "assets/icons/twilio-sms.svg",
+ "screenshots": [
+  {
+   "src": "assets/shots/twilio-sms-1.jpg",
+   "caption": "A text message and its delivery status"
+  }
+ ],
+ "homepage": null,
+ "install": null,
+ "grantCommands": [],
+ "aiPrompt": null,
+ "execRequirements": [],
+ "binding": null,
+ "readmeHtml": null,
+ "changelogHtml": null,
+ "related": [
+  "gmail",
+  "heyreach",
+  "outlook",
+  "whatsapp-cloud"
+ ]
+}

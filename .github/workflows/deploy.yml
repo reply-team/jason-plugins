@@ -1,0 +1,55 @@
+# Builds the catalog and publishes site/ to GitHub Pages: on every push to main, once a day (stars, last push), and by hand.
+# It runs only when the repository variable DEPLOY_PAGES is "true", so a repository without Pages stays quiet.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+# The build reads third-party packages and holds read rights only; publishing rights belong to the deploy job.
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: vars.DEPLOY_PAGES == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - run: node --test "test/*.test.js"
+      # The site's address is the builder's own. The repository variable CATALOG_BASE_URL names another; unset, its
+      # empty value is dropped so the builder's address is written.
+      - name: Build the catalog
+        run: |
+          [ -n "$CATALOG_BASE_URL" ] || unset CATALOG_BASE_URL
+          node scripts/build-catalog.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CATALOG_BASE_URL: ${{ vars.CATALOG_BASE_URL }}
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # deploy-pages reads this run's artifact list (actions: read) and publishes it (pages, id-token).
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

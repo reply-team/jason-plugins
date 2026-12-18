@@ -1,0 +1,51 @@
+{
+ "schemaVersion": 2,
+ "id": "google-sheets",
+ "name": "Google Sheets",
+ "description": "Adds one row per journal line you grant it to a Google Sheet: a running log of sends, replies and outcomes.",
+ "author": "reply-team",
+ "version": null,
+ "kind": "subscriber",
+ "sourceType": "official",
+ "availability": "coming-soon",
+ "category": "Data & automation",
+ "tags": [
+  "spreadsheet",
+  "reporting"
+ ],
+ "repo": null,
+ "path": null,
+ "commit": null,
+ "digest": null,
+ "contracts": null,
+ "operations": [],
+ "capabilities": null,
+ "installCommand": null,
+ "license": null,
+ "stars": null,
+ "addedAt": null,
+ "repositoryUpdatedAt": null,
+ "verificationStatus": null,
+ "url": null,
+ "icon": "assets/icons/google-sheets.svg",
+ "screenshots": [
+  {
+   "src": "assets/shots/google-sheets-1.jpg",
+   "caption": "One row per journal line"
+  }
+ ],
+ "homepage": null,
+ "install": null,
+ "grantCommands": [],
+ "aiPrompt": null,
+ "execRequirements": [],
+ "binding": null,
+ "readmeHtml": null,
+ "changelogHtml": null,
+ "related": [
+  "bigquery",
+  "notion",
+  "journal-forwarder",
+  "n8n"
+ ]
+}

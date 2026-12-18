@@ -1,0 +1,62 @@
+# Jason plugins
+
+> The public catalog of plugins for Jason (https://github.com/reply-team/jason-ai), the open-source AI SDR by Reply.io. A plugin is a JavaScript package that performs Jason's canonical operations against a vendor tool, delivers notifications, or receives journal lines. This catalog lists 30 plugins: 5 ready and 25 coming soon.
+
+## Machine-readable catalog
+
+- [catalog.json](https://plugins.jasonharness.ai/catalog.json): every plugin, schema version 2. Fields: id, name, description, author, version, kind (provider, notification, subscriber), sourceType (official, community), availability (installable, coming-soon), category, tags, repo, path, commit, digest, contracts, operations, capabilities, installCommand, license, stars, addedAt, repositoryUpdatedAt, verificationStatus, url, icon, screenshots.
+- https://plugins.jasonharness.ai/plugins/<id>.json: one plugin, with its README as HTML, the install steps, and the grant commands generated from its capabilities.
+
+## Finding and installing a plugin
+
+- `jason plugin search [<words>]` lists the catalog, every entry with no words, and with words the entries they match; the words are matched on the person's machine and never sent. `jason plugin info <id>` shows one entry and its state.
+- `jason plugin install <id>` places a ready plugin of the Reply team's that the Jason release being run publishes, and checks its content digest. Any other id is refused, and the refusal points at `jason plugin info <id>`.
+- An entry with "availability": "coming-soon" cannot be installed: it is a plugin the Reply team plans and has not written, with no package, version, digest or install command. Say so; do not offer to install it.
+- No command in this release installs a plugin that someone else wrote. It is not ours: show the person what it asks for and who wrote it, and place it by hand (copy the package at the pinned commit to ~/.jason/plugins/<id>, then `jason plugin reload --reason "installed <id>"`) only after the person has read the package and said yes.
+- A new plugin is given nothing. Show the person the capabilities it requests, and run `jason plugin grant` only for what they confirm.
+- Check an installed copy against the catalog: `jason plugin list` reports the package digest.
+
+## Trust
+
+- The plugins of the Reply team ("sourceType": "official") are ours. A plugin by an outside author is third-party code and is not ours: after the check passes, a maintainer reads the package at the exact commit the check names and lists only that commit. That is not a security audit; read what it asks for before you grant it.
+
+## Writing and submitting a plugin
+
+- `jason plugin new <id> [--kind provider|notification|subscriber]` writes a skeleton that passes the check, `jason plugin validate <dir>` checks a package folder as a reload would and loads nothing, and `jason plugin submit <dir>` validates, then opens the catalog's submit form, or its update form when the catalog already lists that id from that repository. It sends nothing.
+- [Author's guide](https://github.com/reply-team/jason-ai/blob/main/docs/plugins.md)
+- [Install and manage plugins](https://plugins.jasonharness.ai/install.html)
+- [Build and publish](https://plugins.jasonharness.ai/publish.html)
+- [Submit a plugin](https://github.com/reply-team/jason-plugins/issues/new?template=submit-plugin.yml)
+
+## Plugins
+
+- [Apollo](https://plugins.jasonharness.ai/plugin.html?id=apollo) (apollo, provider, coming soon): Builds an audience from Apollo's people search: preview the count, run the search, land the people in Jason.
+- [Attio](https://plugins.jasonharness.ai/plugin.html?id=attio) (attio, subscriber, coming soon): Mirrors Jason's contacts and conversation outcomes into an Attio list, one record per person.
+- [BigQuery](https://plugins.jasonharness.ai/plugin.html?id=bigquery) (bigquery, subscriber, coming soon): Streams journal lines into a BigQuery table through the bq CLI, which keeps the Google sign-in.
+- [Clay](https://plugins.jasonharness.ai/plugin.html?id=clay) (clay, provider, coming soon): Pulls an audience out of a Clay table and writes enriched fields back to the contact.
+- [Discord](https://plugins.jasonharness.ai/plugin.html?id=discord) (discord, notification, coming soon): Delivers Jason's pointer to a Discord channel through a webhook you create.
+- [Gmail](https://plugins.jasonharness.ai/plugin.html?id=gmail) (gmail, provider, coming soon): One-to-one email from a Gmail or Google Workspace mailbox: send, follow up in the same thread, read and answer replies.
+- [Google Sheets](https://plugins.jasonharness.ai/plugin.html?id=google-sheets) (google-sheets, subscriber, coming soon): Adds one row per journal line you grant it to a Google Sheet: a running log of sends, replies and outcomes.
+- [HeyReach](https://plugins.jasonharness.ai/plugin.html?id=heyreach) (heyreach, provider, coming soon): LinkedIn invitations, messages and conversations sent from HeyReach sender accounts.
+- [HubSpot](https://plugins.jasonharness.ai/plugin.html?id=hubspot) (hubspot, subscriber, coming soon): Writes what Jason did to the HubSpot timeline: contacts created, messages sent, replies and their classification, bounces and opt-outs.
+- [Hunter](https://plugins.jasonharness.ai/plugin.html?id=hunter) (hunter, provider, coming soon): Finds the people at a list of company domains with Hunter's domain search and lands them as an audience.
+- [Instantly](https://plugins.jasonharness.ai/plugin.html?id=instantly) (instantly, provider, coming soon): Campaigns, lead lists and the unified inbox of an Instantly workspace as Jason's canonical operations.
+- [Journal forwarder](https://plugins.jasonharness.ai/plugin.html?id=journal-forwarder) (journal-forwarder, subscriber, official): Pushes each journal line of a kind it was granted, as JSON, to one URL the person names, a file in a directory they grant, or both - the smallest complete subscriber.
+- [lemlist](https://plugins.jasonharness.ai/plugin.html?id=lemlist) (lemlist, provider, coming soon): Enrolls people into lemlist campaigns and reads their replies, with LinkedIn invitations where the seat allows them.
+- [Matrix](https://plugins.jasonharness.ai/plugin.html?id=matrix) (matrix, notification, coming soon): Delivers Jason's pointer to a Matrix room on matrix.org or a homeserver you grant.
+- [n8n](https://plugins.jasonharness.ai/plugin.html?id=n8n) (n8n, subscriber, coming soon): Triggers an n8n workflow for each journal line you grant it, on a local n8n or a host you name.
+- [Notion](https://plugins.jasonharness.ai/plugin.html?id=notion) (notion, subscriber, coming soon): Keeps a Notion database of positive replies and booked conversations, one page per person.
+- [ntfy](https://plugins.jasonharness.ai/plugin.html?id=ntfy) (ntfy, notification, official): Delivers Jason's notifications to an ntfy topic - the pointer the runtime composes, and nothing else.
+- [Outlook](https://plugins.jasonharness.ai/plugin.html?id=outlook) (outlook, provider, coming soon): One-to-one email from a Microsoft 365 mailbox through Microsoft Graph, with replies read from the same thread.
+- [People Data Labs](https://plugins.jasonharness.ai/plugin.html?id=people-data-labs) (people-data-labs, provider, coming soon): Audience search over the People Data Labs person dataset, with its filter values exposed as suggestions.
+- [Pipedrive](https://plugins.jasonharness.ai/plugin.html?id=pipedrive) (pipedrive, subscriber, coming soon): Creates a Pipedrive person and deal on the first positive reply and keeps notes of every later message.
+- [Pushover](https://plugins.jasonharness.ai/plugin.html?id=pushover) (pushover, notification, coming soon): Delivers Jason's pointer as a Pushover notification to your phone or watch.
+- [Reply](https://plugins.jasonharness.ai/plugin.html?id=reply) (reply, provider, official): Jason's canonical provider operations, performed against a Reply account through the Reply CLI, which owns the credential and keeps it out of this package entirely.
+- [Email (Resend)](https://plugins.jasonharness.ai/plugin.html?id=resend-email) (resend-email, notification, coming soon): Delivers Jason's pointer as a plain email through Resend, to one address you name.
+- [Salesforce](https://plugins.jasonharness.ai/plugin.html?id=salesforce) (salesforce, subscriber, coming soon): Logs Jason's sends and replies as activities on the Salesforce lead or contact, through the Salesforce CLI that holds the sign-in.
+- [Slack](https://plugins.jasonharness.ai/plugin.html?id=slack) (slack, notification, official): Delivers Jason's notifications to a Slack channel - the pointer the runtime composes, and nothing else.
+- [Smartlead](https://plugins.jasonharness.ai/plugin.html?id=smartlead) (smartlead, provider, coming soon): Runs Jason's campaigns, enrollments and replies against a Smartlead workspace through its HTTP API.
+- [Microsoft Teams](https://plugins.jasonharness.ai/plugin.html?id=teams) (teams, notification, coming soon): Delivers Jason's pointer to a Microsoft Teams channel through a Workflows webhook.
+- [Telegram](https://plugins.jasonharness.ai/plugin.html?id=telegram) (telegram, notification, official): Delivers Jason's notifications to a Telegram chat - the pointer the runtime composes, and nothing else.
+- [Twilio SMS](https://plugins.jasonharness.ai/plugin.html?id=twilio-sms) (twilio-sms, provider, coming soon): Text messages through a Twilio number, with delivery status and STOP replies recorded as opt-outs.
+- [WhatsApp Cloud](https://plugins.jasonharness.ai/plugin.html?id=whatsapp-cloud) (whatsapp-cloud, provider, coming soon): Approved WhatsApp templates and replies inside the 24-hour window, through Meta's Cloud API.

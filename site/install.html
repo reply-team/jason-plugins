@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install and manage plugins · Jason plugins</title>
+  <meta name="description" content="Find a Jason plugin, see what it asks for, and install one of the Reply team's with one command. How install, grants and updates work, and what to do with a plugin that is not ours.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Jason plugins">
+  <meta property="og:title" content="Install and manage plugins">
+  <meta property="og:description" content="Find a Jason plugin, see what it asks for, and install one of the Reply team's with one command. How install, grants and updates work, and what to do with a plugin that is not ours.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/shared.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__row">
+      <a class="brand" href="./">
+        <img src="assets/favicon.svg" alt="Reply" width="24" height="24">
+        <span>Jason plugins</span>
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href="./">Plugins</a>
+        <a href="install.html" aria-current="page">Install</a>
+        <a class="site-nav__ext" href="https://github.com/reply-team/jason-ai/blob/main/docs/plugins.md" data-link="links.authoring">Docs</a>
+        <a href="https://github.com/reply-team/jason-plugins" data-link="marketplace">GitHub</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="publish.html">Build &amp; publish</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="wrap page-head__grid">
+        <div>
+          <span class="eyebrow">Install</span>
+          <h1>Install and manage plugins</h1>
+          <p>Find a plugin, see what it asks for, install it with one command. Jason places the plugins the Reply team publishes with each release and checks each package's content digest before anything runs.</p>
+        </div>
+        <figure class="term" aria-label="Example, shortened: find a plugin and install it from the terminal">
+          <div class="term__bar"><span class="term__dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="term__title">jason</span></div>
+          <pre><code><span class="t-p">$</span> jason plugin search telegram --human
+<span class="t-o">  telegram  Telegram  notification, ready  (chat, mobile)</span>
+<span class="t-p">$</span> jason plugin install telegram --human
+<span class="t-o">Placed telegram 1.0.0 in /home/you/.jason/plugins/telegram.</span></code></pre>
+        </figure>
+      </div>
+    </header>
+
+    <div class="wrap doc">
+      <nav class="toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <ol role="list">
+          <li><a href="#find"><span class="num">01</span>Find one</a></li>
+          <li><a href="#install"><span class="num">02</span>Install it</a></li>
+          <li><a href="#grant"><span class="num">03</span>Grant what it asks for</a></li>
+          <li><a href="#use"><span class="num">04</span>Put it to work</a></li>
+          <li><a href="#manage"><span class="num">05</span>Check and update</a></li>
+          <li><a href="#outside"><span class="num">06</span>A plugin that is not ours</a></li>
+          <li><a href="#agent"><span class="num">07</span>With an AI agent</a></li>
+        </ol>
+      </nav>
+
+      <article class="article">
+      <section class="step" id="find" aria-labelledby="find-title">
+        <div class="step__head"><span class="step__num" aria-hidden="true">01</span><h2 id="find-title">Find one</h2></div>
+        <div class="code">
+          <div class="code__bar">
+            <span class="code__title">sh</span>
+            <button type="button" class="code__copy" data-copy aria-label="Copy: search commands">Copy</button>
+          </div>
+          <pre tabindex="0" aria-label="search commands"><code>jason plugin search
+jason plugin search telegram
+jason plugin info telegram</code></pre>
+        </div>
+        <div class="prose">
+          <p><code>search</code> reads the same <a href="catalog.json"><code>catalog.json</code></a> this site is built from: every entry with no words, and with words the entries every word occurs in. The words are matched on your machine and are never sent anywhere. <code>info</code> shows one entry whole: whether it is ready or Coming soon, the version, the digest, who wrote it and what it asks for.</p>
+          <p>A <strong>ready</strong> plugin has a package. A <strong>Coming soon</strong> plugin is one the Reply team plans and has not written: it has no package, and <code>install</code> cannot place it.</p>
+        </div>
+      </section>
+
+      <section class="step" id="install" aria-labelledby="install-title">
+        <div class="step__head"><span class="step__num" aria-hidden="true">02</span><h2 id="install-title">Install it</h2></div>
+        <div class="code">
+          <div class="code__bar">
+            <span class="code__title">sh</span>
+            <button type="button" class="code__copy" data-copy aria-label="Copy: install command">Copy</button>
+          </div>
+          <pre tabindex="0" aria-label="install command"><code>jason plugin install telegram            <span class="c"># a plugin of ours</span></code></pre>
+        </div>
+        <div class="prose"><p><code>install</code> places the plugins the Reply team publishes with a Jason release: <code>reply</code>, <code>journal-forwarder</code>, <code>ntfy</code>, <code>slack</code> and <code>telegram</code>. It takes the package of the release you run. The catalog can run ahead of your release: when it lists a ready plugin of ours that your release does not publish, <code>jason update check</code> says whether a newer release does. Any other id is refused, and the refusal points at <code>jason plugin info &lt;id&gt;</code>.</p></div>
+        <div class="prose"><p>Every install runs the same five steps.</p></div>
+        <ol class="flow" role="list">
+          <li><span class="flow__num" aria-hidden="true">1</span><h3>Download</h3><p>The package file the release names, from that release's own directory.</p></li>
+          <li><span class="flow__num" aria-hidden="true">2</span><h3>Check the file</h3><p>Against the release's <code>checksums.txt</code>.</p></li>
+          <li><span class="flow__num" aria-hidden="true">3</span><h3>Verify</h3><p>Unpacked, the content digest is compared with the one the release records; a different digest places nothing.</p></li>
+          <li><span class="flow__num" aria-hidden="true">4</span><h3>Place</h3><p>The package moves whole to <code>~/.jason/plugins/&lt;id&gt;</code>. A different package already there is kept unless <code>--replace</code> says otherwise.</p></li>
+          <li><span class="flow__num" aria-hidden="true">5</span><h3>Reload</h3><p>Jason reloads, and with <code>--human</code> says what the plugin asks for and the command that grants each item; nothing is granted.</p></li>
+        </ol>
+      </section>
+
+      <section class="step" id="grant" aria-labelledby="grant-title">
+        <div class="step__head"><span class="step__num" aria-hidden="true">03</span><h2 id="grant-title">Grant what it asks for</h2></div>
+        <div class="prose"><p>A new plugin is given nothing.</p></div>
+        <div class="code">
+          <div class="code__bar">
+            <span class="code__title">sh</span>
+            <button type="button" class="code__copy" data-copy aria-label="Copy: grant and revoke commands">Copy</button>
+          </div>
+          <pre tabindex="0" aria-label="grant and revoke commands"><code>jason plugin grant telegram --http api.telegram.org --actor human:&lt;Name&gt;
+jason plugin grant telegram --env TELEGRAM_BOT_TOKEN --actor human:&lt;Name&gt;
+jason plugin grant journal-forwarder --subscription inbound_reply_observed --actor human:&lt;Name&gt;
+jason plugin revoke telegram --http api.telegram.org --actor human:&lt;Name&gt;</code></pre>
+        </div>
+        <div class="prose"><p>A secret is yours to set, as the environment variable the plugin names. It is never written into a package or pasted into a chat.</p></div>
+      </section>
+
+      <section class="step" id="use" aria-labelledby="use-title">
+        <div class="step__head"><span class="step__num" aria-hidden="true">04</span><h2 id="use-title">Put it to work</h2></div>
+        <div class="kinds">
+          <div class="kind">
+            <span class="kind__icon"><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5.5h9M9 3l2.5 2.5L9 8M13.5 10.5h-9M7 8l-2.5 2.5L7 13"/></svg></span>
+            <h3>Provider</h3>
+            <p>Reached through a route: <code>jason route set</code> names the plugin for a campaign and an operation.</p>
+          </div>
+          <div class="kind">
+            <span class="kind__icon"><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 11V7.5a4 4 0 0 1 8 0V11l1 1.5H3zM6.5 13.5a1.5 1.5 0 0 0 3 0"/></svg></span>
+            <h3>Notification</h3>
+            <p>Named in the <code>Notifications</code> settings.</p>
+          </div>
+          <div class="kind">
+            <span class="kind__icon"><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 9.5l2-6h7l2 6v3.5h-11zM2.5 9.5h3.5a2 2 0 0 0 4 0h3.5"/></svg></span>
+            <h3>Subscriber</h3>
+            <p>Receives the journal kinds you granted.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="manage" aria-labelledby="manage-title">
+        <div class="step__head"><span class="step__num" aria-hidden="true">05</span><h2 id="manage-title">Check and update</h2></div>
+        <div class="code">
+          <div class="code__bar">
+            <span class="code__title">sh</span>
+            <button type="button" class="code__copy" data-copy aria-label="Copy: list and update commands">Copy</button>
+          </div>
+          <pre tabindex="0" aria-label="list and update commands"><code>jason plugin list
+jason update check
+jason update apply</code></pre>
+        </div>
+        <div class="prose">
+          <ul>
+            <li><code>jason plugin list</code> reports each installed package's digest; the same digest is on the plugin's page here.</li>
+            <li><code>jason update check</code> says whether a newer Jason is out and which installed packages of ours it replaces.</li>
+            <li><code>jason update apply</code> updates Jason and replaces exactly those packages; every other package stays as it is.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="step" id="outside" aria-labelledby="outside-title">
+        <div class="step__head"><span class="step__num" aria-hidden="true">06</span><h2 id="outside-title">A plugin that is not ours</h2></div>
+        <div class="prose">
+          <p>A plugin written by someone else is not one of ours, and no command of this release installs it: <code>install</code> places only what a Jason release publishes. If you decide to use one, read the package first: <code>plugin.yaml</code> says what it asks for, and <code>main.js</code> is everything it runs. Then place it by hand and check it as a reload would.</p>
+        </div>
+        <div class="code">
+          <div class="code__bar">
+            <span class="code__title">sh</span>
+            <button type="button" class="code__copy" data-copy aria-label="Copy: manual install commands">Copy</button>
+          </div>
+          <pre tabindex="0" aria-label="manual install commands"><code>git clone https://github.com/&lt;owner&gt;/&lt;repo&gt; jason-plugin-src
+git -C jason-plugin-src checkout &lt;commit&gt;
+jason plugin validate jason-plugin-src/&lt;path&gt;
+cp -R jason-plugin-src/&lt;path&gt; ~/.jason/plugins/&lt;id&gt;
+jason plugin reload --reason "installed &lt;id&gt;"
+jason plugin list</code></pre>
+        </div>
+        <div class="prose"><p>On Windows the plugins folder is <code>%USERPROFILE%\.jason\plugins</code>. <code>jason plugin list</code> reports the digest of what you placed; it must equal the one on the plugin's page. <code>validate</code> loads nothing.</p></div>
+        <p class="notice" role="note"><svg class="icon" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2l5 2v4c0 3-2.2 5-5 6c-2.8-1-5-3-5-6V4zM8 6v2.5M8 10.6v.1"/></svg><span><strong>A plugin that is not ours is third-party code.</strong> A maintainer reads a package at the commit a listing names, and that is not a security audit. Read what it asks for before you grant it.</span></p>
+      </section>
+
+      <section class="step" id="agent" aria-labelledby="agent-title">
+        <div class="step__head"><span class="step__num" aria-hidden="true">07</span><h2 id="agent-title">With an AI agent</h2></div>
+        <div class="prose"><p>Ask in your own words. The agent searches the catalog with <code>jason plugin search</code>, shows you what the plugin asks for, installs a ready plugin of ours after your yes, and grants only what you confirm. A Coming soon plugin it names as planned.</p></div>
+        <div class="chat" role="group" aria-label="Two example conversations with an AI agent">
+          <p class="chat__msg chat__msg--you"><span class="chat__who">You</span>Is there a Jason plugin for Telegram?</p>
+          <div class="chat__msg chat__msg--agent">
+            <span class="chat__who">Your agent</span>
+            Yes, it is ready, and it is one of ours. It asks for:
+            <span class="chips"><span class="chip">api.telegram.org</span><span class="chip">TELEGRAM_BOT_TOKEN</span></span>
+            Install?
+          </div>
+          <p class="chat__msg chat__msg--you"><span class="chat__who">You</span>And one for HubSpot?</p>
+          <div class="chat__msg chat__msg--agent">
+            <span class="chat__who">Your agent</span>
+            Not yet. The Reply team plans it, and it cannot be installed.
+          </div>
+        </div>
+        <div class="prose"><p>Every ready plugin's page has a “Copy prompt for your AI” button with exactly that request.</p></div>
+      </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__row">
+      <p>Jason plugins · MIT</p>
+      <ul role="list">
+        <li><a href="./">Catalog</a></li>
+        <li><a href="install.html">Install</a></li>
+        <li><a href="publish.html">Build &amp; publish</a></li>
+        <li><a href="catalog.json">catalog.json</a></li>
+        <li><a href="llms.txt">llms.txt</a></li>
+        <li><a href="https://github.com/reply-team/jason-plugins" data-link="marketplace">GitHub</a></li>
+        <li><a href="https://github.com/reply-team/jason-ai">Jason by Reply.io</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

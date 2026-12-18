@@ -1,0 +1,24 @@
+name: Remove my plugin
+description: Take a plugin you own out of the Jason plugin catalog.
+title: "Remove: "
+labels: ["removal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Only the owner of the repository the catalog lists for the plugin may ask: the account GitHub names as its owner,
+        or a public member of the organisation GitHub names. A check answers in this issue; a maintainer then approves,
+        and a pull request takes the plugin out of the catalog. Installed copies stay where they are.
+  - type: input
+    id: plugin-id
+    attributes:
+      label: Plugin id
+      description: The id the catalog lists, such as yourname-example.
+      placeholder: yourname-example
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: Optional, in plain text. The check does not read it, but refuses HTML, headings and code fences here as in any field.

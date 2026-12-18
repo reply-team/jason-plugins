@@ -1,0 +1,101 @@
+# Checks the plugin a submission issue names, or the request a removal issue makes, and answers in the issue, in one
+# comment it edits on every run. The issue's text is data: it reaches the script through an environment variable and is never put into a command line.
+# Anyone may open a submission, so a run is bounded: one check at a time per submitter (so per issue too), five
+# minutes, a plugin.yaml of at most 64 KiB (scripts/lib/manifest.mjs) and a README or CHANGELOG of at most 128 KiB
+# (scripts/lib/catalog.mjs), and one page of the issue's comments read per run. `/recheck` is taken from the issue's
+# author and the maintainers only.
+name: Validate submission
+on:
+  issues:
+    types: [opened, edited, reopened]
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+  issues: write
+jobs:
+  # Before anything is read: the comment says "checking" and `checked` goes, so a run that is cancelled or times out
+  # never leaves an earlier pass standing. A job of its own, grouped per issue: a run of the same author's other issue
+  # cancels this run's check, never this mark. The check needs it.
+  mark:
+    if: >-
+      (contains(github.event.issue.labels.*.name, 'submission') || contains(github.event.issue.labels.*.name, 'removal')) && !github.event.issue.pull_request &&
+      (github.event_name == 'issues' || (github.event.comment.body == '/recheck' && github.event.issue.state == 'open' &&
+      (github.event.comment.user.login == github.event.issue.user.login ||
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))))
+    concurrency:
+      group: validate-mark-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      comment: ${{ steps.comment.outputs.comment }}
+    steps:
+      # One comment per issue: the bot's own, found by the marker on its first line, which only these workflows write.
+      # It is the first comment the check writes, so one page of 100 holds it.
+      - name: Say the check is running
+        id: comment
+        run: |
+          printf '%s\n' '<!-- jason-plugins:submission -->' '### The check is running' '' \
+            'This comment is replaced with the result when the check ends. If it still says this after ten minutes, comment `/recheck`.' > checking.md
+          id="$(gh api "repos/$GH_REPO/issues/$ISSUE/comments?per_page=100" \
+            --jq '[.[] | select(.user.login == "github-actions[bot]" and (.body | startswith("<!-- jason-plugins:submission -->")))][0].id // empty')"
+          if [ -n "$id" ]; then gh api --method PATCH "repos/$GH_REPO/issues/comments/$id" -F body=@checking.md > /dev/null
+          else id="$(gh api --method POST "repos/$GH_REPO/issues/$ISSUE/comments" -F body=@checking.md --jq .id)"
+          fi
+          gh issue edit "$ISSUE" --remove-label checked || true
+          echo "comment=$id" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+  validate:
+    needs: mark
+    if: >-
+      (contains(github.event.issue.labels.*.name, 'submission') || contains(github.event.issue.labels.*.name, 'removal')) && !github.event.issue.pull_request &&
+      (github.event_name == 'issues' || (github.event.comment.body == '/recheck' && github.event.issue.state == 'open' &&
+      (github.event.comment.user.login == github.event.issue.user.login ||
+      contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))))
+    # On the job, not the workflow: a comment that starts no check must not cancel one that runs. Keyed on the issue's
+    # author, so one account keeps one check running across all of its issues; the newest run wins.
+    concurrency:
+      group: validate-submission-${{ github.event.issue.user.login }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 24
+      - name: Check the package
+        id: check
+        run: |
+          set +e
+          node scripts/validate-submission.mjs --out comment.md
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ASKER: ${{ github.event.issue.user.login }}
+          REMOVAL: ${{ contains(github.event.issue.labels.*.name, 'removal') }}
+          GITHUB_TOKEN: ${{ github.token }}
+      # An edit made while this check ran started a run of its own, whose mark came after the edit. This run answers
+      # only if the issue still reads as the text it checked, so its result never lands on text it did not read.
+      - name: Answer in the issue
+        run: |
+          case "$COMMENT" in ''|*[!0-9]*) echo "The mark found no comment to edit." >&2; exit 1;; esac
+          now="$(gh api "repos/$GH_REPO/issues/$ISSUE" --jq '.body // ""')"
+          if [ "$now" != "$(printf '%s' "$ISSUE_BODY")" ]; then echo "The issue was edited during this check; the run of that edit answers."; exit 0; fi
+          gh api --method PATCH "repos/$GH_REPO/issues/comments/$COMMENT" -F body=@comment.md > /dev/null
+          if [ "$CODE" = "0" ]; then gh issue edit "$ISSUE" --add-label checked --remove-label needs-changes || true
+          elif [ "$CODE" = "1" ]; then gh issue edit "$ISSUE" --add-label needs-changes --remove-label checked || true
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE: ${{ github.event.issue.number }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          COMMENT: ${{ needs.mark.outputs.comment }}
+          CODE: ${{ steps.check.outputs.code }}

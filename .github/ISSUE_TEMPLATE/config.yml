@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Write a plugin
+    url: https://github.com/reply-team/jason-ai/blob/main/docs/plugins.md
+    about: The author's guide in the Jason repository.
+  - name: Report a security problem in a listed plugin
+    url: https://github.com/reply-team/jason-plugins/security/advisories/new
+    about: Privately, to the maintainers of the catalog.
