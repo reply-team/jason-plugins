@@ -163,6 +163,20 @@ their own.
 4. The pull request takes the entry, and its place among the featured, out of `registry.json`. Merging it deploys the
    site without the plugin. Copies people already installed stay where they are.
 
+### Not yet seen working: watch the first submission (maintainers)
+
+The submission and removal workflows are tested offline, but four of their parts have never run against GitHub for
+real. Watch them on the first real submission and the first real removal request:
+
+1. The token the approval uses opens the listing pull request: the CI App's installation token has the rights the
+   workflow asks for.
+2. The workflow's own token can read whether the commenter has write access to this repository, and whether the
+   author is a public member of the organisation that owns their repository.
+3. The per-account concurrency group lets one check run at a time for one author, and checks for different authors
+   run side by side.
+4. The issue body the event carries is the one GitHub's API returns. If they differ, the check never moves past
+   "checking"; edit the issue once or comment `/recheck`, and look at the run's log.
+
 ## What a listing means
 
 A Coming soon entry is a plan of the Reply team, not a plugin: there is nothing to install yet. The catalog checks
