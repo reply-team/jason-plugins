@@ -9,6 +9,8 @@
   <meta property="og:site_name" content="Jason plugins">
   <meta property="og:title" content="Install and manage plugins">
   <meta property="og:description" content="Find a Jason plugin, see what it asks for, and install one of the Reply team's with one command. How install, grants and updates work, and what to do with a plugin that is not ours.">
+  <meta name="color-scheme" content="light dark">
+  <script src="assets/js/theme.js"></script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
   <script type="module" src="assets/js/shared.js"></script>
@@ -28,6 +30,12 @@
         <a class="site-nav__ext" href="https://github.com/reply-team/jason-ai/blob/main/docs/plugins.md" data-link="links.authoring">Docs</a>
         <a href="https://github.com/reply-team/jason-plugins" data-link="marketplace">GitHub</a>
       </nav>
+      <span class="sr-only" role="status" data-theme-status></span>
+      <button class="theme-toggle" type="button" data-theme-toggle data-mode="system" aria-label="Color theme: system. Switch to light." hidden>
+        <svg class="icon icon--system" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 3h12v8H2zM6 14h4M8 11v3"/></svg>
+        <svg class="icon icon--light" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 11a3 3 0 1 0 0-6a3 3 0 0 0 0 6zM8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>
+        <svg class="icon icon--dark" width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>
+      </button>
       <a class="btn btn--primary btn--sm" href="publish.html">Build &amp; publish</a>
     </div>
   </header>
