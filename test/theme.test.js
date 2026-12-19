@@ -1,6 +1,6 @@
-// The theme of the site: the device's own until a person picks one with the toggle, the pick kept in localStorage alone
-// and applied before the first paint, and both palettes held to WCAG AA. The script runs here against a small stand-in
-// for the page; the stylesheet and the four pages are read as text.
+// The theme of the site: light or dark, never a third. The device's scheme until a person presses the sun or the moon, the
+// press kept in localStorage alone and applied before the first paint, and both palettes held to WCAG AA. The script runs
+// here against a small stand-in for the page; the stylesheet and the four pages are read as text.
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -8,33 +8,37 @@ import { test } from "node:test";
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 const KEY = "jason-plugins-theme";
 
-/** A page and a storage as the script touches them. `listeners` collects what it wires; `html` is <html>'s attributes. */
-function page({ stored, refuses = false, hasToggle = true } = {}) {
+/** A page and a storage as the script touches them. `html` is <html>'s attributes; `device` is the device's scheme. */
+function page({ stored, refuses = false, device = "light", hasButtons = true, noMatchMedia = false } = {}) {
   const html = new Map();
-  const listeners = { document: {}, window: {}, button: {} };
-  const items = new Map(stored ? [[KEY, stored]] : []);
-  const button = {
-    hidden: true, attrs: new Map(),
-    setAttribute(name, value) { this.attrs.set(name, value); },
-    addEventListener(type, fn) { listeners.button[type] = fn; },
+  const listeners = { document: {}, window: {}, device: null };
+  const items = new Map(stored !== undefined ? [[KEY, stored]] : []);
+  const mkButton = (which) => {
+    const attrs = new Map([["data-theme-set", which], ["aria-pressed", "false"]]);
+    return { attrs, listeners: {}, getAttribute: (n) => attrs.get(n) ?? null, setAttribute: (n, v) => attrs.set(n, String(v)), addEventListener(t, fn) { this.listeners[t] = fn; }, press() { this.listeners.click(); } };
   };
-  const status = { textContent: "" };
+  const light = mkButton("light");
+  const dark = mkButton("dark");
   const storage = {
     getItem: (key) => { if (refuses) throw new Error("denied"); return items.get(key) ?? null; },
     setItem: (key, value) => { if (refuses) throw new Error("denied"); items.set(key, String(value)); },
     removeItem: (key) => { if (refuses) throw new Error("denied"); items.delete(key); },
   };
+  const state = { device };
   globalThis.document = {
     documentElement: { setAttribute: (n, v) => html.set(n, v), removeAttribute: (n) => html.delete(n) },
     addEventListener: (type, fn) => { listeners.document[type] = fn; },
-    querySelector: (selector) => (selector === "[data-theme-toggle]" ? (hasToggle ? button : null) : selector === "[data-theme-status]" ? status : null),
+    querySelectorAll: (selector) => (selector === "[data-theme-set]" && hasButtons ? [light, dark] : []),
   };
   globalThis.addEventListener = (type, fn) => { listeners.window[type] = fn; };
+  if (!noMatchMedia) {
+    globalThis.matchMedia = (query) => ({ matches: query === "(prefers-color-scheme: dark)" && state.device === "dark", addEventListener: (_t, fn) => { listeners.device = fn; } });
+  }
   if (refuses) Object.defineProperty(globalThis, "localStorage", { configurable: true, get() { throw new Error("denied"); } });
   else Object.defineProperty(globalThis, "localStorage", { configurable: true, value: storage });
-  return { html, listeners, items, button, status, storage };
+  return { html, listeners, items, light, dark, state };
 }
-const cleanup = () => { for (const name of ["document", "addEventListener", "localStorage", "JasonTheme"]) delete globalThis[name]; };
+const cleanup = () => { for (const name of ["document", "addEventListener", "matchMedia", "localStorage", "JasonTheme"]) delete globalThis[name]; };
 let n = 0;
 /** Loads the script afresh, as a page load does, and fires DOMContentLoaded. */
 async function load(options) {
@@ -43,21 +47,23 @@ async function load(options) {
   p.listeners.document.DOMContentLoaded?.();
   return p;
 }
+const pressed = (p) => [p.light.attrs.get("aria-pressed"), p.dark.attrs.get("aria-pressed")];
 
-test("without a pick the page follows the device: no data-theme, nothing stored, the toggle says system", async () => {
-  const p = await load();
-  try {
-    assert.equal(p.html.has("data-theme"), false);
-    assert.equal(p.items.size, 0);
-    assert.equal(p.button.hidden, false, "the toggle shows once the script runs");
-    assert.equal(p.button.attrs.get("data-mode"), "system");
-    assert.match(p.button.attrs.get("aria-label"), /^Color theme: system\. Switch to light\.$/);
-  } finally { cleanup(); }
+test("without a pick the page takes the device's scheme and its button is the pressed one; nothing is stored", async () => {
+  for (const device of ["light", "dark"]) {
+    const p = await load({ device });
+    try {
+      assert.equal(p.html.get("data-theme"), device);
+      assert.equal(p.html.has("data-js"), true, "the header's place is held from the first paint");
+      assert.equal(p.items.size, 0);
+      assert.deepEqual(pressed(p), device === "light" ? ["true", "false"] : ["false", "true"]);
+    } finally { cleanup(); }
+  }
 });
 
-test("a stored pick is on <html> as soon as the script runs, before the page is parsed", async () => {
-  for (const pick of ["light", "dark"]) {
-    const p = page({ stored: pick });
+test("a stored pick wins over the device and is on <html> as soon as the script runs, before the page is parsed", async () => {
+  for (const [pick, device] of [["light", "dark"], ["dark", "light"]]) {
+    const p = page({ stored: pick, device });
     await import(`../site/assets/js/theme.js?load=${++n}`);
     try {
       assert.equal(p.html.get("data-theme"), pick, `${pick} applied with no DOMContentLoaded`);
@@ -65,62 +71,85 @@ test("a stored pick is on <html> as soon as the script runs, before the page is 
   }
 });
 
-test("the toggle cycles system, light, dark, system; the pick is kept, and system is no key at all", async () => {
-  const p = await load();
+test("pressing the sun or the moon sets that theme, keeps it, and presses only that button; pressing again changes nothing", async () => {
+  const p = await load({ device: "light" });
   try {
-    const click = () => p.listeners.button.click();
-    click();
-    assert.equal(p.html.get("data-theme"), "light");
-    assert.equal(p.items.get(KEY), "light");
-    assert.equal(p.button.attrs.get("aria-label"), "Color theme: light. Switch to dark.");
-    assert.equal(p.status.textContent, "Color theme: light.");
-    click();
+    p.dark.press();
     assert.equal(p.html.get("data-theme"), "dark");
     assert.equal(p.items.get(KEY), "dark");
-    assert.equal(p.button.attrs.get("data-mode"), "dark");
-    click();
-    assert.equal(p.html.has("data-theme"), false);
-    assert.equal(p.items.has(KEY), false, "system removes the key");
-    assert.equal(p.button.attrs.get("aria-label"), "Color theme: system. Switch to light.");
-  } finally { cleanup(); }
-});
-
-test("a stored value that is not a theme is the device's choice", async () => {
-  const p = await load({ stored: "sepia" });
-  try {
-    assert.equal(p.html.has("data-theme"), false);
-    assert.equal(p.button.attrs.get("data-mode"), "system");
-  } finally { cleanup(); }
-});
-
-test("a storage that refuses leaves the toggle working for the page", async () => {
-  const p = await load({ refuses: true });
-  try {
-    assert.equal(p.html.has("data-theme"), false);
-    p.listeners.button.click();
+    assert.deepEqual(pressed(p), ["false", "true"]);
+    p.dark.press();
+    assert.equal(p.html.get("data-theme"), "dark");
+    assert.deepEqual(pressed(p), ["false", "true"]);
+    p.light.press();
     assert.equal(p.html.get("data-theme"), "light");
+    assert.equal(p.items.get(KEY), "light");
+    assert.deepEqual(pressed(p), ["true", "false"]);
   } finally { cleanup(); }
 });
 
-test("a pick made in another tab is followed", async () => {
-  const p = await load();
+test("a stored value that is not a theme, including the old \"system\", is the device's scheme", async () => {
+  for (const junk of ["sepia", "system", "", "null"]) {
+    const p = await load({ stored: junk, device: "dark" });
+    try {
+      assert.equal(p.html.get("data-theme"), "dark", `stored "${junk}"`);
+      assert.deepEqual(pressed(p), ["false", "true"]);
+    } finally { cleanup(); }
+  }
+});
+
+test("a storage that refuses leaves the buttons working for the page, and the device's scheme at load, with no error", async () => {
+  const p = await load({ refuses: true, device: "dark" });
+  try {
+    assert.equal(p.html.get("data-theme"), "dark");
+    p.light.press();
+    assert.equal(p.html.get("data-theme"), "light");
+    assert.deepEqual(pressed(p), ["true", "false"]);
+  } finally { cleanup(); }
+});
+
+test("a browser that cannot say its scheme gets light", async () => {
+  const p = await load({ noMatchMedia: true });
+  try {
+    assert.equal(p.html.get("data-theme"), "light");
+    assert.deepEqual(pressed(p), ["true", "false"]);
+  } finally { cleanup(); }
+});
+
+test("a pick made in another tab is followed; clearing it goes back to the device's scheme", async () => {
+  const p = await load({ device: "light" });
   try {
     p.items.set(KEY, "dark");
     p.listeners.window.storage({ key: KEY });
     assert.equal(p.html.get("data-theme"), "dark");
-    assert.equal(p.button.attrs.get("data-mode"), "dark");
+    assert.deepEqual(pressed(p), ["false", "true"]);
     p.items.delete(KEY);
     p.listeners.window.storage({ key: KEY });
-    assert.equal(p.html.has("data-theme"), false);
+    assert.equal(p.html.get("data-theme"), "light");
+    assert.deepEqual(pressed(p), ["true", "false"]);
   } finally { cleanup(); }
 });
 
-test("a page without the toggle still gets its stored theme", async () => {
-  const p = await load({ stored: "dark", hasToggle: false });
+test("with no pick the page follows the device when it changes; with a pick it does not", async () => {
+  const p = await load({ device: "light" });
+  try {
+    p.state.device = "dark";
+    p.listeners.device();
+    assert.equal(p.html.get("data-theme"), "dark");
+    assert.deepEqual(pressed(p), ["false", "true"]);
+    p.light.press();
+    p.state.device = "dark";
+    p.listeners.device();
+    assert.equal(p.html.get("data-theme"), "light");
+  } finally { cleanup(); }
+});
+
+test("a page without the buttons still gets its theme", async () => {
+  const p = await load({ stored: "dark", hasButtons: false });
   try { assert.equal(p.html.get("data-theme"), "dark"); } finally { cleanup(); }
 });
 
-test("each of the four pages loads the script in <head> before the stylesheet, declares both schemes and has the toggle", () => {
+test("each of the four pages loads the script in <head> before the stylesheet, declares both schemes and has the sun and the moon, and no third choice", () => {
   for (const file of ["index", "install", "plugin", "publish"]) {
     const html = read(`site/${file}.html`);
     const head = html.slice(0, html.indexOf("</head>"));
@@ -128,11 +157,21 @@ test("each of the four pages loads the script in <head> before the stylesheet, d
     assert.ok(script > 0, `${file}.html loads theme.js as a blocking classic script in <head>`);
     assert.ok(script < head.indexOf('rel="stylesheet"'), `${file}.html applies the theme before the stylesheet paints`);
     assert.match(head, /<meta name="color-scheme" content="light dark">/);
-    const button = html.match(/<button class="theme-toggle"[^>]*>/)?.[0] ?? "";
-    assert.match(button, /type="button"/);
-    assert.match(button, /aria-label="Color theme: system\. Switch to light\."/, `${file}.html: the toggle is named for a screen reader`);
-    assert.match(button, /\bhidden\b/, `${file}.html: the toggle shows only when the script runs`);
-    assert.equal((html.match(/data-theme-status/g) ?? []).length, 1);
+    const group = html.match(/<div class="theme-switch"[^>]*>/)?.[0] ?? "";
+    assert.match(group, /role="group"/);
+    assert.match(group, /aria-label="Color theme"/);
+    const switchHtml = html.slice(html.indexOf('<div class="theme-switch"'), html.indexOf("</div>", html.indexOf('<div class="theme-switch"')));
+    assert.doesNotMatch(switchHtml, /\shidden[\s>=]/, `${file}.html: the switch is not hidden until the script runs, so nothing shifts when it does`);
+    const buttons = [...html.matchAll(/<button class="theme-btn[^>]*>/g)].map((m) => m[0]);
+    assert.equal(buttons.length, 2, `${file}.html: exactly two buttons`);
+    for (const [button, which, name] of [[buttons[0], "light", "Light theme"], [buttons[1], "dark", "Dark theme"]]) {
+      assert.match(button, /type="button"/);
+      assert.match(button, new RegExp(`data-theme-set="${which}"`));
+      assert.match(button, /aria-pressed="false"/);
+      assert.match(button, new RegExp(`aria-label="${name}"`));
+      assert.match(button, new RegExp(`title="${name}"`));
+    }
+    assert.doesNotMatch(html, /theme-toggle|data-theme-status|[Ss]ystem theme/);
   }
 });
 
@@ -192,5 +231,12 @@ for (const [name, palette] of [["light", light], ["dark", dark]]) {
   test(`${name} theme: a focus ring and a control's border are at least 3:1 against the page (WCAG 1.4.11)`, () => {
     assert.ok(ratio(palette["c-brand"], palette["c-ground"]) >= 3);
     assert.ok(ratio(palette["c-brand"], palette["c-band"]) >= 3);
+  });
+
+  test(`${name} theme: the theme switch's border and icons are at least 3:1 (WCAG 1.4.11), the pressed button's icon and text-free fill included`, () => {
+    assert.ok(ratio(palette["c-muted"], palette["c-ground"]) >= 3, "the switch's border and the unpressed icon on the page");
+    assert.ok(ratio(palette["c-brand"], palette["c-brand-soft"]) >= 4.5, "the pressed icon on its fill");
+    assert.ok(ratio(palette["c-brand"], palette["c-ground"]) >= 3, "the pressed button's border on the page");
+    assert.ok(ratio(palette["c-ink"], palette["c-ground"]) >= 4.5, "the hovered icon");
   });
 }
