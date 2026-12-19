@@ -1,4 +1,4 @@
-/* Jason plugins — one stylesheet for the four pages. Light theme only, no motion. */
+/* Jason plugins — one stylesheet for the four pages. A light and a dark theme, no motion. */
 
 @font-face {
   font-family: "Inter";
@@ -128,14 +128,18 @@ code, kbd, pre { font-family: var(--font-mono); }
 .site-nav__ext { margin-left: auto; }
 .site-header .btn { flex: none; }
 
-/* The theme toggle: one button that cycles system, light, dark. assets/js/theme.js shows it and sets data-mode. */
-.theme-toggle {
-  display: inline-grid; flex: none; place-items: center; width: 40px; height: 40px; padding: 0;
-  border: 1px solid var(--c-rule-strong); border-radius: var(--r-input); background: var(--c-ground); color: var(--c-ink);
+/* The theme switch: a sun and a moon, one pressed. assets/js/theme.js sets data-theme (the theme in effect) and data-js on <html>
+   before the first paint, so the switch has its place, and its selected button, from the first paint; with no script it is not shown.
+   Borders and icons are at least 3:1 against what they sit on (WCAG 1.4.11). */
+.theme-switch { display: none; flex: none; gap: 2px; padding: 2px; border: 1px solid var(--c-muted); border-radius: var(--r-input); background: var(--c-ground); }
+:root[data-js] .theme-switch { display: inline-flex; }
+.theme-btn {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; padding: 0;
+  border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--c-muted);
 }
-.theme-toggle:hover { border-color: var(--c-brand); color: var(--c-brand); }
-.theme-toggle .icon { display: none; stroke-width: 1.6; }
-.theme-toggle[data-mode="system"] .icon--system, .theme-toggle[data-mode="light"] .icon--light, .theme-toggle[data-mode="dark"] .icon--dark { display: block; }
+.theme-btn .icon { stroke-width: 1.6; }
+.theme-btn:hover { color: var(--c-ink); }
+:root[data-theme="light"] .theme-btn--light, :root[data-theme="dark"] .theme-btn--dark { border-color: var(--c-brand); background: var(--c-brand-soft); color: var(--c-brand); }
 
 .site-footer { margin-top: 96px; border-top: 1px solid var(--c-rule); font-size: 13px; color: var(--c-muted); }
 .site-footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 24px; padding-block: 24px; }
@@ -558,8 +562,8 @@ a.chip:hover { border-color: var(--c-brand-line); background: var(--c-brand-soft
   .site-header__row { flex-wrap: wrap; gap: 0 12px; padding-top: 10px; }
   .brand { order: 1; min-height: 40px; }
   .site-header .btn { order: 2; margin-left: auto; }
-  .theme-toggle { order: 2; margin-left: auto; }
-  .theme-toggle:not([hidden]) + .btn { margin-left: 0; }
+  .theme-switch { order: 2; margin-left: auto; }
+  :root[data-js] .theme-switch + .btn { margin-left: 0; }
   .site-nav { order: 3; flex: 1 0 100%; margin-inline: -10px; padding-block: 6px; overflow-x: auto; scrollbar-width: none; }
   .site-nav__ext { margin-left: 0; }
   .row { grid-template-columns: 36px minmax(0, 1fr) auto; grid-template-areas: "logo title end" "logo desc desc"; gap: 2px 12px; padding: 12px 14px; }

@@ -1,71 +1,44 @@
-// The theme of the page: the device's own (prefers-color-scheme) until a person picks one with the toggle, which cycles
-// system, light and dark. The pick is kept in localStorage only, under one key; "system" is no key at all.
-// A classic script in <head>, so the pick is on <html> before the first paint; the toggle is wired when the page is parsed.
-// data-theme on <html> is "light" or "dark" for a pick and absent for the device's choice (assets/css/site.css reads it).
+// The theme of the page: light or dark, always one of the two. Until a person presses the sun or the moon in the header the
+// page takes the device's own scheme (prefers-color-scheme), and the button of that scheme shows as selected. A press is kept
+// in localStorage only, under one key. There is no third choice: a stored value that is not "light" or "dark", or a storage
+// that refuses, is the device's scheme.
+// A classic script in <head>, so the theme is on <html> before the first paint; the buttons are wired when the page is parsed.
+// data-theme on <html> is always the theme in effect, "light" or "dark" (assets/css/site.css reads it); data-js says a script
+// is running, so the header holds the buttons' place from the first paint and shows nothing where there is no script.
 (function (root) {
   'use strict';
 
   const KEY = 'jason-plugins-theme';
-  const MODES = ['system', 'light', 'dark'];
-  const NAME = { system: 'system', light: 'light', dark: 'dark' };
 
-  /** The stored pick; anything else, or a storage that refuses, is the device's choice. */
+  /** The stored pick, or null when there is none (or the storage refuses, or holds something else). */
   function read(storage) {
     try {
       const value = storage.getItem(KEY);
-      return value === 'light' || value === 'dark' ? value : 'system';
+      return value === 'light' || value === 'dark' ? value : null;
     } catch {
-      return 'system';
+      return null;
     }
   }
 
-  function write(storage, mode) {
+  function write(storage, theme) {
     try {
-      if (mode === 'light' || mode === 'dark') storage.setItem(KEY, mode);
-      else storage.removeItem(KEY);
+      storage.setItem(KEY, theme);
     } catch {
       // A storage that refuses keeps the pick for this page only.
     }
   }
 
-  function apply(doc, mode) {
-    if (mode === 'light' || mode === 'dark') doc.documentElement.setAttribute('data-theme', mode);
-    else doc.documentElement.removeAttribute('data-theme');
+  /** The device's scheme; light where the browser cannot say. */
+  function system(win) {
+    try {
+      return win.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    } catch {
+      return 'light';
+    }
   }
 
-  function next(mode) {
-    return MODES[(MODES.indexOf(mode) + 1) % MODES.length];
-  }
-
-  /** What a screen reader says of the button: the state, and what pressing it does. */
-  function label(mode) {
-    return `Color theme: ${NAME[mode]}. Switch to ${NAME[next(mode)]}.`;
-  }
-
-  function wire(doc, storage, button, status) {
-    let mode = read(storage);
-    const show = () => {
-      button.setAttribute('data-mode', mode);
-      button.setAttribute('aria-label', label(mode));
-      button.setAttribute('title', label(mode));
-    };
-    show();
-    button.hidden = false;
-    button.addEventListener('click', () => {
-      mode = next(mode);
-      write(storage, mode);
-      apply(doc, mode);
-      show();
-      if (status) status.textContent = `Color theme: ${NAME[mode]}.`;
-    });
-    return {
-      // Another tab of the site changed the pick: follow it.
-      sync() {
-        mode = read(storage);
-        apply(doc, mode);
-        show();
-      },
-    };
+  function apply(doc, theme) {
+    doc.documentElement.setAttribute('data-theme', theme);
   }
 
   function start(win) {
@@ -76,18 +49,49 @@
     } catch {
       storage = null;
     }
-    const keep = storage ?? { getItem: () => null, setItem() {}, removeItem() {} };
-    apply(doc, read(keep));
+    const keep = storage ?? { getItem: () => null, setItem() {} };
+    // The theme in effect: the pick of this page (pressed or stored), else the device's.
+    let pick = read(keep);
+    const theme = () => pick ?? system(win);
+    apply(doc, theme());
+    doc.documentElement.setAttribute('data-js', '');
+
     doc.addEventListener('DOMContentLoaded', () => {
-      const button = doc.querySelector('[data-theme-toggle]');
-      if (!button) return;
-      const wired = wire(doc, keep, button, doc.querySelector('[data-theme-status]'));
+      const buttons = [...doc.querySelectorAll('[data-theme-set]')];
+      const refresh = () => {
+        apply(doc, theme());
+        for (const button of buttons) {
+          button.setAttribute('aria-pressed', button.getAttribute('data-theme-set') === theme() ? 'true' : 'false');
+        }
+      };
+      refresh();
+      for (const button of buttons) {
+        button.addEventListener('click', () => {
+          const chosen = button.getAttribute('data-theme-set');
+          if (chosen !== 'light' && chosen !== 'dark') return;
+          pick = chosen;
+          write(keep, chosen);
+          refresh();
+        });
+      }
+      // Another tab of the site changed the pick: follow it.
       win.addEventListener('storage', (event) => {
-        if (event.key === KEY || event.key === null) wired.sync();
+        if (event.key === KEY || event.key === null) {
+          pick = read(keep);
+          refresh();
+        }
       });
+      // With no pick the page follows the device when the device changes.
+      try {
+        win.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+          if (pick === null) refresh();
+        });
+      } catch {
+        // No matchMedia: the theme is fixed at load.
+      }
     });
   }
 
-  root.JasonTheme = { KEY, MODES, read, write, apply, next, label };
+  root.JasonTheme = { KEY, read, write, system, apply };
   if (root.document && root.document.documentElement) start(root);
 })(globalThis);
