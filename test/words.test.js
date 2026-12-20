@@ -18,7 +18,7 @@ const WORDS = tracked.filter((path) =>
   || /^docs\/.+\.md$/.test(path) || path === "README.md" || /^templates\/.+\.md$/.test(path) || path === "scripts/lib/catalog.mjs");
 
 // The `jason plugin` verbs Jason 0.52.4 has. `update` and `remove` of one plugin come later in the release: no page shows them.
-const OURS = ["reply", "journal-forwarder", "ntfy", "slack", "telegram"];
+const OURS = ["reply", "journal-forwarder", "ntfy", "slack", "telegram", "discord", "pushover", "teams", "resend-email", "hubspot", "pipedrive"];
 const VERBS = ["search", "info", "install", "list", "grant", "revoke", "reload", "validate", "new", "submit"];
 
 test("no page, guide or prompt shows a `jason plugin` verb that 0.52.4 does not have", () => {
@@ -31,7 +31,7 @@ test("nothing shows an install from an address, an install of an outside package
   for (const path of WORDS) {
     const body = text(path);
     assert.ok(!/jason plugin install\s+(https?:|git@|<git-url>|<url>)/i.test(body), `${path}: install from an address`);
-    // `install` places the five packages a release publishes; any id written after it is one of them, or the <id> placeholder.
+    // `install` places the eleven packages a release publishes; any id written after it is one of them, or the <id> placeholder.
     for (const [, , id] of body.matchAll(/jason plugin install\s+(--?[a-z-]+\s+)?([^\s`"')<\\]+|<id>)/g)) {
       assert.ok(OURS.includes(id) || id === "<id>" || id.startsWith("-") || id.startsWith("${"), `${path}: jason plugin install ${id}`);
     }

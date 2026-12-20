@@ -43,9 +43,9 @@
  "readmeHtml": null,
  "changelogHtml": null,
  "related": [
+  "discord",
   "ntfy",
   "slack",
-  "telegram",
-  "discord"
+  "teams"
  ]
 }

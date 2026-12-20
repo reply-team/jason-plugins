@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-18T09:31:40.947Z",
+ "generatedAt": "2026-12-20T19:00:15.444Z",
  "marketplace": "https://github.com/reply-team/jason-plugins",
  "runtime": "https://github.com/reply-team/jason-ai",
  "links": {
@@ -30,8 +30,8 @@
  ],
  "counts": {
   "plugins": 30,
-  "installable": 5,
-  "comingSoon": 25,
+  "installable": 11,
+  "comingSoon": 19,
   "authors": 1,
   "official": 30
  },
@@ -182,30 +182,50 @@
   {
    "id": "discord",
    "name": "Discord",
-   "description": "Delivers Jason's pointer to a Discord channel through a webhook you create.",
+   "description": "Delivers Jason's notifications to a Discord channel through a webhook - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.3",
    "kind": "notification",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "Notifications",
    "tags": [
     "chat"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/discord",
+   "commit": "d78889b5233c154014ee22f48910a964e0663394",
+   "digest": "sha256:3f39e815f11a5b6df3374e6d88c7f57a099fe528d476397ac71c2a5854c33672",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": [
+     1
+    ]
+   },
    "operations": [],
-   "capabilities": null,
-   "installCommand": null,
+   "capabilities": {
+    "http": [
+     "discord.com"
+    ],
+    "httpAnyGrantedHost": false,
+    "exec": [],
+    "env": [
+     "DISCORD_WEBHOOK_ID",
+     "DISCORD_WEBHOOK_TOKEN"
+    ],
+    "api": [],
+    "files": false,
+    "subscriptions": []
+   },
+   "installCommand": "jason plugin install discord",
    "license": null,
    "stars": null,
-   "addedAt": null,
+   "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/discord",
    "icon": "assets/icons/discord.svg",
    "screenshots": [
     {
@@ -324,40 +344,62 @@
   {
    "id": "hubspot",
    "name": "HubSpot",
-   "description": "Writes what Jason did to the HubSpot timeline: contacts created, messages sent, replies and their classification, bounces and opt-outs.",
+   "description": "Adds a note to the HubSpot contact for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out - facts and classification, never a reply's text. It changes and deletes nothing, and creates a contact only where you turn that on.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "subscriber",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "CRM",
    "tags": [
     "crm",
     "timeline"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/hubspot",
+   "commit": "d78889b5233c154014ee22f48910a964e0663394",
+   "digest": "sha256:4f59cc784d19701c6412d25c050405981712371a045793ae771be4db784e0cbb",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": []
+   },
    "operations": [],
-   "capabilities": null,
-   "installCommand": null,
+   "capabilities": {
+    "http": [
+     "api.hubapi.com"
+    ],
+    "httpAnyGrantedHost": false,
+    "exec": [],
+    "env": [
+     "HUBSPOT_TOKEN"
+    ],
+    "api": [
+     "read"
+    ],
+    "files": false,
+    "subscriptions": [
+     "message_sent_observed",
+     "provider_send_observed",
+     "message_bounce_observed",
+     "inbound_reply_observed",
+     "reply_classified",
+     "suppression_added"
+    ]
+   },
+   "installCommand": "jason plugin install hubspot",
    "license": null,
    "stars": null,
-   "addedAt": null,
+   "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/hubspot",
    "icon": "assets/icons/hubspot.svg",
    "screenshots": [
     {
      "src": "assets/shots/hubspot-1.jpg",
      "caption": "What Jason did, on the contact's timeline"
-    },
-    {
-     "src": "assets/shots/hubspot-2.jpg",
-     "caption": "Contacts Jason created"
     }
    ]
   },
@@ -853,67 +895,108 @@
   {
    "id": "pipedrive",
    "name": "Pipedrive",
-   "description": "Creates a Pipedrive person and deal on the first positive reply and keeps notes of every later message.",
+   "description": "Adds a note to the Pipedrive person for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out - facts and classification, never a reply's text. It changes and deletes nothing, and creates a person only where you turn that on.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "subscriber",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "CRM",
    "tags": [
     "crm",
-    "deals"
+    "notes"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/pipedrive",
+   "commit": "d78889b5233c154014ee22f48910a964e0663394",
+   "digest": "sha256:cc012841be5d438f365839c644881e0dc6b8dbe917677de96f5aebdf7130b233",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": []
+   },
    "operations": [],
-   "capabilities": null,
-   "installCommand": null,
+   "capabilities": {
+    "http": [
+     "api.pipedrive.com"
+    ],
+    "httpAnyGrantedHost": false,
+    "exec": [],
+    "env": [
+     "PIPEDRIVE_API_TOKEN"
+    ],
+    "api": [
+     "read"
+    ],
+    "files": false,
+    "subscriptions": [
+     "message_sent_observed",
+     "provider_send_observed",
+     "message_bounce_observed",
+     "inbound_reply_observed",
+     "reply_classified",
+     "suppression_added"
+    ]
+   },
+   "installCommand": "jason plugin install pipedrive",
    "license": null,
    "stars": null,
-   "addedAt": null,
+   "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/pipedrive",
    "icon": "assets/icons/pipedrive.svg",
-   "screenshots": [
-    {
-     "src": "assets/shots/pipedrive-1.jpg",
-     "caption": "A deal for every positive reply"
-    }
-   ]
+   "screenshots": []
   },
   {
    "id": "pushover",
    "name": "Pushover",
-   "description": "Delivers Jason's pointer as a Pushover notification to your phone or watch.",
+   "description": "Delivers Jason's notifications to a Pushover account or group - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "notification",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "Notifications",
    "tags": [
     "push",
     "mobile"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/pushover",
+   "commit": "d78889b5233c154014ee22f48910a964e0663394",
+   "digest": "sha256:827d6d622d376fc5ef751b02a3182de921bfa42b578c2193041c55ca2b5ccbda",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": [
+     1
+    ]
+   },
    "operations": [],
-   "capabilities": null,
-   "installCommand": null,
+   "capabilities": {
+    "http": [
+     "api.pushover.net"
+    ],
+    "httpAnyGrantedHost": false,
+    "exec": [],
+    "env": [
+     "PUSHOVER_TOKEN",
+     "PUSHOVER_USER"
+    ],
+    "api": [],
+    "files": false,
+    "subscriptions": []
+   },
+   "installCommand": "jason plugin install pushover",
    "license": null,
    "stars": null,
-   "addedAt": null,
+   "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/pushover",
    "icon": "assets/icons/pushover.svg",
    "screenshots": [
     {
@@ -1013,31 +1096,52 @@
   },
   {
    "id": "resend-email",
-   "name": "Email (Resend)",
-   "description": "Delivers Jason's pointer as a plain email through Resend, to one address you name.",
+   "name": "Resend email",
+   "description": "Delivers Jason's notifications as an email sent through Resend - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.1",
    "kind": "notification",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "Notifications",
    "tags": [
     "email"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/resend-email",
+   "commit": "d78889b5233c154014ee22f48910a964e0663394",
+   "digest": "sha256:6a01a092d7cef950bbd0c3fa2a754174529dcb46e7f1e3decb9b13821481039e",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": [
+     1
+    ]
+   },
    "operations": [],
-   "capabilities": null,
-   "installCommand": null,
+   "capabilities": {
+    "http": [
+     "api.resend.com"
+    ],
+    "httpAnyGrantedHost": false,
+    "exec": [],
+    "env": [
+     "RESEND_API_KEY",
+     "RESEND_FROM",
+     "RESEND_TO"
+    ],
+    "api": [],
+    "files": false,
+    "subscriptions": []
+   },
+   "installCommand": "jason plugin install resend-email",
    "license": null,
    "stars": null,
-   "addedAt": null,
+   "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/resend-email",
    "icon": "assets/icons/resend-email.svg",
    "screenshots": [
     {
@@ -1179,30 +1283,49 @@
   {
    "id": "teams",
    "name": "Microsoft Teams",
-   "description": "Delivers Jason's pointer to a Microsoft Teams channel through a Workflows webhook.",
+   "description": "Delivers Jason's notifications to a Microsoft Teams channel or chat through a Workflows webhook - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "notification",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "Notifications",
    "tags": [
     "chat"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/teams",
+   "commit": "d78889b5233c154014ee22f48910a964e0663394",
+   "digest": "sha256:74132fba5de42b63405e4a35cf7c9413e10daecd24aeab599c196c9e297f0a9c",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": [
+     1
+    ]
+   },
    "operations": [],
-   "capabilities": null,
-   "installCommand": null,
+   "capabilities": {
+    "http": [
+     "prod-00.westus.logic.azure.com"
+    ],
+    "httpAnyGrantedHost": true,
+    "exec": [],
+    "env": [
+     "TEAMS_WEBHOOK_URL"
+    ],
+    "api": [],
+    "files": false,
+    "subscriptions": []
+   },
+   "installCommand": "jason plugin install teams",
    "license": null,
    "stars": null,
-   "addedAt": null,
+   "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/teams",
    "icon": "assets/icons/teams.svg",
    "screenshots": [
     {

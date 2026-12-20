@@ -2,30 +2,50 @@
  "schemaVersion": 2,
  "id": "discord",
  "name": "Discord",
- "description": "Delivers Jason's pointer to a Discord channel through a webhook you create.",
+ "description": "Delivers Jason's notifications to a Discord channel through a webhook - the pointer the runtime composes, and nothing else.",
  "author": "reply-team",
- "version": null,
+ "version": "1.0.3",
  "kind": "notification",
  "sourceType": "official",
- "availability": "coming-soon",
+ "availability": "installable",
  "category": "Notifications",
  "tags": [
   "chat"
  ],
- "repo": null,
- "path": null,
- "commit": null,
- "digest": null,
- "contracts": null,
+ "repo": "https://github.com/reply-team/jason-ai",
+ "path": "plugins/discord",
+ "commit": "d78889b5233c154014ee22f48910a964e0663394",
+ "digest": "sha256:3f39e815f11a5b6df3374e6d88c7f57a099fe528d476397ac71c2a5854c33672",
+ "contracts": {
+  "protocol": [
+   1
+  ],
+  "operations": [
+   1
+  ]
+ },
  "operations": [],
- "capabilities": null,
- "installCommand": null,
+ "capabilities": {
+  "http": [
+   "discord.com"
+  ],
+  "httpAnyGrantedHost": false,
+  "exec": [],
+  "env": [
+   "DISCORD_WEBHOOK_ID",
+   "DISCORD_WEBHOOK_TOKEN"
+  ],
+  "api": [],
+  "files": false,
+  "subscriptions": []
+ },
+ "installCommand": "jason plugin install discord",
  "license": null,
  "stars": null,
- "addedAt": null,
+ "addedAt": "2026-12-20T00:00:00.000Z",
  "repositoryUpdatedAt": null,
- "verificationStatus": null,
- "url": null,
+ "verificationStatus": "verified",
+ "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/discord",
  "icon": "assets/icons/discord.svg",
  "screenshots": [
   {
@@ -33,18 +53,39 @@
    "caption": "Jason's pointer in a Discord channel"
   }
  ],
- "homepage": null,
- "install": null,
- "grantCommands": [],
- "aiPrompt": null,
+ "homepage": "https://github.com/reply-team/jason-ai/tree/main/plugins/discord",
+ "install": {
+  "command": "jason plugin install discord",
+  "unix": [
+   "jason plugin install discord"
+  ],
+  "windows": [
+   "jason plugin install discord"
+  ]
+ },
+ "grantCommands": [
+  "jason plugin grant discord --http discord.com --actor human:<Name>",
+  "jason plugin grant discord --env DISCORD_WEBHOOK_ID --actor human:<Name>",
+  "jason plugin grant discord --env DISCORD_WEBHOOK_TOKEN --actor human:<Name>"
+ ],
+ "aiPrompt": "Run \"jason plugin info discord\" and show me what the plugin asks for. After I say yes, run \"jason plugin install discord\", then grant only what I confirm.",
  "execRequirements": [],
- "binding": null,
- "readmeHtml": null,
- "changelogHtml": null,
+ "binding": {
+  "type": "object",
+  "properties": {
+   "destination": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+   }
+  },
+  "additionalProperties": false
+ },
+ "readmeHtml": "<h2>The Discord plugin</h2>\n<p>Jason's notifications, posted to a <a href=\"https://discord.com\" rel=\"noopener noreferrer nofollow\">Discord</a> channel by a webhook you make: when something waits for you or went wrong — an approval, a question, a reply, work that failed, a block, an email that bounced, an account whose events were not read, an item held at a daily limit — a pointer arrives in the channel you chose. The pointer says how many, and where to look; <a href=\"https://github.com/reply-team/jason-ai/blob/d78889b5233c154014ee22f48910a964e0663394/docs/notifications.md\" rel=\"noopener noreferrer nofollow\">the notifications page</a> lists what it is sent for.</p>\n<p><strong>Proven against Discord's documentation only, not yet against the real service.</strong> Its tests run the package in Jason's plugin host against a stand-in that answers as Discord's published reference says Discord answers (<a href=\"https://docs.discord.com/developers/resources/webhook#execute-webhook\" rel=\"noopener noreferrer nofollow\">Execute Webhook</a>, the <a href=\"https://docs.discord.com/developers/topics/opcodes-and-status-codes\" rel=\"noopener noreferrer nofollow\">status and error codes</a> and the <a href=\"https://docs.discord.com/developers/topics/rate-limits\" rel=\"noopener noreferrer nofollow\">rate limits</a>); no message has been sent to Discord itself.</p>\n<h3>What it does</h3>\n<p>One thing: the delivery contract <a href=\"https://github.com/reply-team/jason-ai/blob/d78889b5233c154014ee22f48910a964e0663394/docs/contracts/notifications/notification.send.md\" rel=\"noopener noreferrer nofollow\"><code>notification.send</code></a>. It posts the pointer the runtime composes —</p>\n<blockquote><p>3 approvals and 1 question are waiting in Jason. Ask your agent what Jason is waiting for, or run jason approval list and jason decision list.</p></blockquote>\n<p>— as the plain text of one message, with Discord's Execute Webhook. <strong>Nothing else about the work travels</strong>: the runtime makes the pointer from counts and, when protective actions failed, at most three campaign ids, and the delivery contract says exactly what a pointer may carry. The title and the counts the contract hands a plugin are not sent.</p>\n<p>What leaves the machine is one request to <code>discord.com</code>: the pointer's text, and the webhook's id and token in the path of the request. The message is sent with no mention parsed from it (<code>allowed_mentions</code> empty), so nothing in a pointer can notify a member of the channel by name, by role or as <code>@everyone</code>. The webhook posts under the name and the avatar you gave it in Discord.</p>\n<h3>What you need</h3>\n<ul>\n<li><strong>A webhook in the channel.</strong> In Discord, open the server's settings, then <em>Integrations</em>, <em>Webhooks</em>, <em>New Webhook</em>; choose the channel, give it a name if you like, and press <em>Copy Webhook URL</em>. It takes the <em>Manage Webhooks</em> permission in that server.\n</li>\n<li><strong>Jason 0.52.5 or newer</strong>, which publishes this package for the install verb.\n</li>\n</ul>\n<p>The URL Discord copies has two parts after <code>/webhooks/</code>:</p>\n<pre><code data-lang=\"text\">https://discord.com/api/webhooks/1301234567890123456/AbCdEf...the-rest-of-the-token\n                                 └── the id ───────┘ └── the token ──────────────┘</code></pre>\n<p><strong>The token is the secret</strong>: whoever has it can post in your channel as the webhook, so keep it as you would a password. The id alone cannot post, but both are kept out of the binding: they are read only from the settings' <code>Plugins:Config</code> or from variables you grant, and the plugin host masks both wherever it writes. The reason is the id's shape. A settings file is read as text, and a string of digits in it is read back as a number, so an id could never reach a binding as the string its schema asks for, and at seventeen to twenty digits it is too long for a number to hold exactly. The configuration hands text over as it was written. A whole URL in a setting would not be masked in the line the host writes about the call, so the plugin refuses one where the token belongs.</p>\n<h3>Installing it</h3>\n<p><strong>1. Install the package.</strong> Every release of Jason from 0.52.5 on publishes it as <code>jason-plugin-discord.zip</code>, listed in that release's <code>checksums.txt</code>, and the Jason you run installs the one its own release published:</p>\n<pre><code data-lang=\"sh\">jason plugin install discord</code></pre>\n<p><strong>2. Name it, grant it and give it the id and the token</strong>, in <code>~/.jason/config/settings.json</code>:</p>\n<pre><code data-lang=\"json\">{\n  &quot;Notifications&quot;: {\n    &quot;Plugins&quot;: {\n      &quot;discord&quot;: { &quot;Binding&quot;: {} }\n    }\n  },\n  &quot;Plugins&quot;: {\n    &quot;Grants&quot;: {\n      &quot;discord&quot;: { &quot;Http&quot;: [&quot;discord.com&quot;] }\n    },\n    &quot;Config&quot;: {\n      &quot;discord&quot;: {\n        &quot;webhook_id&quot;: &quot;1301234567890123456&quot;,\n        &quot;token&quot;: &quot;the-last-part-of-the-webhook-url&quot;\n      }\n    }\n  }\n}</code></pre>\n<p>Three entries do three things. <code>Notifications:Plugins:discord</code> is what makes it a channel; a plugin not named there is never invoked, and the binding is empty because the webhook is named in the configuration. <code>Plugins:Grants:discord</code> gives the package the one host its manifest asks for; declaring is not permission. <code>Plugins:Config:discord</code> holds the id and the token, which the plugin reads with <code>host.config</code>. An id that is not 17 to 20 digits, or a token that is not the last part of the URL alone, is refused before any request, and what was written is not repeated in the failure.</p>\n<p><strong>The id and the token can instead come from the environment.</strong> Grant the variables as well — <code>&quot;discord&quot;: { &quot;Http&quot;: [&quot;discord.com&quot;], &quot;Env&quot;: [&quot;DISCORD_WEBHOOK_ID&quot;, &quot;DISCORD_WEBHOOK_TOKEN&quot;] }</code> — and put both in the environment of the runtime, not of your shell. A runtime started at logon, by a logon task, a LaunchAgent or a <code>systemd --user</code> unit, has the account's logon environment, not your shell's profile, so set them as user environment variables there. Each is read from the settings first and from its variable where the settings say nothing.</p>\n<p><strong>3. Reload:</strong></p>\n<pre><code data-lang=\"sh\">jason plugin reload\njason plugin list --human</code></pre>\n<p><code>discord</code> is listed <code>valid</code>, of kind <code>notification</code>. The next burst of waiting things is posted to your channel as well as shown as a toast.</p>\n<p><strong>4. Check:</strong></p>\n<pre><code data-lang=\"sh\">jason status</code></pre>\n<p>It prints JSON; read two checks in it. Under <code>notifications</code>, <code>discord</code> must not be named as a channel that cannot deliver: a binding that fails the package's schema shows there as &quot;discord is on but cannot deliver: binding_invalid&quot; with the reason, and a plugin that is not loaded as &quot;unavailable: not loaded&quot;. Under <code>plugin_grants</code>, <code>Http</code> must not be named for <code>discord</code>. <code>Env</code> may be named when you keep the id and the token in the settings file rather than in the environment: that is expected, not a fault, since the check names what a plugin asks for and is not granted, and it never decides whether Jason is ready.</p>\n<p>What the check cannot see is a secret or an address that is missing or wrong, such as a revoked webhook or a mistyped key: that shows only at the first delivery, in the same command, as the <code>notifications</code> check <code>failed</code> with its reason. A clean check does not prove a delivery. The first notification goes out when something first waits for you; there is no verb that sends a test one.</p>\n<h3>A second channel</h3>\n<p>Make a second webhook, and put its id and token beside the first under a name of your choosing — lower-case letters, digits, <code>-</code> and <code>_</code>, starting with a letter, such as <code>sales</code> — as <code>&lt;name&gt;_webhook_id</code> and <code>&lt;name&gt;_token</code> under <code>Plugins:Config:discord</code> (<code>&quot;sales_webhook_id&quot;: &quot;…&quot;</code>, <code>&quot;sales_token&quot;: &quot;…&quot;</code>), and name it in the binding: <code>&quot;Binding&quot;: { &quot;destination&quot;: &quot;sales&quot; }</code>. The name must start with a letter because a settings file reads a string of digits back as a number, so a name of digits alone would never reach the plugin as the string it asks for; a name that is not one is <code>binding_invalid</code>. The binding holds that name and nothing else. The installation still has one <code>discord</code> channel, which posts to the one destination its binding names: to post to two at once, a second package under another id is needed, as for any notification plugin. The variables stand in for the default destination only, the one a binding without a <code>destination</code> reads, and a named destination never falls back to the default's id or token.</p>\n<h3>What it reports</h3>\n<p>Every outcome is a line in the journal (<code>jason journal list --kind notification_sent</code>). The HTTP status decides; the message and the code in Discord's error body are passed on in the failure's message, cut at two hundred characters, and a rate limit's <code>retry_after</code> with them.</p>\n<table><thead><tr><th>Outcome</th><th>When</th></tr></thead><tbody>\n<tr><td><code>delivered</code></td><td>Discord answered 200 with the message it created, whose id is the receipt, or 204</td></tr>\n<tr><td><code>failed</code> <code>notification_unreachable</code> (transient)</td><td>no answer, a 429 (a rate limit, whichever its scope), a 5xx, or a 200 whose body is not the message Discord documents. The runtime tries once more, thirty seconds later</td></tr>\n<tr><td><code>failed</code> <code>notification_unauthorized</code> (permanent)</td><td>401, 403 or 404 — a token that does not work, or a webhook that was deleted — or no id or no token at all, or a value where the id or the token belongs that is not one. Nothing is sent in the last two cases</td></tr>\n<tr><td><code>failed</code> <code>notification_refused</code> (permanent)</td><td>any other answer, such as a 400, and a redirect</td></tr>\n<tr><td><code>failed</code> <code>capability_not_granted</code> (permanent)</td><td>no host is granted to the package, which is how it stands right after the install, until step 2, or a host other than <code>discord.com</code> is granted</td></tr>\n<tr><td><code>not_attempted</code> <code>binding_invalid</code></td><td>the binding has a <code>destination</code> that is not a name, or another field</td></tr>\n<tr><td><code>not_attempted</code> <code>unavailable</code></td><td>the package is not loaded</td></tr>\n</tbody></table>\n<p>The plugin asks Discord to confirm the message (<code>wait=true</code>), so a delivery is Discord's answer with the message it created and its id. A 200 with any other body, such as the page a proxy or a captive gateway answers in Discord's place, is <code>notification_unreachable</code>: nothing may have reached the channel, and a pointer that did not arrive is better tried again than counted as delivered. The cost is the other way round, a pointer that arrived and was answered wrongly on the way back is posted twice. The request carries the <code>User-Agent</code> Discord's reference asks of every client.</p>\n<p>A failure never fails the approval or the question the pointer was about: nothing waits on a notification.</p>\n<h3>What it cannot do</h3>\n<ul>\n<li><strong>It cannot tell whether you saw it.</strong> <code>delivered</code> means Discord accepted the message.\n</li>\n<li><strong>It sends the pointer and nothing else</strong>: no embed, no mention, no file, no name of its own — the delivery contract allows none.\n</li>\n<li><strong>One channel per installation, and not a forum.</strong> A binding names one destination, whose webhook posts to the one channel it was made in; a second channel at once would be a second package under another id. A forum or media channel takes a message only in a thread, which the binding cannot name, so Discord refuses it there.\n</li>\n</ul>",
+ "changelogHtml": "<h2>Changelog</h2>\n<p>This package versions independently of the Jason runtime, under SemVer.</p>\n<h3>1.0.3</h3>\n<p>Words only. In the <code>capability_not_granted</code> row, &quot;which is how it stands right after the install&quot; now belongs to &quot;no host is granted&quot;, not to the other host.</p>\n<h3>1.0.2</h3>\n<p>Words only. The README no longer lists <code>http_host_not_allowed</code> among the outcomes: the manifest asks for one host, so a grant of any other host is dropped when the package is loaded and the package stands with no host, which is <code>capability_not_granted</code>, and that row now says so.</p>\n<p>Words only. The README ends its set-up with a check: <code>jason status</code>, read under <code>notifications</code> and <code>plugin_grants</code>, with what it can and cannot see. It no longer sends the reader to <code>jason runtime status --human</code> for that.</p>\n<h3>1.0.1</h3>\n<p>Performs the same delivery contract, with the webhook's id and token both read from <code>Plugins:Config:discord</code> (<code>webhook_id</code> and <code>token</code>) or the variables <code>DISCORD_WEBHOOK_ID</code> and <code>DISCORD_WEBHOOK_TOKEN</code>, and an optional binding <code>destination</code> that names a second pair of keys, in place of 1.0.0's id in the binding: a settings file reads a string of digits back as a number, which at the id's length cannot hold it exactly, so an id could never reach a binding as the string its schema asks for. A binding that names a <code>webhook</code> is no longer accepted. No release has published 1.0.0, so no installed copy holds it, and its line stays on the digest list as the version the package had before this one.</p>\n<h3>1.0.0</h3>\n<p>First release. Performs the delivery contract <code>notification.send</code> version 1: Jason's pointer, posted as plain text to one Discord channel by an incoming webhook, with the webhook's id in the binding and its token from <code>Plugins:Config:discord:token</code> or <code>DISCORD_WEBHOOK_TOKEN</code>. What it does not do, and why, is in <a href=\"https://github.com/reply-team/jason-ai/blob/d78889b5233c154014ee22f48910a964e0663394/plugins/discord/README.md\" rel=\"noopener noreferrer nofollow\">README.md</a>.</p>",
  "related": [
   "slack",
+  "teams",
   "telegram",
-  "matrix",
-  "teams"
+  "matrix"
  ]
 }

@@ -2,30 +2,49 @@
  "schemaVersion": 2,
  "id": "teams",
  "name": "Microsoft Teams",
- "description": "Delivers Jason's pointer to a Microsoft Teams channel through a Workflows webhook.",
+ "description": "Delivers Jason's notifications to a Microsoft Teams channel or chat through a Workflows webhook - the pointer the runtime composes, and nothing else.",
  "author": "reply-team",
- "version": null,
+ "version": "1.0.2",
  "kind": "notification",
  "sourceType": "official",
- "availability": "coming-soon",
+ "availability": "installable",
  "category": "Notifications",
  "tags": [
   "chat"
  ],
- "repo": null,
- "path": null,
- "commit": null,
- "digest": null,
- "contracts": null,
+ "repo": "https://github.com/reply-team/jason-ai",
+ "path": "plugins/teams",
+ "commit": "d78889b5233c154014ee22f48910a964e0663394",
+ "digest": "sha256:74132fba5de42b63405e4a35cf7c9413e10daecd24aeab599c196c9e297f0a9c",
+ "contracts": {
+  "protocol": [
+   1
+  ],
+  "operations": [
+   1
+  ]
+ },
  "operations": [],
- "capabilities": null,
- "installCommand": null,
+ "capabilities": {
+  "http": [
+   "prod-00.westus.logic.azure.com"
+  ],
+  "httpAnyGrantedHost": true,
+  "exec": [],
+  "env": [
+   "TEAMS_WEBHOOK_URL"
+  ],
+  "api": [],
+  "files": false,
+  "subscriptions": []
+ },
+ "installCommand": "jason plugin install teams",
  "license": null,
  "stars": null,
- "addedAt": null,
+ "addedAt": "2026-12-20T00:00:00.000Z",
  "repositoryUpdatedAt": null,
- "verificationStatus": null,
- "url": null,
+ "verificationStatus": "verified",
+ "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/teams",
  "icon": "assets/icons/teams.svg",
  "screenshots": [
   {
@@ -33,18 +52,38 @@
    "caption": "Jason's pointer in a Teams channel"
   }
  ],
- "homepage": null,
- "install": null,
- "grantCommands": [],
- "aiPrompt": null,
+ "homepage": "https://github.com/reply-team/jason-ai/tree/main/plugins/teams",
+ "install": {
+  "command": "jason plugin install teams",
+  "unix": [
+   "jason plugin install teams"
+  ],
+  "windows": [
+   "jason plugin install teams"
+  ]
+ },
+ "grantCommands": [
+  "jason plugin grant teams --http prod-00.westus.logic.azure.com --actor human:<Name>",
+  "jason plugin grant teams --env TEAMS_WEBHOOK_URL --actor human:<Name>"
+ ],
+ "aiPrompt": "Run \"jason plugin info teams\" and show me what the plugin asks for. After I say yes, run \"jason plugin install teams\", then grant only what I confirm.",
  "execRequirements": [],
- "binding": null,
- "readmeHtml": null,
- "changelogHtml": null,
+ "binding": {
+  "type": "object",
+  "properties": {
+   "destination": {
+    "type": "string",
+    "pattern": "^[a-z][a-z0-9_-]{0,39}$"
+   }
+  },
+  "additionalProperties": false
+ },
+ "readmeHtml": "<h2>The Microsoft Teams plugin</h2>\n<p>Jason's notifications, delivered to a <a href=\"https://www.microsoft.com/microsoft-teams\" rel=\"noopener noreferrer nofollow\">Microsoft Teams</a> channel or chat: when something waits for you or went wrong — an approval, a question, a reply, work that failed, a block, an email that bounced, an account whose events were not read, an item held at a daily limit — a pointer is posted there by a Workflows flow. The pointer says how many, and where to look; <a href=\"https://github.com/reply-team/jason-ai/blob/d78889b5233c154014ee22f48910a964e0663394/docs/notifications.md\" rel=\"noopener noreferrer nofollow\">the notifications page</a> lists what it is sent for.</p>\n<p><strong>Proven against Microsoft's documentation only, not yet against the real service.</strong> Its tests run against a stand-in that answers the way Microsoft's published pages say a flow's webhook answers; no post has been made to a real Teams channel yet.</p>\n<h3>What it does</h3>\n<p>One thing: the delivery contract <a href=\"https://github.com/reply-team/jason-ai/blob/d78889b5233c154014ee22f48910a964e0663394/docs/contracts/notifications/notification.send.md\" rel=\"noopener noreferrer nofollow\"><code>notification.send</code></a>. It posts the pointer the runtime composes —</p>\n<blockquote><p>3 approvals and 1 question are waiting in Jason. Ask your agent what Jason is waiting for, or run jason approval list and jason decision list.</p></blockquote>\n<p>— to the URL a Teams Workflows flow gives, as the Adaptive Card envelope Microsoft documents for those webhooks, with one text block holding the pointer's text. <strong>Nothing else about the work travels</strong>: the runtime makes the pointer from counts and, when protective actions failed, at most three campaign ids, and the delivery contract says exactly what a pointer may carry.</p>\n<p>What leaves the machine is one request to your flow's host: the card, to the URL as you copied it. <strong>The whole URL is the credential</strong> — its <code>sig</code> parameter is what lets anybody who holds it post to your channel — so it is never part of the binding, and the plugin never logs it, returns it or repeats any part of it in a failure. The plugin host masks the whole value in every line it writes, and its own line about the call names the path, never the query that carries the signature.</p>\n<p>It supports the URL a Workflows flow gives. The Office 365 connectors' incoming webhooks were retired in May 2026, and their URLs do not work here.</p>\n<h3>What you need</h3>\n<ul>\n<li><strong>A Teams channel or chat</strong> you can post to, and the <strong>Workflows</strong> app in Teams.\n</li>\n<li><strong>A flow with the trigger &quot;When a Teams webhook request is received&quot;</strong>, which posts to that channel or chat.\n</li>\n<li><strong>Jason 0.52.5 or newer</strong>, which publishes this package for the install verb.\n</li>\n</ul>\n<h3>Installing it</h3>\n<p><strong>1. Make the flow and copy its URL.</strong> In Teams, open <strong>Workflows</strong>, create a flow from the template that posts to a channel (or a chat) when a webhook request is received, choose the team and channel, and finish. The last step shows the flow's URL: copy it whole. Do not cut it anywhere.</p>\n<p><strong>2. Place the package:</strong></p>\n<pre><code data-lang=\"sh\">jason plugin install teams</code></pre>\n<p><strong>3. Name it, grant its host and give it the URL</strong>, in <code>~/.jason/config/settings.json</code>:</p>\n<pre><code data-lang=\"json\">{\n  &quot;Notifications&quot;: {\n    &quot;Plugins&quot;: {\n      &quot;teams&quot;: { &quot;Enabled&quot;: true }\n    }\n  },\n  &quot;Plugins&quot;: {\n    &quot;Grants&quot;: {\n      &quot;teams&quot;: { &quot;Http&quot;: [&quot;prod-12.northeurope.logic.azure.com&quot;] }\n    },\n    &quot;Config&quot;: {\n      &quot;teams&quot;: { &quot;url&quot;: &quot;https://prod-12.northeurope.logic.azure.com:443/workflows/…/triggers/manual/paths/invoke?api-version=…&amp;sp=…&amp;sv=1.0&amp;sig=…&quot; }\n    }\n  }\n}</code></pre>\n<p>Naming the plugin under <code>Notifications:Plugins</code> is what makes it a channel; a plugin not named there is never invoked.</p>\n<p><strong>The URL</strong> is pasted as <code>url</code>, exactly as you copied it. Where <code>Plugins:Config:teams:url</code> says nothing, it is read from the environment variable <code>TEAMS_WEBHOOK_URL</code>: to keep it out of the settings file, grant that variable as well — <code>&quot;teams&quot;: { &quot;Http&quot;: [&quot;…&quot;], &quot;Env&quot;: [&quot;TEAMS_WEBHOOK_URL&quot;] }</code> — and put it in the environment of the runtime, not of your shell. A runtime started at logon has the account's logon environment, so set it as a user environment variable there.</p>\n<p><strong>The grant names your flow's host</strong>: the part of the URL between <code>https://</code> and the next <code>/</code> or <code>:</code>. It is your tenant's, so the manifest says <code>any_granted_host</code> and names only the example host Microsoft's documentation gives; the star in a grant means that example alone, so your host is named. From the command line:</p>\n<pre><code data-lang=\"sh\">jason plugin grant teams --http prod-12.northeurope.logic.azure.com --actor human:you@example.com</code></pre>\n<p><strong>4. Reload:</strong></p>\n<pre><code data-lang=\"sh\">jason plugin reload\njason plugin list --human</code></pre>\n<p><code>teams</code> is listed <code>valid</code>, of kind <code>notification</code>. The next burst of waiting things is posted to your channel as well as shown as a toast.</p>\n<p><strong>5. Check:</strong></p>\n<pre><code data-lang=\"sh\">jason status</code></pre>\n<p>It prints JSON; read two checks in it. Under <code>notifications</code>, <code>teams</code> must not be named as a channel that cannot deliver: a binding that fails the package's schema shows there as &quot;teams is on but cannot deliver: binding_invalid&quot; with the reason, and a plugin that is not loaded as &quot;unavailable: not loaded&quot;. Under <code>plugin_grants</code>, <code>Http</code> must not be named for <code>teams</code>: the grant is the host of your flow's URL, written in step 3. <code>Env</code> may be named when you keep the flow's URL in the settings file rather than in the environment: that is expected, not a fault, since the check names what a plugin asks for and is not granted, and it never decides whether Jason is ready.</p>\n<p>A granted host that is not your flow's is not shown here either; compare the two by eye.</p>\n<p>What the check cannot see is a secret or an address that is missing or wrong, such as a revoked webhook or a mistyped key: that shows only at the first delivery, in the same command, as the <code>notifications</code> check <code>failed</code> with its reason. A clean check does not prove a delivery. The first notification goes out when something first waits for you; there is no verb that sends a test one.</p>\n<h3>A second Teams channel</h3>\n<p>Make a second flow, and put its URL beside the first under a name of your choosing — a lower-case letter, then lower-case letters, digits, <code>-</code> and <code>_</code>, such as <code>&quot;sales&quot;: &quot;https://…&quot;</code> under <code>Plugins:Config:teams</code> — and name it in the binding: <code>&quot;Binding&quot;: { &quot;destination&quot;: &quot;sales&quot; }</code>. The name begins with a letter because a value of digits alone in <code>settings.json</code> is read back as a number, not as text (<a href=\"https://github.com/reply-team/jason-ai/blob/d78889b5233c154014ee22f48910a964e0663394/docs/routing.md\" rel=\"noopener noreferrer nofollow\">routing.md</a>, &quot;What a global binding cannot express&quot;), and the binding takes text. The binding holds that name and nothing else; a binding that holds a URL, or any field but <code>destination</code>, is refused. The installation still has one <code>teams</code> channel: to post to two at once, a second package under another id is needed, as for any notification plugin. <code>TEAMS_WEBHOOK_URL</code> stands in for the default destination only, the one a binding without a <code>destination</code> reads.</p>\n<h3>What it reports</h3>\n<p>Each notification is one line in the journal (<code>jason journal list --kind notification_sent</code>), with every channel's outcome. A failure says the status the flow answered and the plugin's own sentence; never the URL, the flow's own error text or the host's.</p>\n<table><thead><tr><th>Outcome</th><th>When</th></tr></thead><tbody>\n<tr><td><code>delivered</code></td><td>the flow answered 202 Accepted, the one answer Microsoft documents for a flow without a Response action. It means the flow accepted the request, not that Teams showed the card; there is no receipt</td></tr>\n<tr><td><code>failed</code> <code>notification_unreachable</code> (transient)</td><td>the flow's host did not answer, or answered 408, 429 or 5xx, or a 2xx that is not 202; a 429's <code>Retry-After</code> is said in the detail. The runtime tries once more, thirty seconds later</td></tr>\n<tr><td><code>failed</code> <code>notification_unauthorized</code> (permanent)</td><td>no URL was found; the value is not an <code>https</code> URL with a host, a path and a <code>sig</code> parameter, or holds a space or a <code>#</code>; or the flow answered 401, 403 or 404 (a wrong URL, a flow turned off or deleted)</td></tr>\n<tr><td><code>failed</code> <code>notification_refused</code> (permanent)</td><td>any other answer, such as 400 for a body the flow does not read</td></tr>\n<tr><td><code>failed</code> <code>http_host_not_allowed</code> (permanent)</td><td>a host is granted, but not the URL's: grant the host the URL names. The refusal names the host, never the path or the query</td></tr>\n<tr><td><code>failed</code> <code>capability_not_granted</code> (permanent)</td><td>no host is granted to the package at all, as right after <code>jason plugin install teams</code>: grant your flow's host (step 3)</td></tr>\n<tr><td><code>not_attempted</code> <code>binding_invalid</code></td><td>the binding fails the package's schema: a <code>destination</code> that is not a name beginning with a letter, or any other field</td></tr>\n<tr><td><code>not_attempted</code> <code>unavailable</code></td><td>the package is not loaded</td></tr>\n</tbody></table>\n<p>A 2xx other than 202, such as the page a proxy or a gateway answers in the flow's place, is <code>notification_unreachable</code>: nothing may have reached Teams, and a pointer that did not arrive is better tried again than counted as delivered. The cost is the other way round, a flow that took the request and was answered wrongly on the way back posts the card twice. Keep the template's trigger and no Response action, so that the flow answers 202.</p>\n<p>Every refusal the plugin makes of the URL is made before any request. A failure never fails the approval or the question the pointer was about: nothing waits on a notification.</p>\n<h3>What it cannot do</h3>\n<ul>\n<li><strong>It cannot tell whether the card was shown.</strong> A flow without a Response action answers 202 as soon as it is started; whether its next step posted the card is in the flow's run history in the Workflows app, which is where to look when <code>delivered</code> is reported and nothing appears.\n</li>\n<li><strong>It posts as the flow does</strong>, which Teams shows as the Workflows bot, not as you.\n</li>\n<li><strong>It sends the pointer and nothing else</strong>: no title, no buttons, no mention of its own making — the delivery contract allows none.\n</li>\n<li><strong>A flow edited to another trigger, or to an action that does not post the card, is not read</strong> the same way; keep the template's trigger. A flow given a Response action answers what that action says, which is not 202 unless it says so, and is not counted as delivered.\n</li>\n<li><strong>It is not yet proven against a real tenant.</strong> The answers it maps — the 401, 403 and 404 a wrong or deleted flow gets, a 429's <code>Retry-After</code>, whether a body other than a card is shown — are Microsoft's to confirm, and so is the status a real flow answers on success: 202 is documented only for the Logic Apps Request trigger, and the Teams pages give no status at all, so a flow that answers another 2xx is reported as <code>notification_unreachable</code>. The first real post is the check.\n</li>\n</ul>",
+ "changelogHtml": "<h2>Changelog</h2>\n<p>This package versions independently of the Jason runtime, under SemVer.</p>\n<h3>1.0.2</h3>\n<p>Words only. The README's check step says that a granted host that is not your flow's, the example host left in or a mistyped one, is not named under <code>plugin_grants</code> either, since Teams takes any granted host: compare the two by eye.</p>\n<h3>1.0.1</h3>\n<p>Words only. The refusal of a URL that holds a space or a <code>#</code> read &quot;holds holds&quot;; it now reads &quot;holds has a space or a #&quot;.</p>\n<p>Words only. The README ends its set-up with a check: <code>jason status</code>, read under <code>notifications</code> and <code>plugin_grants</code>, with what it can and cannot see. It no longer sends the reader to <code>jason runtime status --human</code> for that.</p>\n<h3>1.0.0</h3>\n<p>First release. Performs the delivery contract <code>notification.send</code> version 1: Jason's pointer, posted as an Adaptive Card to a Microsoft Teams channel or chat by a Workflows flow, with the flow's whole URL from <code>Plugins:Config:teams:url</code> (or a named destination) or <code>TEAMS_WEBHOOK_URL</code>. Proven against Microsoft's documentation only. What it does not do, and why, is in <a href=\"https://github.com/reply-team/jason-ai/blob/d78889b5233c154014ee22f48910a964e0663394/plugins/teams/README.md\" rel=\"noopener noreferrer nofollow\">README.md</a>.</p>",
  "related": [
+  "discord",
   "slack",
   "telegram",
-  "discord",
   "matrix"
  ]
 }

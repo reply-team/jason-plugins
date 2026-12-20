@@ -53,8 +53,8 @@ test("catalog.json keeps the published schema", () => {
   }
 });
 
-test("each of the 25 planned plugins is a Coming soon entry by the Reply team, with nothing to install", () => {
-  assert.equal(comingSoon.length, 25);
+test("each of the 19 planned plugins is a Coming soon entry by the Reply team, with nothing to install", () => {
+  assert.equal(comingSoon.length, 19);
   assert.equal(installable.length + comingSoon.length, catalog.plugins.length);
   assert.ok(!existsSync(new URL("samples", root)), "no placeholder packages");
   for (const p of comingSoon) {
@@ -94,9 +94,9 @@ test("the catalog lists the registry, each plugin once, with its own file", () =
   }
 });
 
-test("the five installable official plugins are verified, installed by id, and carry no star count", () => {
+test("the eleven installable official plugins are verified, installed by id, and carry no star count", () => {
   const official = installable.filter((p) => p.sourceType === "official");
-  assert.deepEqual(official.map((p) => p.id).sort(), ["journal-forwarder", "ntfy", "reply", "slack", "telegram"]);
+  assert.deepEqual(official.map((p) => p.id).sort(), ["discord", "hubspot", "journal-forwarder", "ntfy", "pipedrive", "pushover", "reply", "resend-email", "slack", "teams", "telegram"]);
   for (const p of official) { assert.equal(p.verificationStatus, "verified"); assert.equal(p.installCommand, `jason plugin install ${p.id}`); assert.equal(p.stars, null); }
 });
 

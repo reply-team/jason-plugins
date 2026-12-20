@@ -43,9 +43,9 @@
  "readmeHtml": null,
  "changelogHtml": null,
  "related": [
-  "attio",
   "hubspot",
   "pipedrive",
+  "attio",
   "journal-forwarder"
  ]
 }
