@@ -3,7 +3,7 @@
 import { parseYaml } from "./yaml.mjs";
 
 export const KINDS = ["provider", "notification", "subscriber"];
-export const OFFICIAL_IDS = ["reply", "ntfy", "slack", "telegram", "journal-forwarder"];
+export const OFFICIAL_IDS = ["reply", "ntfy", "slack", "telegram", "journal-forwarder", "discord", "pushover", "teams", "resend-email", "hubspot", "pipedrive"];
 const ID = /^[a-z][a-z0-9-]{1,63}$/;
 const VERSION = /^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$/;
 const OPERATION = /^[a-z][a-z0-9_]*(\.[a-z][a-z0-9_]*)+$/;

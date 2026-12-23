@@ -65,7 +65,7 @@ test("an outside author's card keeps the repository's stars and carries no Offic
 });
 
 test("a Coming soon card says so, by the Reply team, with no version, no stars and nothing to install", () => {
-  assert.equal(comingSoonIds.length, 25);
+  assert.equal(comingSoonIds.length, 19);
   for (const id of comingSoonIds) {
     const p = byId(id);
     for (const variant of ["card", "feature", "medium", "compact"]) {
