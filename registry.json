@@ -211,7 +211,7 @@
     {
       "id": "hubspot",
       "repo": "https://github.com/reply-team/jason-ai",
-      "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+      "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
       "path": "plugins/hubspot",
       "category": "CRM",
       "tags": ["crm", "timeline"],
@@ -235,7 +235,7 @@
     {
       "id": "pipedrive",
       "repo": "https://github.com/reply-team/jason-ai",
-      "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+      "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
       "path": "plugins/pipedrive",
       "category": "CRM",
       "tags": ["crm", "notes"],
@@ -259,7 +259,7 @@
     {
       "id": "discord",
       "repo": "https://github.com/reply-team/jason-ai",
-      "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+      "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
       "path": "plugins/discord",
       "category": "Notifications",
       "tags": ["chat"],
@@ -271,7 +271,7 @@
     {
       "id": "teams",
       "repo": "https://github.com/reply-team/jason-ai",
-      "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+      "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
       "path": "plugins/teams",
       "category": "Notifications",
       "tags": ["chat"],
@@ -283,7 +283,7 @@
     {
       "id": "pushover",
       "repo": "https://github.com/reply-team/jason-ai",
-      "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+      "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
       "path": "plugins/pushover",
       "category": "Notifications",
       "tags": ["push", "mobile"],
@@ -295,7 +295,7 @@
     {
       "id": "resend-email",
       "repo": "https://github.com/reply-team/jason-ai",
-      "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+      "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
       "path": "plugins/resend-email",
       "category": "Notifications",
       "tags": ["email"],

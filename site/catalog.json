@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-23T00:38:17.574Z",
+ "generatedAt": "2026-12-23T13:54:58.902Z",
  "marketplace": "https://github.com/reply-team/jason-plugins",
  "runtime": "https://github.com/reply-team/jason-ai",
  "links": {
@@ -194,7 +194,7 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/discord",
-   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
    "digest": "sha256:c4fbc70c918328a0a82b9f14037ea883cb7a539f1a0525580f931123022381bd",
    "contracts": {
     "protocol": [
@@ -225,7 +225,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/discord",
+   "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/discord",
    "icon": "assets/icons/discord.svg",
    "screenshots": [
     {
@@ -357,7 +357,7 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/hubspot",
-   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
    "digest": "sha256:215eb4bc4c7d5b14c59a7e395b5580e579c00cec3708f5cbbcc86c6e5d96401b",
    "contracts": {
     "protocol": [
@@ -394,7 +394,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/hubspot",
+   "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/hubspot",
    "icon": "assets/icons/hubspot.svg",
    "screenshots": [
     {
@@ -908,7 +908,7 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/pipedrive",
-   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
    "digest": "sha256:e7cc2a2821ca14cfe84880efe5d34c555c9385a746a129687d7d5a4e04ccbf4b",
    "contracts": {
     "protocol": [
@@ -945,7 +945,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/pipedrive",
+   "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/pipedrive",
    "icon": "assets/icons/pipedrive.svg",
    "screenshots": []
   },
@@ -965,7 +965,7 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/pushover",
-   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
    "digest": "sha256:379e67490a341f24d192ded3ff6fddbf3a168913f290659c53a100135184c7a0",
    "contracts": {
     "protocol": [
@@ -996,7 +996,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/pushover",
+   "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/pushover",
    "icon": "assets/icons/pushover.svg",
    "screenshots": [
     {
@@ -1109,7 +1109,7 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/resend-email",
-   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
    "digest": "sha256:cf166bcc7a0031a79e9f5dc51b1a00e54bf7ca7b2199fd0c670b30328d1e6553",
    "contracts": {
     "protocol": [
@@ -1141,7 +1141,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/resend-email",
+   "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/resend-email",
    "icon": "assets/icons/resend-email.svg",
    "screenshots": [
     {
@@ -1295,7 +1295,7 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/teams",
-   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
    "digest": "sha256:cbe82c651d384d3bbe9aac10a58c6befe3b8cc3a7f406a68b0fb612af882defa",
    "contracts": {
     "protocol": [
@@ -1325,7 +1325,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/teams",
+   "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/teams",
    "icon": "assets/icons/teams.svg",
    "screenshots": [
     {
