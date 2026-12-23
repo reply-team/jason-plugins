@@ -1,4 +1,4 @@
-// What the site, the docs and the agent-facing files say matches what Jason 0.52.4 does, and the catalog's address is
+// What the site, the docs and the agent-facing files say matches what Jason 0.52.5 does, and the catalog's address is
 // written once. These read the files of the tree, so a page that shows a verb Jason does not have fails here.
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
@@ -17,11 +17,11 @@ const WORDS = tracked.filter((path) =>
   /^site\/[a-z-]+\.(html|txt)$/.test(path) || /^site\/assets\/js\//.test(path) || /^site\/plugins\/.+\.json$/.test(path)
   || /^docs\/.+\.md$/.test(path) || path === "README.md" || /^templates\/.+\.md$/.test(path) || path === "scripts/lib/catalog.mjs");
 
-// The `jason plugin` verbs Jason 0.52.4 has. `update` and `remove` of one plugin come later in the release: no page shows them.
+// The `jason plugin` verbs Jason 0.52.5 has.
 const OURS = ["reply", "journal-forwarder", "ntfy", "slack", "telegram", "discord", "pushover", "teams", "resend-email", "hubspot", "pipedrive"];
-const VERBS = ["search", "info", "install", "list", "grant", "revoke", "reload", "validate", "new", "submit"];
+const VERBS = ["search", "info", "install", "list", "grant", "revoke", "reload", "validate", "new", "submit", "update", "remove", "set-config", "unset-config"];
 
-test("no page, guide or prompt shows a `jason plugin` verb that 0.52.4 does not have", () => {
+test("no page, guide or prompt shows a `jason plugin` verb that 0.52.5 does not have", () => {
   for (const path of WORDS) {
     for (const [, verb] of text(path).matchAll(/jason plugin ([a-z][a-z-]*)/g)) assert.ok(VERBS.includes(verb), `${path}: jason plugin ${verb}`);
   }
