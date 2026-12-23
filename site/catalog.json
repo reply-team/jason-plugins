@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-20T19:00:15.444Z",
+ "generatedAt": "2026-12-23T00:38:17.574Z",
  "marketplace": "https://github.com/reply-team/jason-plugins",
  "runtime": "https://github.com/reply-team/jason-ai",
  "links": {
@@ -184,7 +184,7 @@
    "name": "Discord",
    "description": "Delivers Jason's notifications to a Discord channel through a webhook - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": "1.0.3",
+   "version": "1.1.3",
    "kind": "notification",
    "sourceType": "official",
    "availability": "installable",
@@ -194,8 +194,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/discord",
-   "commit": "d78889b5233c154014ee22f48910a964e0663394",
-   "digest": "sha256:3f39e815f11a5b6df3374e6d88c7f57a099fe528d476397ac71c2a5854c33672",
+   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "digest": "sha256:c4fbc70c918328a0a82b9f14037ea883cb7a539f1a0525580f931123022381bd",
    "contracts": {
     "protocol": [
      1
@@ -225,7 +225,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/discord",
+   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/discord",
    "icon": "assets/icons/discord.svg",
    "screenshots": [
     {
@@ -344,9 +344,9 @@
   {
    "id": "hubspot",
    "name": "HubSpot",
-   "description": "Adds a note to the HubSpot contact for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out - facts and classification, never a reply's text. It changes and deletes nothing, and creates a contact only where you turn that on.",
+   "description": "Adds a note to the HubSpot contact for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out - facts and classification, never a reply's text. It changes no field a person set and deletes nothing, and creates a contact only for a message Jason sent, where you turn that on.",
    "author": "reply-team",
-   "version": "1.0.2",
+   "version": "1.1.5",
    "kind": "subscriber",
    "sourceType": "official",
    "availability": "installable",
@@ -357,8 +357,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/hubspot",
-   "commit": "d78889b5233c154014ee22f48910a964e0663394",
-   "digest": "sha256:4f59cc784d19701c6412d25c050405981712371a045793ae771be4db784e0cbb",
+   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "digest": "sha256:215eb4bc4c7d5b14c59a7e395b5580e579c00cec3708f5cbbcc86c6e5d96401b",
    "contracts": {
     "protocol": [
      1
@@ -394,7 +394,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/hubspot",
+   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/hubspot",
    "icon": "assets/icons/hubspot.svg",
    "screenshots": [
     {
@@ -895,9 +895,9 @@
   {
    "id": "pipedrive",
    "name": "Pipedrive",
-   "description": "Adds a note to the Pipedrive person for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out - facts and classification, never a reply's text. It changes and deletes nothing, and creates a person only where you turn that on.",
+   "description": "Adds a note to the Pipedrive person for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out - facts and classification, never a reply's text. It changes no field a person set and deletes nothing, and creates a person only for a message Jason sent, where you turn that on.",
    "author": "reply-team",
-   "version": "1.0.2",
+   "version": "1.1.5",
    "kind": "subscriber",
    "sourceType": "official",
    "availability": "installable",
@@ -908,8 +908,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/pipedrive",
-   "commit": "d78889b5233c154014ee22f48910a964e0663394",
-   "digest": "sha256:cc012841be5d438f365839c644881e0dc6b8dbe917677de96f5aebdf7130b233",
+   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "digest": "sha256:e7cc2a2821ca14cfe84880efe5d34c555c9385a746a129687d7d5a4e04ccbf4b",
    "contracts": {
     "protocol": [
      1
@@ -945,7 +945,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/pipedrive",
+   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/pipedrive",
    "icon": "assets/icons/pipedrive.svg",
    "screenshots": []
   },
@@ -954,7 +954,7 @@
    "name": "Pushover",
    "description": "Delivers Jason's notifications to a Pushover account or group - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": "1.0.2",
+   "version": "1.1.3",
    "kind": "notification",
    "sourceType": "official",
    "availability": "installable",
@@ -965,8 +965,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/pushover",
-   "commit": "d78889b5233c154014ee22f48910a964e0663394",
-   "digest": "sha256:827d6d622d376fc5ef751b02a3182de921bfa42b578c2193041c55ca2b5ccbda",
+   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "digest": "sha256:379e67490a341f24d192ded3ff6fddbf3a168913f290659c53a100135184c7a0",
    "contracts": {
     "protocol": [
      1
@@ -996,7 +996,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/pushover",
+   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/pushover",
    "icon": "assets/icons/pushover.svg",
    "screenshots": [
     {
@@ -1099,7 +1099,7 @@
    "name": "Resend email",
    "description": "Delivers Jason's notifications as an email sent through Resend - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": "1.0.1",
+   "version": "1.1.3",
    "kind": "notification",
    "sourceType": "official",
    "availability": "installable",
@@ -1109,8 +1109,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/resend-email",
-   "commit": "d78889b5233c154014ee22f48910a964e0663394",
-   "digest": "sha256:6a01a092d7cef950bbd0c3fa2a754174529dcb46e7f1e3decb9b13821481039e",
+   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "digest": "sha256:cf166bcc7a0031a79e9f5dc51b1a00e54bf7ca7b2199fd0c670b30328d1e6553",
    "contracts": {
     "protocol": [
      1
@@ -1141,7 +1141,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/resend-email",
+   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/resend-email",
    "icon": "assets/icons/resend-email.svg",
    "screenshots": [
     {
@@ -1285,7 +1285,7 @@
    "name": "Microsoft Teams",
    "description": "Delivers Jason's notifications to a Microsoft Teams channel or chat through a Workflows webhook - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": "1.0.2",
+   "version": "1.1.2",
    "kind": "notification",
    "sourceType": "official",
    "availability": "installable",
@@ -1295,8 +1295,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/teams",
-   "commit": "d78889b5233c154014ee22f48910a964e0663394",
-   "digest": "sha256:74132fba5de42b63405e4a35cf7c9413e10daecd24aeab599c196c9e297f0a9c",
+   "commit": "01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa",
+   "digest": "sha256:cbe82c651d384d3bbe9aac10a58c6befe3b8cc3a7f406a68b0fb612af882defa",
    "contracts": {
     "protocol": [
      1
@@ -1308,7 +1308,7 @@
    "operations": [],
    "capabilities": {
     "http": [
-     "prod-00.westus.logic.azure.com"
+     "default0a1b2c3d4e5f60718293a4b5c6d7e8.f9.environment.api.powerplatform.com"
     ],
     "httpAnyGrantedHost": true,
     "exec": [],
@@ -1325,7 +1325,7 @@
    "addedAt": "2026-12-20T00:00:00.000Z",
    "repositoryUpdatedAt": null,
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/d78889b5233c154014ee22f48910a964e0663394/plugins/teams",
+   "url": "https://github.com/reply-team/jason-ai/tree/01c9c8dd3e1429a5ad63b1d3d0b92ab98ff82dfa/plugins/teams",
    "icon": "assets/icons/teams.svg",
    "screenshots": [
     {
