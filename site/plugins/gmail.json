@@ -43,9 +43,9 @@
  "readmeHtml": null,
  "changelogHtml": null,
  "related": [
-  "outlook",
-  "heyreach",
-  "twilio-sms",
-  "whatsapp-cloud"
+  "reply",
+  "resend-email",
+  "apollo",
+  "hunter"
  ]
 }
