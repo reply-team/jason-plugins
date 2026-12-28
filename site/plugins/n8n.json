@@ -49,8 +49,8 @@
  "changelogHtml": null,
  "related": [
   "journal-forwarder",
-  "bigquery",
   "google-sheets",
-  "notion"
+  "notion",
+  "ntfy"
  ]
 }

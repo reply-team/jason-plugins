@@ -53,8 +53,8 @@ test("catalog.json keeps the published schema", () => {
   }
 });
 
-test("each of the 19 planned plugins is a Coming soon entry by the Reply team, with nothing to install", () => {
-  assert.equal(comingSoon.length, 19);
+test("each of the 10 planned plugins is a Coming soon entry by the Reply team, with nothing to install", () => {
+  assert.equal(comingSoon.length, 10);
   assert.equal(installable.length + comingSoon.length, catalog.plugins.length);
   assert.ok(!existsSync(new URL("samples", root)), "no placeholder packages");
   for (const p of comingSoon) {

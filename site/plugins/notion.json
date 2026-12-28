@@ -43,9 +43,9 @@
  "readmeHtml": null,
  "changelogHtml": null,
  "related": [
-  "bigquery",
   "google-sheets",
   "journal-forwarder",
-  "n8n"
+  "n8n",
+  "pipedrive"
  ]
 }

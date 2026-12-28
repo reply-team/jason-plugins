@@ -43,9 +43,9 @@
  "readmeHtml": null,
  "changelogHtml": null,
  "related": [
-  "bigquery",
   "notion",
   "journal-forwarder",
-  "n8n"
+  "n8n",
+  "hubspot"
  ]
 }
