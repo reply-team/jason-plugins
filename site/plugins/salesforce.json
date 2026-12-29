@@ -2,50 +2,94 @@
  "schemaVersion": 2,
  "id": "salesforce",
  "name": "Salesforce",
- "description": "Logs Jason's sends and replies as activities on the Salesforce lead or contact, through the Salesforce CLI that holds the sign-in.",
+ "description": "Logs a completed task on the Salesforce contact or lead for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out, through the sf CLI that holds the sign-in - facts and classification, never a reply's text. It changes no field a person set and deletes nothing, and creates a lead only for a message Jason sent, where you turn that on.",
  "author": "reply-team",
- "version": null,
+ "version": "1.0.2",
  "kind": "subscriber",
  "sourceType": "official",
- "availability": "coming-soon",
+ "availability": "installable",
  "category": "CRM",
  "tags": [
   "crm",
   "activities"
  ],
- "repo": null,
- "path": null,
- "commit": null,
- "digest": null,
- "contracts": null,
+ "repo": "https://github.com/reply-team/jason-ai",
+ "path": "plugins/salesforce",
+ "commit": "cd816102d202916e63a21818930ed880018be4fc",
+ "digest": "sha256:66238c5b8311a37dbc855944a4a4d2cb733f7fc00c3214d67e0046411111c2a5",
+ "contracts": {
+  "protocol": [
+   1
+  ],
+  "operations": []
+ },
  "operations": [],
- "capabilities": null,
- "installCommand": null,
- "license": null,
+ "capabilities": {
+  "http": [
+   "mydomainname.my.salesforce.com"
+  ],
+  "httpAnyGrantedHost": true,
+  "exec": [
+   "sf"
+  ],
+  "env": [],
+  "api": [
+   "read"
+  ],
+  "files": false,
+  "subscriptions": [
+   "message_sent_observed",
+   "provider_send_observed",
+   "message_bounce_observed",
+   "inbound_reply_observed",
+   "reply_classified",
+   "suppression_added"
+  ]
+ },
+ "installCommand": "jason plugin install salesforce",
+ "license": "MIT",
  "stars": null,
- "addedAt": null,
- "repositoryUpdatedAt": null,
- "verificationStatus": null,
- "url": null,
+ "addedAt": "2026-12-29T01:26:41.000Z",
+ "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+ "verificationStatus": "verified",
+ "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/salesforce",
  "icon": "assets/icons/salesforce.svg",
- "screenshots": [
+ "screenshots": [],
+ "homepage": "https://github.com/reply-team/jason-ai/tree/main/plugins/salesforce",
+ "install": {
+  "command": "jason plugin install salesforce",
+  "unix": [
+   "jason plugin install salesforce"
+  ],
+  "windows": [
+   "jason plugin install salesforce"
+  ]
+ },
+ "grantCommands": [
+  "jason plugin grant salesforce --http mydomainname.my.salesforce.com --actor human:<Name>",
+  "jason plugin grant salesforce --exec sf --actor human:<Name>",
+  "jason plugin grant salesforce --api \"read\" --actor human:<Name>",
+  "jason plugin grant salesforce --subscription message_sent_observed --actor human:<Name>",
+  "jason plugin grant salesforce --subscription provider_send_observed --actor human:<Name>",
+  "jason plugin grant salesforce --subscription message_bounce_observed --actor human:<Name>",
+  "jason plugin grant salesforce --subscription inbound_reply_observed --actor human:<Name>",
+  "jason plugin grant salesforce --subscription reply_classified --actor human:<Name>",
+  "jason plugin grant salesforce --subscription suppression_added --actor human:<Name>"
+ ],
+ "aiPrompt": "Run \"jason plugin info salesforce\" and show me what the plugin asks for. After I say yes, run \"jason plugin install salesforce\", then grant only what I confirm.",
+ "execRequirements": [
   {
-   "src": "assets/shots/salesforce-1.jpg",
-   "caption": "Sends and replies, logged as activities"
+   "name": "sf",
+   "minVersion": "2.136.8"
   }
  ],
- "homepage": null,
- "install": null,
- "grantCommands": [],
- "aiPrompt": null,
- "execRequirements": [],
  "binding": null,
- "readmeHtml": null,
- "changelogHtml": null,
+ "readmeHtml": "<h2>The Salesforce plugin</h2>\n<p>What Jason did and what came back, logged on the Salesforce contact or lead it concerns: for each message Jason sent, once a read of its status finds it sent, each reply, Jason's verdict on a reply, each bounce and each opt-out, one completed task on the person's record in <a href=\"https://www.salesforce.com\" rel=\"noopener noreferrer nofollow\">Salesforce</a>. Facts and classification only, never a reply's text.</p>\n<h3>What it does</h3>\n<p>One thing: the subscription contract <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/subscriptions/subscription.handle.md\" rel=\"noopener noreferrer nofollow\"><code>subscription.handle</code></a>, for six journal kinds. For each line of a kind you grant it, it finds the person in Salesforce by email address, looks whether it already logged this fact there, and if not logs one task:</p>\n<table><thead><tr><th>Journal kind</th><th>The task says</th></tr></thead><tbody>\n<tr><td><code>message_sent_observed</code></td><td>Jason sent a message by email (or LinkedIn) in the campaign, and through which plugin.</td></tr>\n<tr><td><code>provider_send_observed</code></td><td>A message went in the provider's campaign behind the Jason campaign, read from the account.</td></tr>\n<tr><td><code>message_bounce_observed</code></td><td>A message Jason sent bounced: hard or soft, with the provider's own word for it; where the bounce stops the address, that Jason stopped writing to it.</td></tr>\n<tr><td><code>inbound_reply_observed</code></td><td>The person wrote back, on which channel, in which campaign; that the provider marks it as asking for a meeting, where it does.</td></tr>\n<tr><td><code>reply_classified</code></td><td>The verdict on a reply: the category, how sure, what to do, and whether a person or Jason recorded it.</td></tr>\n<tr><td><code>suppression_added</code></td><td>The address was put on Jason's do-not-contact list. Email only.</td></tr>\n</tbody></table>\n<p><strong>The task.</strong> Its subject begins <code>Jason:</code>, its due date is the fact's own day in UTC, its status is <code>Completed</code> unless you set another, and its owner is the user signed in to <code>sf</code>. The last line of its description is a marker such as <code>jason:line:jrn_01K…</code>, which the plugin finds the task by when the same line comes again. Leave the subject's beginning and the marker as they are: a task without either is not recognised, and a line handed again would log a second one.</p>\n<p><strong>Which person.</strong> The contact that holds the address; where there is none, the lead that does and is not converted. Where several do, the first by record id, every time while the records holding the address do not change. A person the signed-in user cannot see is, for the plugin, a person Salesforce does not hold.</p>\n<p><strong>When a sent message is logged.</strong> <code>message_sent_observed</code> is written when a read of the send's status (<a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/message.status.md\" rel=\"noopener noreferrer nofollow\"><code>message.status</code></a>) finds it sent, not at the moment of sending. Jason makes that read by itself for a send scheduled for a set time; any other waits for a role or a person to ask.</p>\n<p><strong>What it never does.</strong> It never reads or writes a reply's text: the one Runtime API operation it calls is <code>contact.get</code>, for the person's email address and, where it creates a lead, their name, company and title. It changes no field a person set and deletes nothing in Salesforce: it reads by queries and adds tasks. The fields Salesforce computes, such as a record's last activity, move as they do for any task, and your org's own automations run on a new task or lead as they do on one made by hand. It writes nothing into Jason.</p>\n<p><strong>What leaves the machine</strong> is requests to your org's own address, and nothing else. Each query travels in the body of a request, so the person's address is in no URL. The plugin host logs a request's path and a program's arguments; neither carries an address, a name or the token, and no failure or envelope does either.</p>\n<h3>What you need</h3>\n<ul>\n<li><strong>A Salesforce org whose edition allows the API</strong>, and a user who may read contacts and leads and create tasks, and leads where you turn that on.\n</li>\n<li><strong>The Salesforce CLI, <code>sf</code>, 2.136.8 or later</strong>, where the runtime can see it (<a href=\"https://developer.salesforce.com/tools/salesforcecli\" rel=\"noopener noreferrer nofollow\">Salesforce's page</a>). That release, of 27 May 2026, is the first with the command the plugin asks for the token with. <code>sf --version</code> says yours. On macOS and Linux any of Salesforce's installations will do. <strong>On Windows install it with npm</strong>, <code>npm install --global @salesforce/cli</code>, which needs Node.js: Jason does not start the <code>sf</code> that Salesforce's Windows installer places, because that one is a script only a shell can run, and <code>jason plugin list</code> then shows the plugin as unavailable (<code>executable_not_runnable</code>).\n</li>\n<li><strong><code>sf</code> in place for as long as the plugin is granted a journal kind.</strong> While Jason finds no <code>sf</code> it can start, the plugin is unavailable, and each kind granted to it waits at the line it reached, for every other plugin granted that kind too: HubSpot's or the journal forwarder's lines of that kind wait with it. No line is lost. The way out is to install <code>sf</code> and run <code>jason plugin reload</code>, or to take the kinds back: <code>jason plugin revoke salesforce --subscription '*' --actor human:&lt;Your name&gt;</code>, or <code>--subscription &lt;kind&gt;</code> for each kind granted by name.\n</li>\n<li><strong>Perhaps an admin, once.</strong> The browser sign-in of step 1 may need the permission <em>Approve Uninstalled Connected Apps</em>, which admins have by default.\n</li>\n</ul>\n<p><strong>What granting <code>sf</code> allows.</strong> The plugin keeps no token and has no setting for one. For each line that needs Salesforce it runs <code>sf org auth show-access-token --json</code>, and the CLI answers with an access token of the user you signed in. It lives in that one run and goes to your org alone: into no log, no journal line, no error and nothing a role is handed. The token does whatever that user may do in the org, not only what this plugin does with it; and a grant of <code>sf</code> is a grant of every command of that program, on every org it is signed in to on this computer. Sign in a user with no more rights than the plugin needs. Salesforce says of these commands: &quot;We also recommend prohibiting these <code>sf org auth show-*</code> commands from any AI coding agent's permissions&quot; (<a href=\"https://github.com/forcedotcom/cli/issues/3560\" rel=\"noopener noreferrer nofollow\">its announcement</a>). This plugin is fixed code and no agent, but an agent on this computer that may run <code>sf</code> can ask for the same token: deny it those commands in its own permission settings.</p>\n<h3>Installing it</h3>\n<p><strong>1. Sign in</strong>, as the user the tasks are to be logged by, under the account of this computer the runtime runs as:</p>\n<pre><code data-lang=\"sh\">sf org login web --set-default --alias my-org\nsf org display</code></pre>\n<p><code>sf org display</code> shows your org's address as <em>Instance Url</em>, such as <code>https://acme.my.salesforce.com</code>. It is not the address your browser shows, which ends in <code>lightning.force.com</code>.</p>\n<p><strong>2. Install the package</strong>:</p>\n<pre><code data-lang=\"sh\">jason plugin install salesforce</code></pre>\n<p><strong>3. Give it your org's address</strong>, with your name:</p>\n<pre><code data-lang=\"sh\">echo https://acme.my.salesforce.com | jason plugin set-config salesforce instance_url --actor human:&lt;Your name&gt;</code></pre>\n<p><strong>4. Grant it what it asks for</strong>: the program, your org's host (the address without <code>https://</code>), the read of a person, and the kinds:</p>\n<pre><code data-lang=\"sh\">jason plugin grant salesforce --exec sf --actor human:&lt;Your name&gt;\njason plugin grant salesforce --http acme.my.salesforce.com --actor human:&lt;Your name&gt;\njason plugin grant salesforce --api read --actor human:&lt;Your name&gt;\njason plugin grant salesforce --subscription '*' --actor human:&lt;Your name&gt;</code></pre>\n<p><code>--subscription '*'</code> admits the six kinds; name one kind at a time instead to take fewer. The host has to be yours by name: the one the manifest names, <code>mydomainname.my.salesforce.com</code>, is the placeholder of Salesforce's reference, and <code>'*'</code> would grant that one alone.</p>\n<p>From then on each new line of a granted kind becomes a task. Older facts come only when you ask for them, by <code>jason subscription rewind</code>.</p>\n<h3>Settings</h3>\n<table><thead><tr><th>Key</th><th>What it says</th></tr></thead><tbody>\n<tr><td><code>instance_url</code></td><td>Required. Your org's own address.</td></tr>\n<tr><td><code>target_org</code></td><td>The alias <code>sf</code> knows the org by, where it is not the CLI's default org. An alias, never a username: a username has the form of an email address, and the plugin host logs the command line. <code>sf alias set my-org=&lt;username&gt;</code> makes one. It must be the org of <code>instance_url</code>.</td></tr>\n<tr><td><code>create_leads</code></td><td><code>true</code> creates a missing lead (below), also for a person whose record the user signed in to <code>sf</code> cannot see. Off when unset.</td></tr>\n<tr><td><code>task_status</code></td><td>The status each task is saved with, one your org counts as closed. <code>Completed</code> when unset; an org that renamed that status needs its own word here.</td></tr>\n</tbody></table>\n<p>Set each with <code>jason plugin set-config salesforce &lt;key&gt; --actor human:&lt;Your name&gt;</code>, which reads the value from standard input, or write it by hand in <code>~/.jason/config/settings.json</code> and run <code>jason plugin reload</code>. The block below shows only the keys to <strong>add</strong> inside the <code>Plugins</code> object the file already has; never paste it in place of the file.</p>\n<pre><code data-lang=\"json\">{ &quot;Plugins&quot;: { &quot;Config&quot;: { &quot;salesforce&quot;: { &quot;target_org&quot;: &quot;my-org&quot;, &quot;create_leads&quot;: &quot;true&quot; } } } }</code></pre>\n<h3>Creating leads</h3>\n<p>By default a fact about a person Salesforce does not hold is skipped. With <code>create_leads</code> set to <code>true</code>, a message Jason sent, by any channel, creates a lead at the person's email address, with the first and last name, company and title Jason holds. Salesforce requires a last name and a company: where Jason holds no last name, the first name or else the address stands for it, and <code>[not provided]</code> for a missing company. No other kind creates one.</p>\n<ul>\n<li>The plugin looks the address up twice before it creates, and both looks are queries of Salesforce's database, not its search.\n</li>\n<li>Your org's validation, assignment and duplicate rules apply. A lead they refuse ends <code>salesforce_refused</code> with Salesforce's code, such as <code>DUPLICATES_DETECTED</code>.\n</li>\n<li>A create whose answer did not come, or was not clear, is not tried again, since that could make a second lead. It ends <code>salesforce_create_unconfirmed</code>: look for the lead, then rewind the kind to that line.\n</li>\n<li>A contact or lead the user signed in to <code>sf</code> cannot see is not found, so a second record is made for that person. Before you turn this on, sign <code>sf</code> in as a user who sees every contact and lead.\n</li>\n<li>A lead made this way carries no note of an earlier opt-out, because that line was skipped while Salesforce held nobody.\n</li>\n</ul>\n<h3>What becomes of each line</h3>\n<p><code>jason subscription runs --kind &lt;kind&gt;</code> shows each line's run and what the plugin answered, under the key <code>salesforce</code>:</p>\n<ul>\n<li><code>{&quot;outcome&quot;: &quot;written&quot;, &quot;person&quot;: &quot;&lt;id&gt;&quot;, &quot;object&quot;: &quot;contact&quot;, &quot;task&quot;: &quot;&lt;id&gt;&quot;}</code>: the task was logged; <code>object</code> is <code>contact</code> or <code>lead</code>.\n</li>\n<li><code>{&quot;outcome&quot;: &quot;already_written&quot;, …}</code>: the record already has this fact's task.\n</li>\n<li><code>{&quot;outcome&quot;: &quot;skipped&quot;, &quot;reason&quot;: &quot;…&quot;}</code>, which is no failure: <code>no_contact_on_line</code>, <code>contact_not_in_jason</code>, <code>no_email</code> (Jason holds no email address for the person), <code>person_not_in_salesforce</code>, <code>channel_not_email</code> (an opt-out of another channel).\n</li>\n</ul>\n<h3>Failures</h3>\n<table><thead><tr><th>Code</th><th>Class</th><th>Means, and what to do</th></tr></thead><tbody>\n<tr><td><code>salesforce_instance_url_missing</code></td><td>permanent</td><td>No <code>instance_url</code> is set.</td></tr>\n<tr><td><code>salesforce_instance_url_invalid</code></td><td>permanent</td><td><code>instance_url</code> is not <code>https://</code> and a host alone, or is the browser's <code>lightning.force.com</code> address.</td></tr>\n<tr><td><code>salesforce_target_org_invalid</code></td><td>permanent</td><td><code>target_org</code> is a username, or begins with a dash. Give the org an alias.</td></tr>\n<tr><td><code>salesforce_cli_too_old</code></td><td>permanent</td><td><code>sf</code> is older than 2.136.8. Update it. Where Jason finds this when it loads its plugins, <code>jason plugin list</code> shows the plugin as unavailable (<code>executable_incompatible</code>) and its lines wait.</td></tr>\n<tr><td><code>salesforce_not_signed_in</code></td><td>permanent</td><td><code>sf</code> has no default org, or does not know the alias. Sign in, or correct <code>target_org</code>.</td></tr>\n<tr><td><code>salesforce_cli_no_token</code></td><td>permanent</td><td><code>sf</code> answered without a token. Sign in again.</td></tr>\n<tr><td><code>salesforce_cli_failed</code></td><td>permanent</td><td><code>sf</code> failed in another way. Run <code>sf org display</code> to see its own words, which the plugin never repeats.</td></tr>\n<tr><td><code>salesforce_cli_timed_out</code></td><td>transient</td><td><code>sf</code> did not end within 30 seconds.</td></tr>\n<tr><td><code>salesforce_unauthorized</code></td><td>permanent</td><td>Salesforce refused the token (401): the sign-in has ended. Sign in again.</td></tr>\n<tr><td><code>salesforce_forbidden</code></td><td>permanent</td><td>The user is not allowed the request, or the org's edition has no API (403).</td></tr>\n<tr><td><code>salesforce_refused</code></td><td>permanent</td><td>Any other refusal, with Salesforce's own error code: a field hidden from the user, a validation or duplicate rule.</td></tr>\n<tr><td><code>salesforce_rate_limited</code></td><td>transient</td><td>The org's limit of API requests is reached.</td></tr>\n<tr><td><code>salesforce_unavailable</code></td><td>transient</td><td>Salesforce did not answer, failed (5xx), or the record was locked.</td></tr>\n<tr><td><code>salesforce_answer_unreadable</code></td><td>transient</td><td>An answer that is not the one Salesforce's reference describes. Nothing is taken as found.</td></tr>\n<tr><td><code>salesforce_check_incomplete</code></td><td>permanent</td><td>The record has 1,000 tasks of this plugin's or more, more than the check reads, so nothing was logged.</td></tr>\n<tr><td><code>salesforce_create_unconfirmed</code></td><td>permanent</td><td>The lead may have been made (above).</td></tr>\n<tr><td><code>runtime_answer_lost</code>, <code>runtime_timeout</code></td><td>transient</td><td>Jason's own answer to the read of the person was lost or late.</td></tr>\n</tbody></table>\n<p>Jason gives <code>sf --version</code> five seconds when it loads its plugins. Where <code>sf</code> takes longer, <code>jason plugin list</code> shows the plugin as unavailable (<code>executable_version_check_failed</code>) and its lines wait: raise <code>Plugins:Invoker:VersionCheckTimeoutMs</code> and run <code>jason plugin reload</code>.</p>\n<p>A run that ends <code>capability_not_granted</code>, <code>executable_not_allowed</code> or <code>http_host_not_allowed</code> misses a grant of step 4: the last one means the granted host is not the host of <code>instance_url</code>.</p>\n<p>A transient failure is tried again later, by default three times; then, like every other failure, the line ends with a <code>subscription_failed</code> line and the kind moves on. Nothing notifies you of that: look with <code>jason journal list --kind subscription_failed</code>. When the cause is mended, bring the lines back:</p>\n<pre><code data-lang=\"sh\">jason subscription rewind --kind &lt;kind&gt; --line &lt;jrn_id of the first failed line&gt; --actor human:&lt;Your name&gt;</code></pre>\n<p><strong>What it costs.</strong> A line takes one start of <code>sf</code> and three requests of the org's daily limit; five where it creates a lead. <code>sf</code> starts anew for each line, which takes seconds, so a rewind over many lines is slow.</p>\n<h3>A line that comes again</h3>\n<p>A line can be handed to the plugin more than once: on a retry, after a restart, after a rewind. The plugin reads its own tasks on the record before it writes, archived ones too, and logs nothing where one carries the fact's marker. A message Jason sent and the same message read from the account's events share one marker where both carry the provider's message id, so they make one task. A second task remains possible where:</p>\n<ul>\n<li>a send's status read gave no message id, so its two kinds have different markers;\n</li>\n<li>the two kinds of one send are handled in the same second;\n</li>\n<li>somebody deleted the task, or changed its subject's beginning or its marker;\n</li>\n<li>the person's record changed in between: a contact made by hand beside the lead, say, or a lead converted.\n</li>\n</ul>",
+ "changelogHtml": "<h2>Changelog</h2>\n<p>This package versions independently of the Jason runtime, under SemVer.</p>\n<h3>1.0.2</h3>\n<p>The version number alone. A release candidate of Jason 0.54.0 carried 1.0.1 under the number 1.0.0, so this is the first package after 1.0.0 that names its own version. What the plugin does is unchanged.</p>\n<h3>1.0.1</h3>\n<p>Words only. The README says that while Jason finds no <code>sf</code> it can start, the journal kinds granted to this plugin wait, for the other plugins granted them too, and gives the way out. What the plugin does is unchanged.</p>\n<h3>1.0.0</h3>\n<p>First release. A subscriber of six journal kinds - <code>message_sent_observed</code>, <code>provider_send_observed</code>, <code>message_bounce_observed</code>, <code>inbound_reply_observed</code>, <code>reply_classified</code> and <code>suppression_added</code> - that logs one completed task per fact on the Salesforce contact, or else the open lead, that holds the person's email address, after looking for the fact's marker among its own tasks there, so a line handed again logs nothing. The sign-in stays in the Salesforce CLI (2.136.8 or later), which the plugin asks for an access token. It reads Jason by <code>contact.get</code> alone, never a reply's text, changes and deletes nothing in Salesforce, and creates a lead only for a message Jason sent and only where <code>create_leads</code> is <code>true</code>.</p>",
  "related": [
+  "attio",
   "hubspot",
   "pipedrive",
-  "attio",
   "journal-forwarder"
  ]
 }

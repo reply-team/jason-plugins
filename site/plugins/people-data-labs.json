@@ -2,49 +2,80 @@
  "schemaVersion": 2,
  "id": "people-data-labs",
  "name": "People Data Labs",
- "description": "Audience search over the People Data Labs person dataset, with its filter values exposed as suggestions.",
+ "description": "Finds people in People Data Labs' database by job title, seniority, company, industry, company size and place, and lands them as a campaign's audience. Each person found costs one credit. The free plan gives no email addresses or phone numbers.",
  "author": "reply-team",
- "version": null,
+ "version": "1.0.2",
  "kind": "provider",
  "sourceType": "official",
- "availability": "coming-soon",
+ "availability": "installable",
  "category": "Audience",
  "tags": [
   "b2b-data"
  ],
- "repo": null,
- "path": null,
- "commit": null,
- "digest": null,
- "contracts": null,
- "operations": [],
- "capabilities": null,
- "installCommand": null,
- "license": null,
- "stars": null,
- "addedAt": null,
- "repositoryUpdatedAt": null,
- "verificationStatus": null,
- "url": null,
- "icon": "assets/icons/people-data-labs.svg",
- "screenshots": [
-  {
-   "src": "assets/shots/people-data-labs-1.jpg",
-   "caption": "A preview of how many people a definition finds"
-  }
+ "repo": "https://github.com/reply-team/jason-ai",
+ "path": "plugins/people-data-labs",
+ "commit": "cd816102d202916e63a21818930ed880018be4fc",
+ "digest": "sha256:2374c959d277fd8c44afe32515f10df943df4b63f9624f91ec5dc978493785fb",
+ "contracts": {
+  "protocol": [
+   1
+  ],
+  "operations": [
+   1
+  ]
+ },
+ "operations": [
+  "audience.search",
+  "audience.search_status",
+  "audience.search_cancel",
+  "audience.filter_values",
+  "audience.availability"
  ],
- "homepage": null,
- "install": null,
- "grantCommands": [],
- "aiPrompt": null,
+ "capabilities": {
+  "http": [
+   "api.peopledatalabs.com"
+  ],
+  "httpAnyGrantedHost": false,
+  "exec": [],
+  "env": [
+   "PDL_API_KEY"
+  ],
+  "api": [],
+  "files": false,
+  "subscriptions": []
+ },
+ "installCommand": "jason plugin install people-data-labs",
+ "license": "MIT",
+ "stars": null,
+ "addedAt": "2026-12-29T01:26:41.000Z",
+ "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+ "verificationStatus": "verified",
+ "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/people-data-labs",
+ "icon": "assets/icons/people-data-labs.svg",
+ "screenshots": [],
+ "homepage": "https://github.com/reply-team/jason-ai/tree/main/plugins/people-data-labs",
+ "install": {
+  "command": "jason plugin install people-data-labs",
+  "unix": [
+   "jason plugin install people-data-labs"
+  ],
+  "windows": [
+   "jason plugin install people-data-labs"
+  ]
+ },
+ "grantCommands": [
+  "jason plugin grant people-data-labs --http api.peopledatalabs.com --actor human:<Name>",
+  "jason plugin grant people-data-labs --env PDL_API_KEY --actor human:<Name>"
+ ],
+ "aiPrompt": "Run \"jason plugin info people-data-labs\" and show me what the plugin asks for. After I say yes, run \"jason plugin install people-data-labs\", then grant only what I confirm.",
  "execRequirements": [],
  "binding": null,
- "readmeHtml": null,
- "changelogHtml": null,
+ "readmeHtml": "<h2>The People Data Labs plugin</h2>\n<p>People found in the database of <a href=\"https://www.peopledatalabs.com\" rel=\"noopener noreferrer nofollow\">People Data Labs</a> by job title, seniority, company, industry, company size and place, and landed as a campaign's audience.</p>\n<h3>Before you search: what your plan gives back</h3>\n<table><thead><tr><th>Plan</th><th>What a person found comes with</th></tr></thead><tbody>\n<tr><td><strong>Free</strong>, up to 100 records a month</td><td>name, title, company, place, LinkedIn profile. <strong>No email address and no phone number</strong>: People Data Labs says only that it has one</td></tr>\n<tr><td><strong>Pro</strong> and above</td><td>the same, with the work email address and, where you ask for it, a phone number</td></tr>\n</tbody></table>\n<p>This is People Data Labs' own rule (<a href=\"https://docs.peopledatalabs.com/support/billing/compare-plans\" rel=\"noopener noreferrer nofollow\">plans</a>, <a href=\"https://docs.peopledatalabs.com/docs/fields\" rel=\"noopener noreferrer nofollow\">fields</a>). So on the free plan:</p>\n<ul>\n<li>An ordinary search takes only people with an email address. It buys one person, sees that the address is withheld, and stops: the work item fails with <code>feature_unavailable</code>, <strong>one credit is spent</strong>, and nobody is taken.\n</li>\n<li>A search with <code>&quot;include_without_email&quot;: true</code> takes people without an address, to be reached on LinkedIn.\n</li>\n</ul>\n<h3>What it does</h3>\n<table><thead><tr><th>Operation</th><th>What it asks People Data Labs</th><th>Cost</th></tr></thead><tbody>\n<tr><td><a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.search.md\" rel=\"noopener noreferrer nofollow\"><code>audience.search</code></a></td><td>the people matching the definition, until the count is reached (<code>person/search</code>)</td><td><strong>1 credit a person</strong></td></tr>\n<tr><td><a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.filter_values.md\" rel=\"noopener noreferrer nofollow\"><code>audience.filter_values</code></a></td><td>the values of <code>job_titles</code>, <code>company_domains</code>, <code>industries</code> and <code>places</code> (<code>autocomplete</code>)</td><td>free</td></tr>\n<tr><td><a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.availability.md\" rel=\"noopener noreferrer nofollow\"><code>audience.availability</code></a></td><td>the credits left, read from the answer to a search that matches nobody</td><td>free</td></tr>\n</tbody></table>\n<p><strong>There is no preview.</strong> People Data Labs says how many people match only beside people it charges for, so counting an audience would spend your credits, and a preview in Jason is always free. <code>jason audience preview</code> answers <code>plugin_operation_unsupported</code> and asks nothing. Before you approve a search, its <code>count</code> is the most credits it can spend: start with a small one.</p>\n<p>A search ends inside its call, so <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.search_status.md\" rel=\"noopener noreferrer nofollow\"><code>audience.search_status</code></a> and <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.search_cancel.md\" rel=\"noopener noreferrer nofollow\"><code>audience.search_cancel</code></a> have nothing to read or stop: they answer <code>search_not_found</code>, and Jason never makes them for a People Data Labs search.</p>\n<p>It sends no message and performs no other operation, so another provider goes on sending for the campaign.</p>\n<h3>What a search costs</h3>\n<p>One credit for each person People Data Labs returns. <strong>A search never buys more than its <code>count</code></strong>, and Jason asks you to approve it, with its count and definition, before anything is spent, unless you gave that audience an allowance.</p>\n<p>It may land fewer people than it buys. Jason takes one person of a company unless <code>people_per_company</code> says more, and People Data Labs cannot be asked for that: people past the limit in one answer are paid for and left out. The plugin asks in several small requests, each leaving out the companies already full, to keep that number low.</p>\n<p><strong>After a lost answer nothing is asked again.</strong> The people in an answer that never arrived may have been charged for, and the same request would be charged again.</p>\n<ul>\n<li>Lost at the first request: the work item ends with <code>provider_answer_lost</code>, and Jason's next attempt searches nothing and says the same. Look at the usage on your People Data Labs dashboard, then make a new search if you want one.\n</li>\n<li>Lost, refused or limited later on: the people already bought still land, and the search ends there, so it may hold fewer than you asked for. The plugin's log says that it was cut short and how many more credits may have been spent.\n</li>\n</ul>\n<p><strong>Asking for more of the same audience buys the same people again.</strong> People Data Labs is not told whom an earlier search found. Raise <code>people_per_company</code>, or change the definition, such as another place or company size.</p>\n<h3>The definition</h3>\n<pre><code data-lang=\"json\">{ &quot;job_titles&quot;: [&quot;head of operations&quot;], &quot;company_sizes&quot;: [&quot;51-200&quot;, &quot;201-500&quot;], &quot;places&quot;: [&quot;france&quot;] }</code></pre>\n<p>At least one of these. A person matches when they match every key given, by any of its values.</p>\n<table><thead><tr><th>Key</th><th>What it takes</th></tr></thead><tbody>\n<tr><td><code>job_titles</code></td><td>up to 25 phrases the current title holds. Written out: <code>chief executive officer</code>, not <code>CEO</code>; <code>vice president</code>, not <code>VP</code></td></tr>\n<tr><td><code>seniorities</code></td><td>any of <code>cxo</code>, <code>director</code>, <code>entry</code>, <code>manager</code>, <code>owner</code>, <code>partner</code>, <code>senior</code>, <code>training</code>, <code>unpaid</code>, <code>vp</code></td></tr>\n<tr><td><code>company_domains</code></td><td>up to 8 company domains, with no <code>https://</code> and no path, searched in your order</td></tr>\n<tr><td><code>industries</code></td><td>up to 25, exactly as People Data Labs writes them, such as <code>computer software</code></td></tr>\n<tr><td><code>company_sizes</code></td><td>any of <code>1-10</code>, <code>11-50</code>, <code>51-200</code>, <code>201-500</code>, <code>501-1000</code>, <code>1001-5000</code>, <code>5001-10000</code>, <code>10001+</code></td></tr>\n<tr><td><code>places</code></td><td>up to 25 countries, regions or cities, exactly as People Data Labs writes them: <code>france</code>, <code>california</code>, <code>berkeley, california, united states</code></td></tr>\n</tbody></table>\n<p>A value it does not know finds nobody and costs nothing. Ask for the right ones, for free:</p>\n<pre><code data-lang=\"sh\">jason audience filter-values --campaign &lt;cmp_id&gt; --filter industries --query software --limit 20</code></pre>\n<p>The email address is the person's current work address. A personal address is never asked for, and somebody with only a personal one counts as having none. With <code>&quot;find_phones&quot;: true</code> a phone number is asked for too.</p>\n<p>A key is given ten search requests a minute unless its plan says otherwise, and a search cannot wait for the next minute. So one search buys about 900 people at most, and two large ones within a minute may cut the second short.</p>\n<h3>What you need</h3>\n<ul>\n<li><strong>A People Data Labs account and an API key.</strong> Sign up at <a href=\"https://www.peopledatalabs.com/signup\" rel=\"noopener noreferrer nofollow\">https://www.peopledatalabs.com/signup</a>; the key is on the API Keys page of the dashboard, <a href=\"https://dashboard.peopledatalabs.com/api-keys\" rel=\"noopener noreferrer nofollow\">https://dashboard.peopledatalabs.com/api-keys</a>. For email addresses, a Pro plan.\n</li>\n<li><strong>A Jason release that publishes the package</strong>, from 0.54.0 on.\n</li>\n</ul>\n<h3>Setting it up</h3>\n<p>The Plugins page of Jason Desktop can install the plugin, take the key and grant the host. It cannot send a campaign's searches to People Data Labs: step 4 is done on the command line.</p>\n<p><strong>1. Install the package.</strong></p>\n<pre><code data-lang=\"sh\">jason plugin install people-data-labs</code></pre>\n<p><strong>2. Give it the key.</strong> The command asks for it without showing it, and never takes it as an argument:</p>\n<pre><code data-lang=\"sh\">jason plugin set-config people-data-labs api_key --actor human:&lt;Your name&gt;</code></pre>\n<p>This writes the key to Jason's settings file. To keep it out of that file, set <code>PDL_API_KEY</code> in the runtime's environment instead, restart the runtime, and add <code>jason plugin grant people-data-labs --env PDL_API_KEY --actor human:&lt;Your name&gt;</code>.</p>\n<p><strong>3. Grant it People Data Labs' API</strong>, the one host it asks for:</p>\n<pre><code data-lang=\"sh\">jason plugin grant people-data-labs --http api.peopledatalabs.com --actor human:&lt;Your name&gt;</code></pre>\n<p><strong>4. Send searches to it.</strong> For every campaign:</p>\n<pre><code data-lang=\"sh\">jason route set --global --operation audience.search --plugin people-data-labs --actor human:&lt;Your name&gt;</code></pre>\n<p>or for one, which also outranks a default route that campaign has of its own:</p>\n<pre><code data-lang=\"sh\">jason route set --campaign &lt;cmp_id&gt; --operation audience.search --plugin people-data-labs --actor human:&lt;Your name&gt;</code></pre>\n<p>The one route serves the filter values and the credits too. Everything else the campaign does goes where it went before.</p>\n<p><strong>5. Try it</strong>, for free:</p>\n<pre><code data-lang=\"sh\">jason audience availability --campaign &lt;cmp_id&gt; --human</code></pre>\n<p><strong>Then a search.</strong> Start the campaign first if it is still a draft: a draft's work waits, so the search would never come to you for approval.</p>\n<pre><code data-lang=\"sh\">jason campaign start &lt;cmp_id&gt;</code></pre>\n<p>This starts Jason's own work on the campaign, and nothing at a provider. Jason's manager looks the campaign over now, and again when the search ends, and may have messages prepared for the people it found. A message to a person waits for your approval unless you chose to let messages go on their own. <code>jason campaign pause &lt;cmp_id&gt;</code> holds the campaign again.</p>\n<p>The search, of at most five people, waits for your approval and then spends up to five credits:</p>\n<pre><code data-lang=\"sh\">jason workitem create &lt;cmp_id&gt; --kind provider_op --operation audience.search --input '{&quot;definition&quot;:{&quot;job_titles&quot;:[&quot;head of operations&quot;],&quot;places&quot;:[&quot;france&quot;]},&quot;count&quot;:5}'</code></pre>\n<p>Windows PowerShell 5.1 strips the quotes inside the JSON; use PowerShell 7 or Git Bash for the last one.</p>\n<h3>When it fails</h3>\n<table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody>\n<tr><td><code>unauthorized</code></td><td>no key is set</td></tr>\n<tr><td><code>capability_not_granted</code>, <code>http_host_not_allowed</code></td><td>step 3 was not done</td></tr>\n<tr><td><code>feature_unavailable</code></td><td>your plan withholds email addresses: see the top of this page</td></tr>\n<tr><td><code>provider_blocked</code>, credential</td><td>People Data Labs does not accept the key: copy it again, or make a new one</td></tr>\n<tr><td><code>provider_blocked</code>, billing</td><td>the credits are used up: wait for the next cycle, or upgrade</td></tr>\n<tr><td><code>rate_limited</code>, <code>provider_unavailable</code></td><td>passing, and nothing was spent; Jason tries again by itself</td></tr>\n<tr><td><code>provider_answer_lost</code></td><td>an answer was lost and may have been charged for; nothing is asked again, as above</td></tr>\n<tr><td><code>definition_rejected</code></td><td>People Data Labs refused the definition</td></tr>\n<tr><td><code>plugin_operation_unsupported</code></td><td>a preview was asked for: there is none</td></tr>\n</tbody></table>\n<h3>What leaves the machine, and what is kept</h3>\n<p>Requests to <code>api.peopledatalabs.com</code>, with the filters and the key in the <code>X-Api-Key</code> header, never in a URL. A search names the people it already bought by People Data Labs' own identifiers, so as not to buy them twice, and no person by name. Text typed for a filter's values goes in the query of a URL, which Jason does not log. The plugin writes no address, name, value of a definition or key to a log: only how many people were bought and kept.</p>\n<p>People Data Labs' identifier of a person is kept as theirs. Its record of them is kept too: the names, job, company, place, profile and address it was asked for, and no more; on a very large search some records are left out, never the people.</p>",
+ "changelogHtml": "<h2>Changelog</h2>\n<p>This package versions independently of the Jason runtime, under SemVer.</p>\n<h3>1.0.2</h3>\n<p>The version number alone. A release candidate of Jason 0.54.0 carried 1.0.1 under the number 1.0.0, so this is the first package after 1.0.0 that names its own version. What the plugin does is unchanged.</p>\n<h3>1.0.1</h3>\n<p>Words only. The README says to start the campaign before the first search, since a draft's work waits, and what the start sets going. What the plugin does is unchanged.</p>\n<h3>1.0.0</h3>\n<p>The first version: the audience operations over People Data Labs' Person Search API. A search finds people by job title, seniority, company, industry, company size and place, buys no more records than its count, and never asks again after a lost answer, since every record is charged for. The values of four filters are listed for free, and so are the credits left. There is no preview: People Data Labs has no free count.</p>",
  "related": [
   "apollo",
   "hunter",
-  "reply",
-  "gmail"
+  "gmail",
+  "reply"
  ]
 }

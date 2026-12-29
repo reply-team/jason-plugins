@@ -53,8 +53,8 @@ test("catalog.json keeps the published schema", () => {
   }
 });
 
-test("each of the 10 planned plugins is a Coming soon entry by the Reply team, with nothing to install", () => {
-  assert.equal(comingSoon.length, 10);
+test("every entry of ours is ready, and any Coming soon entry is the Reply team's with nothing to install", () => {
+  assert.equal(comingSoon.length, 0);
   assert.equal(installable.length + comingSoon.length, catalog.plugins.length);
   assert.ok(!existsSync(new URL("samples", root)), "no placeholder packages");
   for (const p of comingSoon) {
@@ -94,10 +94,21 @@ test("the catalog lists the registry, each plugin once, with its own file", () =
   }
 });
 
-test("the eleven installable official plugins are verified, installed by id, and carry no star count", () => {
+test("the nineteen installable official plugins are verified, installed by id, and carry no star count", () => {
   const official = installable.filter((p) => p.sourceType === "official");
-  assert.deepEqual(official.map((p) => p.id).sort(), ["discord", "hubspot", "journal-forwarder", "ntfy", "pipedrive", "pushover", "reply", "resend-email", "slack", "teams", "telegram"]);
+  assert.deepEqual(official.map((p) => p.id).sort(), ["apollo", "attio", "discord", "gmail", "hubspot", "hunter", "journal-forwarder", "matrix", "notion", "ntfy", "people-data-labs", "pipedrive", "pushover", "reply", "resend-email", "salesforce", "slack", "teams", "telegram"]);
   for (const p of official) { assert.equal(p.verificationStatus, "verified"); assert.equal(p.installCommand, `jason plugin install ${p.id}`); assert.equal(p.stars, null); }
+});
+
+test("our own entry may say its description in the registry; an outside author's cannot", () => {
+  const description = "Says more than the manifest.";
+  const { plugin, detail, problems } = buildPlugin({ ...ntfyEntry, description }, ntfyFiles(), facts);
+  assert.deepEqual(problems, []);
+  assert.equal(plugin.description, description);
+  assert.equal(detail.description, description);
+  const paths = (entry) => validateRegistryEntry(entry, registry.categories).map((p) => p.path);
+  assert.deepEqual(paths({ ...ntfyEntry, description: " " }), ["description"]);
+  assert.deepEqual(paths({ ...ntfyEntry, description, sourceType: "community" }), ["description"]);
 });
 
 test("an entry is built from the package's own manifest", () => {
@@ -214,6 +225,16 @@ test("llms.txt names every plugin and the catalog file", () => {
   for (const p of catalog.plugins) assert.ok(text.includes(`plugin.html?id=${p.id})`), p.id);
   for (const p of comingSoon) assert.ok(text.includes(`(${p.id}, ${p.kind}, coming soon)`), p.id);
   assert.ok(!/sample/i.test(text));
+});
+
+test("llms.txt speaks of Coming soon only while an entry is", () => {
+  const prose = (c) => llmsTxt(c, "https://example.org/").split("\n").filter((l) => !l.includes("Fields:")).join("\n");
+  assert.ok(!/coming.soon/i.test(prose(catalog)), "none is, so nothing is said of one");
+  const soon = buildComingSoon({ id: "acme", availability: "coming-soon", name: "Acme", description: "Does a thing.", kind: "provider", category: "CRM", tags: ["crm"], sourceType: "official" }).plugin;
+  const text = prose({ ...catalog, plugins: [...catalog.plugins, soon], counts: { ...catalog.counts, comingSoon: 1 } });
+  assert.match(text, /ready and 1 coming soon/);
+  assert.match(text, /cannot be installed/);
+  assert.match(text, /\(acme, provider, coming soon\)/);
 });
 
 test("a README cannot bring markup or scripts of its own", () => {

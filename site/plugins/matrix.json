@@ -2,31 +2,50 @@
  "schemaVersion": 2,
  "id": "matrix",
  "name": "Matrix",
- "description": "Delivers Jason's pointer to a Matrix room on matrix.org or a homeserver you grant.",
+ "description": "Delivers Jason's notifications to one unencrypted Matrix room, on a homeserver that runs Synapse or Dendrite - the pointer the runtime composes, and nothing else.",
  "author": "reply-team",
- "version": null,
+ "version": "1.0.0",
  "kind": "notification",
  "sourceType": "official",
- "availability": "coming-soon",
+ "availability": "installable",
  "category": "Notifications",
  "tags": [
   "chat",
   "self-hosted"
  ],
- "repo": null,
- "path": null,
- "commit": null,
- "digest": null,
- "contracts": null,
+ "repo": "https://github.com/reply-team/jason-ai",
+ "path": "plugins/matrix",
+ "commit": "cd816102d202916e63a21818930ed880018be4fc",
+ "digest": "sha256:c76bcc3893cd0d1c46b4bbafa31f17a9badf0c1d0fa9b1d5936a777a376dff93",
+ "contracts": {
+  "protocol": [
+   1
+  ],
+  "operations": [
+   1
+  ]
+ },
  "operations": [],
- "capabilities": null,
- "installCommand": null,
- "license": null,
+ "capabilities": {
+  "http": [
+   "matrix-client.matrix.org"
+  ],
+  "httpAnyGrantedHost": true,
+  "exec": [],
+  "env": [
+   "MATRIX_ACCESS_TOKEN"
+  ],
+  "api": [],
+  "files": false,
+  "subscriptions": []
+ },
+ "installCommand": "jason plugin install matrix",
+ "license": "MIT",
  "stars": null,
- "addedAt": null,
- "repositoryUpdatedAt": null,
- "verificationStatus": null,
- "url": null,
+ "addedAt": "2026-12-29T01:26:41.000Z",
+ "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+ "verificationStatus": "verified",
+ "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/matrix",
  "icon": "assets/icons/matrix.svg",
  "screenshots": [
   {
@@ -34,14 +53,29 @@
    "caption": "Jason's pointer in a Matrix room"
   }
  ],
- "homepage": null,
- "install": null,
- "grantCommands": [],
- "aiPrompt": null,
+ "homepage": "https://github.com/reply-team/jason-ai/tree/main/plugins/matrix",
+ "install": {
+  "command": "jason plugin install matrix",
+  "unix": [
+   "jason plugin install matrix"
+  ],
+  "windows": [
+   "jason plugin install matrix"
+  ]
+ },
+ "grantCommands": [
+  "jason plugin grant matrix --http matrix-client.matrix.org --actor human:<Name>",
+  "jason plugin grant matrix --env MATRIX_ACCESS_TOKEN --actor human:<Name>"
+ ],
+ "aiPrompt": "Run \"jason plugin info matrix\" and show me what the plugin asks for. After I say yes, run \"jason plugin install matrix\", then grant only what I confirm.",
  "execRequirements": [],
- "binding": null,
- "readmeHtml": null,
- "changelogHtml": null,
+ "binding": {
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false
+ },
+ "readmeHtml": "<h2>The Matrix plugin</h2>\n<p>Jason's notifications, delivered to a room on <a href=\"https://matrix.org\" rel=\"noopener noreferrer nofollow\">Matrix</a>: when something waits for you or went wrong — an approval, a question, a reply, work that failed, a block, an email that bounced, an account whose events were not read, an item held at a daily limit — a pointer is posted there. The pointer says how many, and where to look; <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/notifications.md\" rel=\"noopener noreferrer nofollow\">the notifications page</a> lists what it is sent for.</p>\n<p><strong>Unencrypted rooms only.</strong> The plugin cannot encrypt. To check a room in Element, open its settings and then <strong>Security &amp; Privacy</strong>: <strong>Encryption</strong> must be off. Encryption that is on can never be turned off, so for an encrypted room make a new one and turn encryption off as you create it. Before each message the plugin asks the homeserver the same question, and posts nothing to an encrypted room. Whoever runs the homeserver of anybody in an unencrypted room can read what is posted there.</p>\n<p><strong>It works with a homeserver that runs Synapse or Dendrite, and not with one that runs Tuwunel or Continuwuity.</strong> A Jason plugin sends with <code>GET</code> and <code>POST</code>. The <a href=\"https://spec.matrix.org/latest/client-server-api/\" rel=\"noopener noreferrer nofollow\">specification</a> lists only a <code>PUT</code> for sending a message; <a href=\"https://github.com/element-hq/synapse/blob/develop/synapse/rest/client/room.py\" rel=\"noopener noreferrer nofollow\">Synapse</a> and <a href=\"https://github.com/element-hq/dendrite/blob/main/clientapi/routing/routing.go\" rel=\"noopener noreferrer nofollow\">Dendrite</a> take a <code>POST</code> as well, and Tuwunel and Continuwuity do not. On a server that does not, every notification ends <code>notification_refused</code>, saying so.</p>\n<h3>What it does</h3>\n<p>One thing: the delivery contract <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/notifications/notification.send.md\" rel=\"noopener noreferrer nofollow\"><code>notification.send</code></a>. It posts the pointer the runtime composes —</p>\n<blockquote><p>3 approvals and 1 question are waiting in Jason. Ask your agent what Jason is waiting for, or run jason approval list and jason decision list.</p></blockquote>\n<p>— as a plain text message to one room, marked as mentioning nobody. <strong>Nothing else about the work travels</strong>: the runtime makes the pointer from counts and, when protective actions failed, at most three campaign ids, and the delivery contract says exactly what a pointer may carry. The title and the counts the contract hands a plugin are not sent.</p>\n<p>What leaves the machine is two requests to your homeserver: whether the room is encrypted, and the message. The access token travels in the <code>Authorization</code> header, never in an address. The room's id is in the path of both, which is Matrix's design; the plugin host masks it, as it masks the token, in every line it writes.</p>\n<h3>What you need</h3>\n<ul>\n<li><strong>A Matrix account for Jason</strong>, apart from your own. Matrix apps do not notify you of messages your own account sends, so a pointer posted as you would arrive silently.\n</li>\n<li><strong>An unencrypted room</strong> that account and you have both joined. Invite the account, sign in as it once and accept.\n</li>\n<li><strong>The room's internal id.</strong> In Element: the room's settings, <strong>Advanced</strong>, <strong>Internal room ID</strong>. It begins with <code>!</code>. An address that begins with <code>#</code> is not the id.\n</li>\n<li><strong>The account's access token</strong> (below).\n</li>\n<li><strong>Jason 0.54.0 or newer</strong>, which publishes this package for the install verb.\n</li>\n</ul>\n<h3>Getting the access token</h3>\n<p><strong>The token gives full access to the account</strong>, not to one room. That is the other reason for an account of its own. Keep the token as you would a password.</p>\n<p><strong>On matrix.org, do not copy the token Element shows.</strong> A token that begins with <code>mat_</code> is short-lived and renewed by the app, so it soon stops working. Sign in with the account's password instead, which gives a token that begins with <code>mct_</code> and usually does not expire. Write a file <code>login.json</code>, with the account's name and password in it:</p>\n<pre><code data-lang=\"json\">{\n  &quot;type&quot;: &quot;m.login.password&quot;,\n  &quot;identifier&quot;: { &quot;type&quot;: &quot;m.id.user&quot;, &quot;user&quot;: &quot;jason-alerts&quot; },\n  &quot;password&quot;: &quot;the-password-of-that-account&quot;,\n  &quot;initial_device_display_name&quot;: &quot;Jason&quot;\n}</code></pre>\n<p>Send it (on Windows, write <code>curl.exe</code>), copy the <code>access_token</code> of the answer, and delete the file:</p>\n<pre><code data-lang=\"sh\">curl -X POST -H &quot;Content-Type: application/json&quot; --data &quot;@login.json&quot; https://matrix-client.matrix.org/_matrix/client/v3/login</code></pre>\n<p>An account made through Google, GitHub or another sign-in has no password to use here, so make this one with a password.</p>\n<p><strong>On another homeserver</strong>, the same request to its address works where it takes a password. Where it does not use the newer sign-in, the token Element shows under <strong>Settings</strong>, <strong>Help &amp; About</strong>, <strong>Advanced</strong>, <strong>Access Token</strong> works too, until that session is signed out: close the window rather than signing out.</p>\n<p>To take the token back, sign the account's <code>Jason</code> session out in Element, under <strong>Settings</strong>, <strong>Sessions</strong>.</p>\n<h3>Installing it</h3>\n<p><strong>1. Install the package:</strong></p>\n<pre><code data-lang=\"sh\">jason plugin install matrix</code></pre>\n<p><strong>2. Grant it its host, give it its settings and name it.</strong> The commands come first, because each changes only its own entry of the settings file and so cannot damage the rest of it, and each reloads the plugins in the same act:</p>\n<pre><code data-lang=\"sh\">jason plugin grant matrix --http matrix-client.matrix.org --actor human:&lt;Your name&gt;\njason plugin set-config matrix token --actor human:&lt;Your name&gt;\njason plugin set-config matrix room --actor human:&lt;Your name&gt;\njason notification name matrix --actor human:&lt;Your name&gt;</code></pre>\n<p>Each <code>set-config</code> asks for the value without showing it, or reads it from standard input, and never takes it as an argument, so the token stays out of your shell's history. The last line names the channel, with no binding.</p>\n<p><strong>On a homeserver other than matrix.org</strong>, grant that server's host instead, and give the plugin its address, <code>https://</code> and the host with nothing after:</p>\n<pre><code data-lang=\"sh\">jason plugin grant matrix --http matrix.example.com --actor human:&lt;Your name&gt;\njason plugin set-config matrix homeserver --actor human:&lt;Your name&gt;</code></pre>\n<p>The address is the one apps connect to, which is not always the name after the colon in your user id: open <code>https://&lt;that name&gt;/.well-known/matrix/client</code> in a browser, and <code>base_url</code> under <code>m.homeserver</code> is it. A server on a port of its own is granted with the port, <code>matrix.example.com:8448</code>.</p>\n<p><strong>Or write the same entries by hand</strong>, in <code>~/.jason/config/settings.json</code>. The block below shows only the keys to <strong>add</strong>: put them inside the <code>Notifications</code> and <code>Plugins</code> objects the file already has, beside what is there, and make either object only where the file has none. Never paste the block in place of the file, which may hold <code>Routes</code>, <code>Roles</code> and grants for other plugins, and never as a second <code>Plugins</code> key beside the first.</p>\n<pre><code data-lang=\"json\">{\n  &quot;Notifications&quot;: {\n    &quot;Plugins&quot;: {\n      &quot;matrix&quot;: { &quot;Enabled&quot;: true }\n    }\n  },\n  &quot;Plugins&quot;: {\n    &quot;Grants&quot;: {\n      &quot;matrix&quot;: { &quot;Http&quot;: [&quot;matrix-client.matrix.org&quot;] }\n    },\n    &quot;Config&quot;: {\n      &quot;matrix&quot;: { &quot;token&quot;: &quot;the-access-token&quot;, &quot;room&quot;: &quot;!the-room-id:matrix.org&quot; }\n    }\n  }\n}</code></pre>\n<p><strong>The token can instead come from the environment.</strong> Grant the variable as well — <code>&quot;Env&quot;: [&quot;MATRIX_ACCESS_TOKEN&quot;]</code> — and put <code>MATRIX_ACCESS_TOKEN</code> in the environment of the runtime, not of your shell. A runtime started at logon has the account's logon environment, not your shell's profile, so set it as a user environment variable there. When both are present the setting wins.</p>\n<p><strong>3. Reload</strong>, after an edit by hand, and look:</p>\n<pre><code data-lang=\"sh\">jason plugin reload\njason plugin list --human</code></pre>\n<p><code>matrix</code> is listed <code>valid</code>, of kind <code>notification</code>, with the settings that are set and those that are missing. The next burst of waiting things is posted to your room as well as shown as a toast.</p>\n<p><strong>When the first one comes.</strong> Not at once: nothing is sent in the first minute after the runtime starts, and a burst of waiting things is sent only after about 60 quiet seconds (<code>Notifications:QuietSeconds</code>). After a notification that reached anybody, the toast included, the next waits <code>Notifications:MinIntervalMinutes</code>, 30 by default. <code>jason notification test matrix</code> checks the channel at once, without waiting. <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/notifications.md#2-when\" rel=\"noopener noreferrer nofollow\">The notifications page</a> has the rule.</p>\n<p><strong>4. Check.</strong> <code>jason status</code> names a channel that cannot deliver under <code>notifications</code>, and a grant that is missing under <code>plugin_grants</code>. It cannot see a wrong token, a wrong room or an encrypted one: that shows only at a delivery. Send the channel a test, which says delivered, or failed with the code and the reason, and counts toward nothing:</p>\n<pre><code data-lang=\"sh\">jason notification test matrix --actor human:&lt;Your name&gt;</code></pre>\n<h3>What it reports</h3>\n<p>Every outcome is a line in the journal (<code>jason journal list --kind notification_sent</code>). A failure says the status, Matrix's own code for it, such as <code>M_FORBIDDEN</code>, and the plugin's own sentence; never the homeserver's text, which may name the account and the room.</p>\n<table><thead><tr><th>Outcome</th><th>When</th></tr></thead><tbody>\n<tr><td><code>delivered</code></td><td>the homeserver answered with the message's event id, which is the receipt</td></tr>\n<tr><td><code>failed</code> <code>notification_unreachable</code> (transient)</td><td>no answer, a 429 or a 5xx, or a 2xx to the message that is not Matrix's. The runtime tries once more, thirty seconds later</td></tr>\n<tr><td><code>failed</code> <code>notification_unauthorized</code> (permanent)</td><td>no token, a token with a space in it, or a 401: the token is wrong, expired or signed out</td></tr>\n<tr><td><code>failed</code> <code>notification_refused</code> (permanent)</td><td>the room is encrypted; a 403, where the account has not joined the room or may not post in it; no room, or a value that is not a room's id; a homeserver's address that is not one, or that answers as no homeserver does; a homeserver that does not take a <code>POST</code>; any other refusal</td></tr>\n<tr><td><code>failed</code> <code>http_host_not_allowed</code> (permanent)</td><td>the homeserver's host is not the one granted</td></tr>\n<tr><td><code>failed</code> <code>http_scheme_not_allowed</code> (permanent)</td><td>the homeserver's address is <code>http://</code> and not on this machine</td></tr>\n<tr><td><code>failed</code> <code>capability_not_granted</code> (permanent)</td><td>no host is granted, which is how the package stands right after it is installed</td></tr>\n<tr><td><code>not_attempted</code> <code>binding_invalid</code></td><td>the notification entry has a binding with any field in it</td></tr>\n<tr><td><code>not_attempted</code> <code>unavailable</code></td><td>the package is not loaded</td></tr>\n</tbody></table>\n<p><strong>You may see the same pointer twice.</strong> When the homeserver took the message and its answer was lost, or it answered a 5xx after taking it, the runtime tries once more, as for every transient failure, and the room shows two messages. Matrix tells a repeat by a transaction id, which only the <code>PUT</code> carries. It is the same pointer, and nothing in Jason was done twice.</p>\n<p>A failure never fails the approval or the question the pointer was about: nothing waits on a notification.</p>\n<h3>What it cannot do</h3>\n<ul>\n<li><strong>It cannot post to an encrypted room</strong>, and cannot make a room unencrypted.\n</li>\n<li><strong>It cannot renew a token.</strong> One that expires ends every notification <code>notification_unauthorized</code> until you set another.\n</li>\n<li><strong>It cannot tell whether you saw it.</strong> <code>delivered</code> means the homeserver accepted the message; whether your phone makes a sound is your Matrix app's notification settings for the room.\n</li>\n<li><strong>It posts the pointer and nothing else</strong>: no formatting, no mention, no attachment — the delivery contract allows none.\n</li>\n<li><strong>One room per installation.</strong> A second would be a second package under another id.\n</li>\n</ul>",
+ "changelogHtml": "<h2>Changelog</h2>\n<p>This package versions independently of the Jason runtime, under SemVer.</p>\n<h3>1.0.0</h3>\n<p>First release. Performs the delivery contract <code>notification.send</code> version 1: Jason's pointer, posted as plain text to one unencrypted Matrix room, on matrix.org or on a homeserver the person grants. Before each message it asks the homeserver whether the room is encrypted, and posts nothing to one that is. It sends with <code>POST</code>, which Synapse and Dendrite take and the Matrix specification does not list.</p>",
  "related": [
   "discord",
   "ntfy",

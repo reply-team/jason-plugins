@@ -2,45 +2,84 @@
  "schemaVersion": 2,
  "id": "attio",
  "name": "Attio",
- "description": "Mirrors Jason's contacts and conversation outcomes into an Attio list, one record per person.",
+ "description": "Adds a note to the Attio person for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out - facts and classification, never a reply's text. It changes and deletes nothing in Attio; where you turn it on, it creates a person for a message Jason sent, and adds that person to a list you name.",
  "author": "reply-team",
- "version": null,
+ "version": "1.0.2",
  "kind": "subscriber",
  "sourceType": "official",
- "availability": "coming-soon",
+ "availability": "installable",
  "category": "CRM",
  "tags": [
   "crm"
  ],
- "repo": null,
- "path": null,
- "commit": null,
- "digest": null,
- "contracts": null,
+ "repo": "https://github.com/reply-team/jason-ai",
+ "path": "plugins/attio",
+ "commit": "cd816102d202916e63a21818930ed880018be4fc",
+ "digest": "sha256:a26005bdd55562286e00709cb38fc5aaa529d060d0efe4cb5817912a78d6eb7e",
+ "contracts": {
+  "protocol": [
+   1
+  ],
+  "operations": []
+ },
  "operations": [],
- "capabilities": null,
- "installCommand": null,
- "license": null,
+ "capabilities": {
+  "http": [
+   "api.attio.com"
+  ],
+  "httpAnyGrantedHost": false,
+  "exec": [],
+  "env": [
+   "ATTIO_ACCESS_TOKEN"
+  ],
+  "api": [
+   "read"
+  ],
+  "files": false,
+  "subscriptions": [
+   "message_sent_observed",
+   "provider_send_observed",
+   "message_bounce_observed",
+   "inbound_reply_observed",
+   "reply_classified",
+   "suppression_added"
+  ]
+ },
+ "installCommand": "jason plugin install attio",
+ "license": "MIT",
  "stars": null,
- "addedAt": null,
- "repositoryUpdatedAt": null,
- "verificationStatus": null,
- "url": null,
+ "addedAt": "2026-12-29T01:26:41.000Z",
+ "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+ "verificationStatus": "verified",
+ "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/attio",
  "icon": "assets/icons/attio.svg",
- "screenshots": [
-  {
-   "src": "assets/shots/attio-1.jpg",
-   "caption": "Outcomes mirrored into a list"
-  }
+ "screenshots": [],
+ "homepage": "https://github.com/reply-team/jason-ai/tree/main/plugins/attio",
+ "install": {
+  "command": "jason plugin install attio",
+  "unix": [
+   "jason plugin install attio"
+  ],
+  "windows": [
+   "jason plugin install attio"
+  ]
+ },
+ "grantCommands": [
+  "jason plugin grant attio --http api.attio.com --actor human:<Name>",
+  "jason plugin grant attio --env ATTIO_ACCESS_TOKEN --actor human:<Name>",
+  "jason plugin grant attio --api \"read\" --actor human:<Name>",
+  "jason plugin grant attio --subscription message_sent_observed --actor human:<Name>",
+  "jason plugin grant attio --subscription provider_send_observed --actor human:<Name>",
+  "jason plugin grant attio --subscription message_bounce_observed --actor human:<Name>",
+  "jason plugin grant attio --subscription inbound_reply_observed --actor human:<Name>",
+  "jason plugin grant attio --subscription reply_classified --actor human:<Name>",
+  "jason plugin grant attio --subscription suppression_added --actor human:<Name>"
  ],
- "homepage": null,
- "install": null,
- "grantCommands": [],
- "aiPrompt": null,
+ "aiPrompt": "Run \"jason plugin info attio\" and show me what the plugin asks for. After I say yes, run \"jason plugin install attio\", then grant only what I confirm.",
  "execRequirements": [],
  "binding": null,
- "readmeHtml": null,
- "changelogHtml": null,
+ "readmeHtml": "<h2>The Attio plugin</h2>\n<p>What Jason did and what came back, written down on the Attio person it concerns: for each message Jason sent, once a read of its status finds it sent, each reply, Jason's verdict on a reply, each bounce and each opt-out, one note on the person in <a href=\"https://attio.com\" rel=\"noopener noreferrer nofollow\">Attio</a>. Facts and classification only, never a reply's text.</p>\n<h3>What it does</h3>\n<p>One thing: the subscription contract <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/subscriptions/subscription.handle.md\" rel=\"noopener noreferrer nofollow\"><code>subscription.handle</code></a>, for six journal kinds. For each line of a kind you grant it, after Jason wrote the line, it finds the Attio person by the person's email address, looks whether it already wrote this fact on that person, and if not adds one plain-text note:</p>\n<table><thead><tr><th>Journal kind</th><th>The note says</th></tr></thead><tbody>\n<tr><td><code>message_sent_observed</code></td><td>Jason sent a message by email (or LinkedIn) in the campaign, and through which plugin.</td></tr>\n<tr><td><code>provider_send_observed</code></td><td>A message went in the provider's campaign behind the Jason campaign, read from the account.</td></tr>\n<tr><td><code>message_bounce_observed</code></td><td>A message Jason sent bounced: hard or soft, with the provider's own word for it; where the bounce stops the address, that Jason stopped writing to it.</td></tr>\n<tr><td><code>inbound_reply_observed</code></td><td>The person wrote back, on which channel, in which campaign; that the provider marks it as asking for a meeting, where it does.</td></tr>\n<tr><td><code>reply_classified</code></td><td>The verdict on a reply: its category, what the reply is, how sure the verdict is, and what is to be done. It is called a verdict recorded by a person where a person recorded it, and Jason's verdict otherwise; one recorded under Jason's chat marker is Jason's, and says so.</td></tr>\n<tr><td><code>suppression_added</code></td><td>The address was put on Jason's do-not-contact list.</td></tr>\n</tbody></table>\n<p>The note's time is the fact's own, and its last line is a marker such as <code>jason:line:jrn_01K…</code> that the plugin finds the note by when the same line comes again.</p>\n<p><strong>When a sent message is noted.</strong> The line <code>message_sent_observed</code> is written when a read of the send's status (<a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/message.status.md\" rel=\"noopener noreferrer nofollow\"><code>message.status</code></a>) finds it sent. Jason makes that read by itself for a send the provider took for a named later moment, and of an email a bounce may be about; any other send waits for a role or a person to ask. An answer Jason sends in a thread (<code>conversation.reply</code>) gets no note.</p>\n<p><strong>What it never does.</strong> It never reads or writes a reply's text: no kind it takes carries one, and the one Runtime API operation it calls is <code>contact.get</code>, for the address of the person a line names. It changes nothing that is in Attio and deletes nothing: every request reads, or is a <code>POST</code> that adds a note, a person or a list entry. It never uses Attio's <em>upsert</em>, which would change a person already there. It writes nothing into Jason.</p>\n<p><strong>What leaves the machine</strong> is requests to <code>api.attio.com</code>. The person's email address goes in the body of the request that looks for the person, never in a URL. The note carries the campaign's name and, for a reply, the person's name as Jason holds it. With creating persons on, the address and the person's first and last name go in the body of the request that creates the person. No address, name or token is in any log line, failure or envelope of Jason's.</p>\n<h3>The token</h3>\n<p>An Attio <strong>admin</strong> makes it: from the menu beside the workspace's name, <em>Workspace settings</em> → <em>Developers</em> → <em>New access token</em> (<a href=\"https://attio.com/help/apps/other-apps/generating-an-api-key\" rel=\"noopener noreferrer nofollow\">Attio's page</a>). Give it exactly these scopes; the reference page of each endpoint names them:</p>\n<table><thead><tr><th>Scope</th><th>For</th></tr></thead><tbody>\n<tr><td><code>object_configuration:read</code></td><td>every request about a person or a note</td></tr>\n<tr><td><code>record_permission:read</code></td><td>finding the person. Take <code>record_permission:read-write</code> instead only where you turn creating persons on.</td></tr>\n<tr><td><code>note:read-write</code></td><td>reading the person's notes and adding one</td></tr>\n<tr><td><code>list_entry:read-write</code> and <code>list_configuration:read</code></td><td>only where you name a list</td></tr>\n</tbody></table>\n<p>The token acts for the workspace, and Attio shows it as the author of the notes. It does not expire; delete it in the same place to end it. One token is one workspace.</p>\n<h3>Installing it</h3>\n<p><strong>1. Install the package</strong>, with a Jason release that publishes it:</p>\n<pre><code data-lang=\"sh\">jason plugin install attio</code></pre>\n<p><strong>2. Give it the token.</strong> Save it under the plugin's <strong>Settings</strong> on the Plugins page of Jason Desktop, or run, with your name:</p>\n<pre><code data-lang=\"sh\">jason plugin set-config attio token --actor human:&lt;Your name&gt;</code></pre>\n<p>The command asks for the token without showing it, or reads it from standard input, and never takes it as an argument. To keep the token out of <code>settings.json</code>, set <code>ATTIO_ACCESS_TOKEN</code> in the runtime's environment instead and grant the plugin that variable (<code>--env ATTIO_ACCESS_TOKEN</code> below); the setting comes first, the variable after it.</p>\n<p><strong>3. Grant it what it asks for</strong>, each with your name:</p>\n<pre><code data-lang=\"sh\">jason plugin grant attio --http api.attio.com --actor human:&lt;Your name&gt;\njason plugin grant attio --api read --actor human:&lt;Your name&gt;\njason plugin grant attio --subscription '*' --actor human:&lt;Your name&gt;</code></pre>\n<p><code>--subscription '*'</code> admits the six kinds; name one kind at a time instead to take fewer. The read family is what <code>contact.get</code> needs. Add <code>jason plugin grant attio --env ATTIO_ACCESS_TOKEN --actor human:&lt;Your name&gt;</code> only where the token is in that variable.</p>\n<p><strong>4. From then on</strong>, each new line of a granted kind becomes a note. A kind starts after the journal's last line, never at its beginning. Older facts come only when you ask for them, by <code>jason subscription rewind</code>: a fact already written is found and not written again.</p>\n<h3>Creating persons</h3>\n<p>By default a fact about a person Attio does not hold is skipped. To have the plugin create the person for a message Jason sent:</p>\n<pre><code data-lang=\"sh\">echo true | jason plugin set-config attio create_persons --actor human:&lt;Your name&gt;</code></pre>\n<p>Only <code>message_sent_observed</code> creates, by a message of any channel, at the person's email address as Jason holds it. Every other kind about a person Attio does not hold is skipped, creating on or not. The person gets the address and the names Jason holds; where Jason holds one name only, Attio takes it as the first name.</p>\n<p><strong>A company may come with it.</strong> Attio makes or matches a company from the domain of the person's address when a person is created (<a href=\"https://docs.attio.com/docs/standard-objects/standard-objects-people\" rel=\"noopener noreferrer nofollow\">Attio's page</a>). The plugin cannot turn that off.</p>\n<p><strong>No second person.</strong> Attio keeps an email address unique among people, and refuses to create a person at an address another one holds. The plugin does not lean on that alone: before it creates, it searches once more and then reads the hundred newest people, and uses a person that holds the address in either. Where Attio refuses all the same, the line is tried again later and finds the person (<code>attio_person_conflict</code>). A create whose answer was lost, or is not the one Attio's reference describes, is not tried again by itself (<code>attio_create_unconfirmed</code>): rewind the kind to that line, and the plugin finds the person or makes it. Should several people hold one address, the note goes to the one with the lowest id, every time.</p>\n<p>The plugin does not read Jason's do-not-contact register before it creates, and a person created this way carries no note of an earlier opt-out, which was skipped while Attio did not hold the person.</p>\n<h3>Adding people to a list</h3>\n<p>To have each person Jason sent a message to added to an Attio list of people, name the list by its slug or its ID:</p>\n<pre><code data-lang=\"sh\">echo &lt;the list's slug or ID&gt; | jason plugin set-config attio list --actor human:&lt;Your name&gt;</code></pre>\n<p><code>message_sent_observed</code> alone adds, after its note is written, and only a person Attio holds or that the plugin just created. The entry has no values of its own: what happened stands in the person's notes. A person already in the list is not added again; one you took out of the list is added again by the next message Jason sends them.</p>\n<h3>What becomes of each line</h3>\n<p><code>jason subscription runs --kind &lt;kind&gt;</code> shows each line's run and the envelope the plugin answered, under the key <code>attio</code>:</p>\n<ul>\n<li><code>{&quot;outcome&quot;: &quot;written&quot;, &quot;person&quot;: &quot;&lt;id&gt;&quot;, &quot;note&quot;: &quot;&lt;id&gt;&quot;}</code>: the note was added.\n</li>\n<li><code>{&quot;outcome&quot;: &quot;already_written&quot;, &quot;person&quot;: &quot;&lt;id&gt;&quot;}</code>: the person already has this fact's note; no note was written.\n</li>\n<li><code>{&quot;outcome&quot;: &quot;skipped&quot;, &quot;reason&quot;: &quot;…&quot;}</code>: no note was written, and this is no failure. The reasons: <code>no_contact_on_line</code> (the line names no contact), <code>contact_not_in_jason</code>, <code>no_email</code> (Jason holds no email address for the person), <code>person_not_in_attio</code>, <code>channel_not_email</code> (an opt-out of a phone number or another channel).\n</li>\n</ul>\n<p>With a list named, a message Jason sent also says <code>&quot;list&quot;: &quot;added&quot;</code> or <code>&quot;list&quot;: &quot;already_there&quot;</code>.</p>\n<h3>Failures</h3>\n<table><thead><tr><th>Code</th><th>Class</th><th>Means</th></tr></thead><tbody>\n<tr><td><code>attio_token_missing</code></td><td>permanent</td><td>No token in the settings or the environment.</td></tr>\n<tr><td><code>attio_unauthorized</code></td><td>permanent</td><td>Attio refused the token (401): paste a current one.</td></tr>\n<tr><td><code>attio_forbidden</code></td><td>permanent</td><td>Attio did not allow the token the request (403): check its scopes.</td></tr>\n<tr><td><code>attio_not_found</code></td><td>permanent</td><td>Attio does not know what the request names (404): most likely the list.</td></tr>\n<tr><td><code>attio_list_invalid</code></td><td>permanent</td><td>The setting <code>list</code> is not a slug or an ID: letters, digits, <code>-</code> and <code>_</code> only. Nothing was sent.</td></tr>\n<tr><td><code>attio_rate_limited</code></td><td>transient</td><td>Attio's limits (429).</td></tr>\n<tr><td><code>attio_unavailable</code></td><td>transient</td><td>Attio did not answer, or answered 408 or a 5xx; at the create of a person or an entry, a 503 only.</td></tr>\n<tr><td><code>attio_refused</code></td><td>permanent</td><td>Any other refusal, such as an address Attio finds malformed, or a list that is not a list of people.</td></tr>\n<tr><td><code>attio_person_conflict</code></td><td>transient</td><td>Attio holds a person at the address already, and its search did not show the person yet (409). Nothing was made.</td></tr>\n<tr><td><code>attio_create_unconfirmed</code></td><td>permanent</td><td>A person or a list entry may have been made, and Attio did not confirm it. Look in Attio, then rewind the kind to that line.</td></tr>\n<tr><td><code>attio_answer_unreadable</code></td><td>transient</td><td>An answer that is not the one Attio's reference describes, or one over the plugin host's cap (4 MiB by default). Attio gives each note's text twice, so a page of fifty notes longer than about 40,000 characters each is over it. No note is taken as written.</td></tr>\n<tr><td><code>attio_search_incomplete</code></td><td>permanent</td><td>Ten people or more hold the address, and the plugin does not choose. No note was written.</td></tr>\n<tr><td><code>attio_check_incomplete</code></td><td>permanent</td><td>The person has 400 notes or more, more than the check reads, so no note was written; or is in 1,000 list entries or more, so no entry was added.</td></tr>\n<tr><td><code>runtime_answer_lost</code>, <code>runtime_timeout</code></td><td>transient</td><td>Jason's answer to the read of the person was lost or late; the read is safe to repeat.</td></tr>\n</tbody></table>\n<p>A transient failure is tried again later, by default three times; then, like every other failure, it is final for that line: Jason writes a <code>subscription_failed</code> line and the kind moves on. Nothing notifies you of it: look with <code>jason journal list --kind subscription_failed</code>. After you mended the cause, bring the lines back:</p>\n<pre><code data-lang=\"sh\">jason subscription rewind --kind &lt;kind&gt; --line &lt;jrn_id of the first failed line&gt; --actor human:&lt;Your name&gt;</code></pre>\n<p>A line whose note was already written is found and not written twice. Every plugin granted a kind shares its chain, in plugin-id order unless <code>Subscriptions:Order:&lt;kind&gt;</code> says otherwise; a line this plugin failed still goes to the plugins after it, and the rewind hands it to all of them again (<a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/plugins.md\" rel=\"noopener noreferrer nofollow\">docs/plugins.md</a>, section 16).</p>\n<p>The plugin asks for 512 MiB of memory, since the host counts everything a run reads, a person's notes among it; that is the most a default installation allows (<code>Plugins:Limits:MaxMemoryMb</code>), and an installation with a lower ceiling refuses the package.</p>\n<h3>A line that comes again</h3>\n<p>A line can come more than once: after a restart, on a retry, and after a rewind. The plugin reads the person's notes before it writes, every time, and writes nothing where one carries the fact's marker. A message Jason sent and the same message read from the account's events make one note where both lines carry the provider's message id. A second note remains possible where a send's status gave no message id, where one send's two kinds are handled in the same second, where a note that landed is not in Attio's list yet when the retry reads it, or where somebody deletes a note while the check reads. It says the same true thing twice.</p>",
+ "changelogHtml": "<h2>Changelog</h2>\n<p>This package versions independently of the Jason runtime, under SemVer.</p>\n<h3>1.0.2</h3>\n<p>The version number alone. A release candidate of Jason 0.54.0 carried 1.0.1 under the number 1.0.0, so this is the first package after 1.0.0 that names its own version. What the plugin does is unchanged.</p>\n<h3>1.0.1</h3>\n<p>Words only. The README says that a line this plugin failed still goes to the plugins after it, as Jason does from 0.54.0, and that a rewind hands it to all of them again. What the plugin does is unchanged.</p>\n<h3>1.0.0</h3>\n<p>First release. A subscriber of six journal kinds - <code>message_sent_observed</code>, <code>provider_send_observed</code>, <code>message_bounce_observed</code>, <code>inbound_reply_observed</code>, <code>reply_classified</code> and <code>suppression_added</code> - that adds one plain-text note per fact to the Attio person it concerns, found by the person's email address, after looking for the fact's marker on the person's notes, so a line handed again writes nothing. It reads Jason by <code>contact.get</code> alone, never a reply's text, and changes or deletes nothing in Attio. For a message Jason sent, and only where you set it, it creates a person Attio does not hold (<code>create_persons</code>) and adds the person to a list (<code>list</code>). The token comes from <code>Plugins:Config:attio:token</code> or <code>ATTIO_ACCESS_TOKEN</code> and travels in the <code>Authorization</code> header.</p>",
  "related": [
   "hubspot",
   "pipedrive",

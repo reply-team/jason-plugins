@@ -47,6 +47,8 @@ export function validateRegistryEntry(entry, categories) {
     try { parseRepo(entry.repo); } catch (e) { add("repo", e.message); }
     if (!/^[0-9a-f]{40}$/.test(entry.commit ?? "")) add("commit", "a full 40-character commit id");
     try { cleanPath(entry.path); } catch (e) { add("path", e.message); }
+    // Our own entries may word the catalog's line themselves; an outside author's says what its package says.
+    if (entry.description !== undefined && (entry.sourceType !== "official" || typeof entry.description !== "string" || !entry.description.trim())) add("description", "absent, or the text of our own entry");
   }
   if (!categories.includes(entry.category)) add("category", `one of: ${categories.join(", ")}`);
   if (!Array.isArray(entry.tags) || entry.tags.length < 1 || entry.tags.length > 3 || entry.tags.some((t) => !/^[a-z0-9][a-z0-9-]{0,23}$/.test(t))) add("tags", "1 to 3 lower-case tags");
@@ -124,7 +126,7 @@ export function buildPlugin(entry, files, facts, assets = { icon: null, screensh
   const plugin = {
     id: manifest.id,
     name: manifest.name,
-    description: manifest.description,
+    description: entry.description ?? manifest.description,
     author: owner,
     version: manifest.version,
     kind: manifest.kind,
@@ -212,9 +214,10 @@ export function related(plugin, all, count = 4) {
 
 export function llmsTxt(catalog, baseUrl) {
   const b = baseUrl.replace(/\/$/, "");
+  const soon = catalog.counts.comingSoon;
   return `# Jason plugins
 
-> The public catalog of plugins for Jason (${catalog.runtime}), the open-source AI SDR by Reply.io. A plugin is a JavaScript package that performs Jason's canonical operations against a vendor tool, delivers notifications, or receives journal lines. This catalog lists ${catalog.plugins.length} plugins: ${catalog.counts.installable} ready and ${catalog.counts.comingSoon} coming soon.
+> The public catalog of plugins for Jason (${catalog.runtime}), the open-source AI SDR by Reply.io. A plugin is a JavaScript package that performs Jason's canonical operations against a vendor tool, delivers notifications, or receives journal lines. This catalog lists ${catalog.plugins.length} plugins: ${catalog.counts.installable} ready${soon ? ` and ${soon} coming soon` : ""}.
 
 ## Machine-readable catalog
 
@@ -225,8 +228,7 @@ export function llmsTxt(catalog, baseUrl) {
 
 - \`jason plugin search [<words>]\` lists the catalog, every entry with no words, and with words the entries they match; the words are matched on the person's machine and never sent. \`jason plugin info <id>\` shows one entry and its state.
 - \`jason plugin install <id>\` places a ready plugin of the Reply team's that the Jason release being run publishes, and checks its content digest. Any other id is refused, and the refusal points at \`jason plugin info <id>\`.
-- An entry with "availability": "coming-soon" cannot be installed: it is a plugin the Reply team plans and has not written, with no package, version, digest or install command. Say so; do not offer to install it.
-- No command in this release installs a plugin that someone else wrote. It is not ours: show the person what it asks for and who wrote it, and place it by hand (copy the package at the pinned commit to ~/.jason/plugins/<id>, then \`jason plugin reload --reason "installed <id>"\`) only after the person has read the package and said yes.
+${soon ? "- An entry with \"availability\": \"coming-soon\" cannot be installed: it is a plugin the Reply team plans and has not written, with no package, version, digest or install command. Say so; do not offer to install it.\n" : ""}- No command in this release installs a plugin that someone else wrote. It is not ours: show the person what it asks for and who wrote it, and place it by hand (copy the package at the pinned commit to ~/.jason/plugins/<id>, then \`jason plugin reload --reason "installed <id>"\`) only after the person has read the package and said yes.
 - A new plugin is given nothing. Show the person the capabilities it requests, and run \`jason plugin grant\` only for what they confirm.
 - Check an installed copy against the catalog: \`jason plugin list\` reports the package digest.
 

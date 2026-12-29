@@ -24,6 +24,7 @@ globalThis.fetch = async () => ({ ok: true, json: async () => catalog });
 const catalog = JSON.parse(readFileSync(new URL("../site/catalog.json", import.meta.url), "utf8"));
 const { formatDate, initials, pluginCard, pluginRow, safeUrl } = await import("../site/assets/js/shared.js");
 const { pluginPage } = await import("../site/assets/js/plugin-page.js");
+const { buildComingSoon } = await import("../scripts/lib/catalog.mjs");
 
 const byId = (id) => catalog.plugins.find((p) => p.id === id);
 const detailOf = (id) => JSON.parse(readFileSync(new URL(`../site/plugins/${id}.json`, import.meta.url), "utf8"));
@@ -31,7 +32,8 @@ const render = (plugin, detail) => { const main = new Node("main"); main.append(
 const page = (id) => render({ ...byId(id), ...detailOf(id) }, detailOf(id));
 const badges = (node) => node.all().filter((n) => n.className.startsWith("badge")).map((n) => n.textContent);
 const hasStar = (node) => node.all().some((n) => n.attributes.class === "star");
-const comingSoonIds = catalog.plugins.filter((p) => p.availability === "coming-soon").map((p) => p.id);
+// The catalog lists no Coming soon entry today and the site still renders one, so one is made here as the builder makes it.
+const soon = buildComingSoon({ id: "acme", availability: "coming-soon", name: "Acme", description: "Does a thing.", kind: "provider", category: "CRM", tags: ["crm"], sourceType: "official" });
 // An outside author's entry as the builder writes one: the repository's stars, a version and a digest.
 const community = { ...byId("ntfy"), id: "someone-ntfy", author: "someone", sourceType: "community", stars: 12, verificationStatus: "unverified" };
 const VERSION = /\bv\d/;
@@ -65,9 +67,8 @@ test("an outside author's card keeps the repository's stars and carries no Offic
 });
 
 test("a Coming soon card says so, by the Reply team, with no version, no stars and nothing to install", () => {
-  assert.equal(comingSoonIds.length, 10);
-  for (const id of comingSoonIds) {
-    const p = byId(id);
+  for (const p of [soon.plugin]) {
+    const id = p.id;
     for (const variant of ["card", "feature", "medium", "compact"]) {
       const card = pluginCard(p, { variant });
       assert.deepEqual(badges(card), ["Coming soon"], `${id} ${variant}`);
@@ -83,8 +84,8 @@ test("a Coming soon card says so, by the Reply team, with no version, no stars a
 });
 
 test("a Coming soon page has no install command, version, digest, stars or prompt", () => {
-  for (const id of comingSoonIds) {
-    const main = page(id);
+  for (const id of [soon.plugin.id]) {
+    const main = render({ ...soon.plugin, ...soon.detail }, soon.detail);
     const text = main.textContent;
     assert.ok(badges(main).includes("Coming soon"), id);
     assert.ok(!/jason plugin|Install|Digest|Version|Stars|Commit|Copy prompt|null|undefined/.test(text), `${id}: ${text}`);

@@ -2,50 +2,81 @@
  "schemaVersion": 2,
  "id": "notion",
  "name": "Notion",
- "description": "Keeps a Notion database of positive replies and booked conversations, one page per person.",
+ "description": "Keeps a Notion database of positive replies and booked conversations, one page per person, with each later verdict and an opt-out as a comment on that page - facts and classification, never a reply's text. It edits and deletes nothing.",
  "author": "reply-team",
- "version": null,
+ "version": "1.0.2",
  "kind": "subscriber",
  "sourceType": "official",
- "availability": "coming-soon",
+ "availability": "installable",
  "category": "Data & automation",
  "tags": [
   "notes",
   "reporting"
  ],
- "repo": null,
- "path": null,
- "commit": null,
- "digest": null,
- "contracts": null,
+ "repo": "https://github.com/reply-team/jason-ai",
+ "path": "plugins/notion",
+ "commit": "cd816102d202916e63a21818930ed880018be4fc",
+ "digest": "sha256:15f196b78ba4b9311d68806cbf7a135d44b32f25ec8545815d8086ab52ef46ea",
+ "contracts": {
+  "protocol": [
+   1
+  ],
+  "operations": []
+ },
  "operations": [],
- "capabilities": null,
- "installCommand": null,
- "license": null,
+ "capabilities": {
+  "http": [
+   "api.notion.com"
+  ],
+  "httpAnyGrantedHost": false,
+  "exec": [],
+  "env": [
+   "NOTION_TOKEN"
+  ],
+  "api": [
+   "read"
+  ],
+  "files": false,
+  "subscriptions": [
+   "reply_classified",
+   "suppression_added"
+  ]
+ },
+ "installCommand": "jason plugin install notion",
+ "license": "MIT",
  "stars": null,
- "addedAt": null,
- "repositoryUpdatedAt": null,
- "verificationStatus": null,
- "url": null,
+ "addedAt": "2026-12-29T01:26:41.000Z",
+ "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+ "verificationStatus": "verified",
+ "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/notion",
  "icon": "assets/icons/notion.svg",
- "screenshots": [
-  {
-   "src": "assets/shots/notion-1.jpg",
-   "caption": "Positive replies, one page per person"
-  }
+ "screenshots": [],
+ "homepage": "https://github.com/reply-team/jason-ai/tree/main/plugins/notion",
+ "install": {
+  "command": "jason plugin install notion",
+  "unix": [
+   "jason plugin install notion"
+  ],
+  "windows": [
+   "jason plugin install notion"
+  ]
+ },
+ "grantCommands": [
+  "jason plugin grant notion --http api.notion.com --actor human:<Name>",
+  "jason plugin grant notion --env NOTION_TOKEN --actor human:<Name>",
+  "jason plugin grant notion --api \"read\" --actor human:<Name>",
+  "jason plugin grant notion --subscription reply_classified --actor human:<Name>",
+  "jason plugin grant notion --subscription suppression_added --actor human:<Name>"
  ],
- "homepage": null,
- "install": null,
- "grantCommands": [],
- "aiPrompt": null,
+ "aiPrompt": "Run \"jason plugin info notion\" and show me what the plugin asks for. After I say yes, run \"jason plugin install notion\", then grant only what I confirm.",
  "execRequirements": [],
  "binding": null,
- "readmeHtml": null,
- "changelogHtml": null,
+ "readmeHtml": "<h2>The Notion plugin</h2>\n<p>A <a href=\"https://www.notion.com\" rel=\"noopener noreferrer nofollow\">Notion</a> database of the people who answered well: one page per person who gave a positive reply or booked a meeting, and on that page a comment for each verdict Jason records on their replies and for an opt-out. Facts and classification only, never a reply's text.</p>\n<h3>What it does</h3>\n<p>One thing: the subscription contract <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/subscriptions/subscription.handle.md\" rel=\"noopener noreferrer nofollow\"><code>subscription.handle</code></a>, for two journal kinds. After Jason wrote such a line, the plugin finds the person's page by their email address and adds one comment to it:</p>\n<table><thead><tr><th>Journal kind</th><th>The comment says</th><th>Makes the page</th></tr></thead><tbody>\n<tr><td><code>reply_classified</code></td><td>The verdict on a reply: its category, what the reply is, how sure the verdict is, what is to be done, in which campaign, and when the reply came. It opens with &quot;Positive reply.&quot; or &quot;Meeting booked.&quot; where it is one. A person's verdict is called so.</td><td>Yes, where the verdict is positive</td></tr>\n<tr><td><code>suppression_added</code></td><td>The email address was put on Jason's do-not-contact list, and when.</td><td>No</td></tr>\n</tbody></table>\n<p><strong>A positive verdict</strong> has the category <code>interested</code>, <code>meeting_requested</code> or <code>meeting_booked</code>, exactly as Jason's responder role writes it, a confidence of at least 70%, and is about a person's answer, not an automatic one. Below 70% the role records a guess and asks you; your answer is recorded as a verdict of its own, and that one makes the page. A category you named yourself in a memory file, <code>very_interested</code> say, is recorded under your word, which the plugin does not know: it is written on a page that exists and makes none.</p>\n<p><strong>The page</strong> has the person's name as its title (the address where Jason holds no name), the address in <code>Email</code>, and in its body the campaign, and the company and the job title where Jason holds them. The first fact is a comment too, like every later one.</p>\n<p><strong>What does not change on the page after it is made: everything but its comments.</strong> The plugin creates pages and adds comments, and never edits or deletes anything, so:</p>\n<ul>\n<li>a name, an address, a company or a job title that changes in Jason stays as it was on the page;\n</li>\n<li>no property shows where a conversation stands: that a meeting was booked, or that the person opted out, is in the comments, not in a column you could filter by. Add columns of your own and keep them yourself; the plugin never touches them;\n</li>\n<li>a person whose address changes in Jason is a new person to the plugin, and gets a second page.\n</li>\n</ul>\n<p><strong>What leaves the machine</strong> is requests to <code>api.notion.com</code>: the person's email address in the body of a query, and on a new page their address, name, company and job title; the campaign's name on the page and in the comments. A request's URL carries Notion's own ids and nothing of a person, and no log line, failure or envelope carries an address or a name. It reads Jason by one Runtime API operation, <code>contact.get</code>, and writes nothing into Jason.</p>\n<h3>What you need</h3>\n<ul>\n<li>A Jason release that publishes the package, which <code>jason plugin install notion</code> installs.\n</li>\n<li>A Notion workspace, a connection in it, and a database shared with that connection.\n</li>\n</ul>\n<h4>1. The database</h4>\n<p>Make a database in Notion, or take one you have. It needs, beside the title every Notion database has (named as you like):</p>\n<table><thead><tr><th>Property</th><th>Type</th></tr></thead><tbody>\n<tr><td><code>Email</code></td><td>Email</td></tr>\n</tbody></table>\n<p>The name is exact, the capital letter included. Any other property is yours. A database without it ends every line with <code>notion_property_missing</code>, which names it. The database must hold one data source, as a new one does; a linked view of another database is not one.</p>\n<p>A page you made yourself is used where its <code>Email</code> is the person's address. Where several are, the oldest is.</p>\n<h4>2. The connection and its token</h4>\n<p>You must be a workspace owner (<a href=\"https://developers.notion.com/guides/connections-and-tokens/internal-connections\" rel=\"noopener noreferrer nofollow\">Notion's page</a>):</p>\n<ol>\n<li>In Notion's <a href=\"https://app.notion.com/developers/connections\" rel=\"noopener noreferrer nofollow\">Developer portal</a>, choose <em>New connection</em>, name it, choose <em>API token</em> as the authentication method, and create it.\n</li>\n<li>On its <em>Configuration</em> tab, under <em>Capabilities</em>, give it exactly <strong>Read content</strong>, <strong>Insert content</strong>, <strong>Read comments</strong> and <strong>Insert comments</strong>. The two for comments are off unless you turn them on; without them a line ends <code>notion_comments_forbidden</code>. It needs neither <em>Update content</em> nor any user information.\n</li>\n<li>On its <em>Content access</em> tab, choose <em>Edit access</em> and select the database, and nothing else.\n</li>\n<li>Copy the API token from the <em>Configuration</em> tab.\n</li>\n</ol>\n<p>Take a connection rather than a personal access token, which reaches everything you can reach and expires after a year at most.</p>\n<h3>Installing it</h3>\n<pre><code data-lang=\"sh\">jason plugin install notion\njason plugin set-config notion token --actor human:&lt;Your name&gt;\njason plugin set-config notion database --actor human:&lt;Your name&gt;</code></pre>\n<p><code>set-config</code> asks for each value, or reads it from standard input, and never takes it as an argument. <code>token</code> is the token you copied. <code>database</code> is the database's link, as your browser shows it with the database opened as a page of its own, or the 32-character id in that link. In a terminal whose input is not the console (Git Bash's own window, <code>ssh</code> without <code>-t</code>) the command seems to hang: there pipe the value in.</p>\n<p>Both are kept in Jason's settings file. To keep the token out of it, set <code>NOTION_TOKEN</code> in the runtime's environment, restart the runtime, and add <code>jason plugin grant notion --env NOTION_TOKEN --actor human:&lt;Your name&gt;</code>; the setting comes first where both are there.</p>\n<p>Then grant the plugin what it asks for, each with your name:</p>\n<pre><code data-lang=\"sh\">jason plugin grant notion --http api.notion.com --actor human:&lt;Your name&gt;\njason plugin grant notion --api read --actor human:&lt;Your name&gt;\njason plugin grant notion --subscription '*' --actor human:&lt;Your name&gt;</code></pre>\n<p><code>--subscription '*'</code> admits both kinds; name one instead to take only it. The read family is what <code>contact.get</code> needs; without it a verdict ends <code>plugin_exception</code>. A kind starts after the journal's last line. Older lines come only when you ask, by <code>jason subscription rewind</code>, and a line already written is found and not written again.</p>\n<h3>What becomes of each line</h3>\n<p><code>jason subscription runs --kind &lt;kind&gt;</code> shows each line's run and what the plugin answered, under the key <code>notion</code>:</p>\n<ul>\n<li><code>{&quot;outcome&quot;: &quot;written&quot;, &quot;page&quot;: &quot;&lt;id&gt;&quot;, &quot;comment&quot;: &quot;&lt;id&gt;&quot;}</code>: the comment was added, and the page made where there was none.\n</li>\n<li><code>{&quot;outcome&quot;: &quot;already_written&quot;, &quot;page&quot;: &quot;&lt;id&gt;&quot;}</code>: the page already has this line's comment.\n</li>\n<li><code>{&quot;outcome&quot;: &quot;skipped&quot;, &quot;reason&quot;: &quot;…&quot;}</code>: nothing was written, and this is no failure. The reasons: <code>person_not_in_notion</code> (the database holds no page for the person, and the line does not make one), <code>no_contact_on_line</code>, <code>contact_not_in_jason</code>, <code>no_email</code> (Jason holds no email address for the person), <code>channel_not_email</code> (an opt-out of another channel).\n</li>\n</ul>\n<h3>Failures</h3>\n<table><thead><tr><th>Code</th><th>Class</th><th>Means</th></tr></thead><tbody>\n<tr><td><code>notion_token_missing</code></td><td>permanent</td><td>No token in the settings or the environment.</td></tr>\n<tr><td><code>notion_database_missing</code></td><td>permanent</td><td>The setting <code>database</code> is empty.</td></tr>\n<tr><td><code>notion_database_invalid</code></td><td>permanent</td><td>The setting <code>database</code> is not a database's link or id.</td></tr>\n<tr><td><code>notion_database_unsupported</code></td><td>permanent</td><td>The database does not hold exactly one data source.</td></tr>\n<tr><td><code>notion_property_missing</code></td><td>permanent</td><td>The database has no property named <code>Email</code> of the type Email.</td></tr>\n<tr><td><code>notion_unauthorized</code></td><td>permanent</td><td>Notion refused the token (401).</td></tr>\n<tr><td><code>notion_forbidden</code></td><td>permanent</td><td>Notion did not allow a read of the database or a new page (403): a content capability is missing, or the workspace is at its block limit.</td></tr>\n<tr><td><code>notion_comments_forbidden</code></td><td>permanent</td><td>Notion did not let the connection read or insert comments (403).</td></tr>\n<tr><td><code>notion_not_found</code></td><td>permanent</td><td>Notion shows the connection no such database or page (404): most often the database is not shared with it.</td></tr>\n<tr><td><code>notion_rate_limited</code></td><td>transient</td><td>Notion asked for fewer requests for now (429).</td></tr>\n<tr><td><code>notion_blocked</code></td><td>permanent</td><td>Notion restricted the connection's access to its API (429, <code>public_api_request_blocked</code>).</td></tr>\n<tr><td><code>notion_unavailable</code></td><td>transient</td><td>Notion did not answer, was overloaded or could not finish (no answer, 408, 409, 5xx).</td></tr>\n<tr><td><code>notion_refused</code></td><td>permanent</td><td>Any other refusal.</td></tr>\n<tr><td><code>notion_answer_unreadable</code></td><td>transient</td><td>An answer that is not what Notion's reference describes.</td></tr>\n<tr><td><code>notion_create_unconfirmed</code></td><td>permanent</td><td>Notion may have made the person's page and did not confirm it. Look for the page, then rewind to the line: it finds the page, or makes it.</td></tr>\n<tr><td><code>notion_check_incomplete</code></td><td>permanent</td><td>The page has more than 500 open comments, more than the check reads, so nothing was written.</td></tr>\n<tr><td><code>runtime_answer_lost</code>, <code>runtime_timeout</code></td><td>transient</td><td>Jason's own answer to <code>contact.get</code> was lost or late.</td></tr>\n</tbody></table>\n<p>A message names the step and the status, never the token, an address or Notion's own words.</p>\n<p><strong>The rate limit.</strong> Notion allows 180 requests a minute for a connection, three a second, on most plans (<a href=\"https://developers.notion.com/reference/request-limits\" rel=\"noopener noreferrer nofollow\">request limits</a>). A line takes three requests where the person has no page and none is made, up to ten where there is one, and six where it is made. A 429 is not waited out inside the run: the line is handed back as transient, and Jason tries it again after 30 seconds, then 60, then 120 (<code>Subscriptions:RetryBackoffSeconds</code>, <code>Subscriptions:TransientRetries</code>), while the kind's later lines wait behind it.</p>\n<p><strong>A line that failed is not lost, and not retried by itself.</strong> After its retries, or at once for a permanent failure, Jason writes a <code>subscription_failed</code> line and goes on to the next; no notification says so. <code>jason journal list --kind subscription_failed</code> lists them. Mend the cause, then hand the lines out again from the first that failed:</p>\n<pre><code data-lang=\"sh\">jason subscription rewind --kind &lt;kind&gt; --line &lt;jrn_id of the first failed line&gt; --actor human:&lt;Your name&gt;</code></pre>\n<p>The plugins after this one in the kind's chain get the line all the same, and the rewind hands it to every plugin of the chain again. They run in plugin-id order unless <code>Subscriptions:Order:&lt;kind&gt;</code> says otherwise (<a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/plugins.md\" rel=\"noopener noreferrer nofollow\">docs/plugins.md</a>, section 16).</p>\n<h3>One page, one comment</h3>\n<p><strong>One page per person.</strong> Before it makes a page the plugin asks the database for the address, and then reads its hundred newest pages. A create that Notion did not confirm is never repeated by itself (<code>notion_create_unconfirmed</code>). A person can still get a second page where:</p>\n<ul>\n<li>you put the person's page in the trash: Notion's queries leave it out, so the next positive reply makes a new one. An archived page is found;\n</li>\n<li>the line is handed out again before Notion's queries show the page it made;\n</li>\n<li><code>Email</code> on a page you made has capital letters, and the page is not among the newest hundred. Write addresses in lower case, so that the query finds them.\n</li>\n</ul>\n<p><strong>One comment per line.</strong> Each comment ends with a marker such as <code>jason:line:jrn_01K…</code>, and the plugin reads the page's comments for it before it writes. Notion's API lists open comments only, so a line handed out again after somebody resolved or deleted its comment is written again. Resolving is harmless otherwise.</p>\n<h3>The version of Notion's API</h3>\n<p>Every request names the version <code>2026-12-01</code> in the header <code>Notion-Version</code> (<a href=\"https://developers.notion.com/reference/versioning\" rel=\"noopener noreferrer nofollow\">versioning</a>). Notion says it has no plan to stop serving older versions. In this version a database holds data sources, and the pages are asked of the data source (<a href=\"https://developers.notion.com/reference/query-a-data-source\" rel=\"noopener noreferrer nofollow\">query a data source</a>).</p>",
+ "changelogHtml": "<h2>Changelog</h2>\n<p>This package versions independently of the Jason runtime, under SemVer.</p>\n<h3>1.0.2</h3>\n<p>The version number alone. A release candidate of Jason 0.54.0 carried 1.0.1 under the number 1.0.0, so this is the first package after 1.0.0 that names its own version. What the plugin does is unchanged.</p>\n<h3>1.0.1</h3>\n<p>Words only. The README says that a line this plugin failed still goes to the plugins after it, as Jason does from 0.54.0, and that a rewind hands it to all of them again. What the plugin does is unchanged.</p>\n<h3>1.0.0</h3>\n<p>First release. A subscriber of two journal kinds, <code>reply_classified</code> and <code>suppression_added</code>, that keeps one Notion database of positive replies and booked conversations: a positive verdict makes the person's page where the database holds none for their email address, and each verdict and an opt-out is one comment on that page, looked for by its marker before it is written. It creates pages and adds comments, and edits and deletes nothing. It reads Jason by <code>contact.get</code> alone, never a reply's text. The token comes from <code>Plugins:Config:notion:token</code> or <code>NOTION_TOKEN</code>, the database from <code>Plugins:Config:notion:database</code>.</p>",
  "related": [
-  "google-sheets",
   "journal-forwarder",
-  "n8n",
-  "pipedrive"
+  "pipedrive",
+  "attio",
+  "hubspot"
  ]
 }

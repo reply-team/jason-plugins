@@ -2,30 +2,56 @@
  "schemaVersion": 2,
  "id": "hunter",
  "name": "Hunter",
- "description": "Finds the people at a list of company domains with Hunter's domain search and lands them as an audience.",
+ "description": "Finds the people Hunter knows at a list of company domains, with their work email addresses, and lands them as a campaign's audience. It counts an audience for free before anything is spent, and says how many credits are left.",
  "author": "reply-team",
- "version": null,
+ "version": "1.0.2",
  "kind": "provider",
  "sourceType": "official",
- "availability": "coming-soon",
+ "availability": "installable",
  "category": "Audience",
  "tags": [
   "email-finder"
  ],
- "repo": null,
- "path": null,
- "commit": null,
- "digest": null,
- "contracts": null,
- "operations": [],
- "capabilities": null,
- "installCommand": null,
- "license": null,
+ "repo": "https://github.com/reply-team/jason-ai",
+ "path": "plugins/hunter",
+ "commit": "cd816102d202916e63a21818930ed880018be4fc",
+ "digest": "sha256:89cc0fc29d404aed5740b97608b48a1de1cce4e10ad871c3d67af6602c42c4cd",
+ "contracts": {
+  "protocol": [
+   1
+  ],
+  "operations": [
+   1
+  ]
+ },
+ "operations": [
+  "audience.preview",
+  "audience.search",
+  "audience.search_status",
+  "audience.search_cancel",
+  "audience.filter_values",
+  "audience.availability"
+ ],
+ "capabilities": {
+  "http": [
+   "api.hunter.io"
+  ],
+  "httpAnyGrantedHost": false,
+  "exec": [],
+  "env": [
+   "HUNTER_API_KEY"
+  ],
+  "api": [],
+  "files": false,
+  "subscriptions": []
+ },
+ "installCommand": "jason plugin install hunter",
+ "license": "MIT",
  "stars": null,
- "addedAt": null,
- "repositoryUpdatedAt": null,
- "verificationStatus": null,
- "url": null,
+ "addedAt": "2026-12-29T01:26:41.000Z",
+ "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+ "verificationStatus": "verified",
+ "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/hunter",
  "icon": "assets/icons/hunter.svg",
  "screenshots": [
   {
@@ -33,18 +59,29 @@
    "caption": "People found at a company's domain"
   }
  ],
- "homepage": null,
- "install": null,
- "grantCommands": [],
- "aiPrompt": null,
+ "homepage": "https://github.com/reply-team/jason-ai/tree/main/plugins/hunter",
+ "install": {
+  "command": "jason plugin install hunter",
+  "unix": [
+   "jason plugin install hunter"
+  ],
+  "windows": [
+   "jason plugin install hunter"
+  ]
+ },
+ "grantCommands": [
+  "jason plugin grant hunter --http api.hunter.io --actor human:<Name>",
+  "jason plugin grant hunter --env HUNTER_API_KEY --actor human:<Name>"
+ ],
+ "aiPrompt": "Run \"jason plugin info hunter\" and show me what the plugin asks for. After I say yes, run \"jason plugin install hunter\", then grant only what I confirm.",
  "execRequirements": [],
  "binding": null,
- "readmeHtml": null,
- "changelogHtml": null,
+ "readmeHtml": "<h2>The Hunter plugin</h2>\n<p>The people at a list of companies, with their work email addresses, found by <a href=\"https://hunter.io\" rel=\"noopener noreferrer nofollow\">Hunter</a> and landed as a campaign's audience. You give the companies by web domain; Hunter gives the people it knows there.</p>\n<h3>What it does</h3>\n<table><thead><tr><th>Operation</th><th>What it asks Hunter</th><th>Cost</th></tr></thead><tbody>\n<tr><td><a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.preview.md\" rel=\"noopener noreferrer nofollow\"><code>audience.preview</code></a></td><td>how many people it knows at each company (<code>email-count</code>)</td><td>free</td></tr>\n<tr><td><a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.search.md\" rel=\"noopener noreferrer nofollow\"><code>audience.search</code></a></td><td>the people of each company, in your order, until the count is reached (<code>domain-search</code>)</td><td>credits</td></tr>\n<tr><td><a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.availability.md\" rel=\"noopener noreferrer nofollow\"><code>audience.availability</code></a></td><td>the credits left (<code>account</code>)</td><td>free</td></tr>\n</tbody></table>\n<p>A search ends inside its call, so <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.search_status.md\" rel=\"noopener noreferrer nofollow\"><code>audience.search_status</code></a> and <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.search_cancel.md\" rel=\"noopener noreferrer nofollow\"><code>audience.search_cancel</code></a> have nothing to read or stop: they answer <code>search_not_found</code>, and Jason never makes them for a Hunter search. <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.filter_values.md\" rel=\"noopener noreferrer nofollow\"><code>audience.filter_values</code></a> answers <code>capability_not_offered</code>: Hunter's API lists no values for its filters, and the definition below names them all.</p>\n<p>It sends no message and performs no other operation, so another provider goes on sending for the campaign.</p>\n<h3>What a search costs</h3>\n<p>Hunter charges <strong>1 credit for every 10 addresses returned, rounded up for each company</strong>. So one person at each of 50 companies costs up to 50 credits, and ten people at each of 5 companies costs up to 5. A company where Hunter knows nobody costs nothing.</p>\n<p><strong>From January 12, 2027</strong>, by Hunter's own notice, a search filtered by seniority, job title or verification status costs 1 credit for each address returned. The plugin cannot say a price beforehand; Jason asks you to approve a search, with its count and definition, before anything is spent, unless you gave that audience an allowance.</p>\n<p><strong>A lost answer is not paid for twice.</strong> Hunter charges nothing for &quot;a repeat of the same search in the same billing period&quot;, so when the first answer is lost, Jason's next attempt makes the same requests again and gets the same people. Where your billing period may have renewed in between, the plugin searches nothing and the work item fails with <code>provider_answer_lost</code>; look at the usage on your Hunter dashboard, then make a new search.</p>\n<p><strong>People already paid for always land.</strong> Once Hunter has charged for a company, a lost answer, a limit, spent credits or the time running out ends the search there, so it may hold fewer people than you asked for. The plugin's log says that it was cut short. In the same billing period, the same search made again is charged only for what the first one did not reach.</p>\n<h3>The definition</h3>\n<pre><code data-lang=\"json\">{ &quot;domains&quot;: [&quot;northwind.example&quot;, &quot;kavali.example&quot;], &quot;department&quot;: [&quot;sales&quot;, &quot;executive&quot;], &quot;seniority&quot;: [&quot;executive&quot;] }</code></pre>\n<table><thead><tr><th>Key</th><th>What it takes</th></tr></thead><tbody>\n<tr><td><code>domains</code></td><td>required: 1 to 50 company domains, with no <code>https://</code> and no path</td></tr>\n<tr><td><code>department</code></td><td>any of <code>executive</code>, <code>it</code>, <code>finance</code>, <code>management</code>, <code>sales</code>, <code>legal</code>, <code>support</code>, <code>hr</code>, <code>marketing</code>, <code>communication</code>, <code>education</code>, <code>design</code>, <code>health</code>, <code>operations</code>, <code>product</code>, <code>research</code>, <code>consulting</code>, <code>administrative</code>, <code>procurement</code></td></tr>\n<tr><td><code>seniority</code></td><td>any of <code>junior</code>, <code>senior</code>, <code>executive</code></td></tr>\n<tr><td><code>job_titles</code></td><td>up to 25 titles, matched on whole words; no comma inside one</td></tr>\n<tr><td><code>decision_maker</code></td><td><code>true</code>, or left out</td></tr>\n<tr><td><code>verification_status</code></td><td>any of <code>valid</code>, <code>accept_all</code>, <code>unknown</code>: Hunter's own check of the address</td></tr>\n</tbody></table>\n<p><code>people_per_company</code> is 1 unless you say more, up to 100; a free Hunter plan gives at most 10. Without <code>verification_status</code> an address Hunter could not verify may be among those found: ask for <code>[&quot;valid&quot;]</code> to take only the verified ones.</p>\n<p><strong>The preview</strong> counts whole companies, or companies filtered by <code>department</code> alone or by <code>seniority</code> alone. Hunter's free count knows no other filter and no two together, so for those the preview answers no count. It never shows a sample.</p>\n<p><strong>Asking for more of the same audience</strong> finds the same people first: Hunter has no way to skip people already found. Raise <code>people_per_company</code>, or search other companies.</p>\n<h3>What you need</h3>\n<ul>\n<li><strong>A Hunter account and an API key.</strong> Sign up at <a href=\"https://hunter.io\" rel=\"noopener noreferrer nofollow\">https://hunter.io</a>; the free plan includes the API and 50 credits a month. Copy a key from the API keys page of the dashboard, <a href=\"https://hunter.io/api-keys\" rel=\"noopener noreferrer nofollow\">https://hunter.io/api-keys</a>. The key spends the credits of its team. Hunter deletes the keys of free accounts left unused for a long time.\n</li>\n<li><strong>A Jason release that publishes the package</strong>, from 0.54.0 on.\n</li>\n</ul>\n<h3>Setting it up</h3>\n<p>The Plugins page of Jason Desktop can install the plugin, take the key and grant the host. It cannot send a campaign's searches to Hunter: step 4 is done on the command line.</p>\n<p><strong>1. Install the package.</strong></p>\n<pre><code data-lang=\"sh\">jason plugin install hunter</code></pre>\n<p><strong>2. Give it the key.</strong> The command asks for it without showing it, and never takes it as an argument:</p>\n<pre><code data-lang=\"sh\">jason plugin set-config hunter api_key --actor human:&lt;Your name&gt;</code></pre>\n<p>This writes the key to Jason's settings file. To keep it out of that file, set <code>JASON_Plugins__Config__hunter__api_key</code> in the runtime's environment instead and restart the runtime; or set <code>HUNTER_API_KEY</code> there and add <code>jason plugin grant hunter --env HUNTER_API_KEY --actor human:&lt;Your name&gt;</code>.</p>\n<p><strong>3. Grant it Hunter's API</strong>, the one host it asks for:</p>\n<pre><code data-lang=\"sh\">jason plugin grant hunter --http api.hunter.io --actor human:&lt;Your name&gt;</code></pre>\n<p><strong>4. Send searches to it.</strong> For every campaign:</p>\n<pre><code data-lang=\"sh\">jason route set --global --operation audience.search --plugin hunter --actor human:&lt;Your name&gt;</code></pre>\n<p>or for one, which also outranks a default route that campaign has of its own:</p>\n<pre><code data-lang=\"sh\">jason route set --campaign &lt;cmp_id&gt; --operation audience.search --plugin hunter --actor human:&lt;Your name&gt;</code></pre>\n<p>The one route serves the preview and the credits too. Everything else the campaign does goes where it went before.</p>\n<p><strong>5. Try it</strong>, for free:</p>\n<pre><code data-lang=\"sh\">jason audience availability --campaign &lt;cmp_id&gt; --human\njason audience preview --campaign &lt;cmp_id&gt; --definition '{&quot;domains&quot;:[&quot;example.com&quot;]}' --human</code></pre>\n<p><strong>Then a search.</strong> Start the campaign first if it is still a draft: a draft's work waits, so the search would never come to you for approval.</p>\n<pre><code data-lang=\"sh\">jason campaign start &lt;cmp_id&gt;</code></pre>\n<p>This starts Jason's own work on the campaign, and nothing at a provider. Jason's manager looks the campaign over now, and again when the search ends, and may have messages prepared for the people it found. A message to a person waits for your approval unless you chose to let messages go on their own. <code>jason campaign pause &lt;cmp_id&gt;</code> holds the campaign again.</p>\n<p>The search, of at most ten people, waits for your approval and then spends your credits:</p>\n<pre><code data-lang=\"sh\">jason workitem create &lt;cmp_id&gt; --kind provider_op --operation audience.search --input '{&quot;definition&quot;:{&quot;domains&quot;:[&quot;example.com&quot;]},&quot;count&quot;:10}'</code></pre>\n<p>Windows PowerShell 5.1 strips the quotes inside the JSON; use PowerShell 7 or Git Bash for the preview and the search.</p>\n<h3>When it fails</h3>\n<table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody>\n<tr><td><code>unauthorized</code></td><td>no key is set</td></tr>\n<tr><td><code>capability_not_granted</code>, <code>http_host_not_allowed</code></td><td>step 3 was not done</td></tr>\n<tr><td><code>provider_blocked</code>, credential</td><td>Hunter does not accept the key: make a new one</td></tr>\n<tr><td><code>provider_blocked</code>, billing</td><td>the account's usage limit is reached: wait for the period to renew, or upgrade</td></tr>\n<tr><td><code>rate_limited</code>, <code>provider_unavailable</code></td><td>passing; Jason tries again by itself</td></tr>\n<tr><td><code>provider_answer_lost</code></td><td>the first answer was lost; the next attempt repeats the search for no credit, as above</td></tr>\n<tr><td><code>definition_rejected</code></td><td>Hunter refused the definition; its error id is in the message</td></tr>\n</tbody></table>\n<p><strong>Memory.</strong> The plugin asks the plugin host for 512 MiB, the most a default installation allows (<code>Plugins:Limits:MaxMemoryMb</code>), since the host counts every answer a search reads. An installation that lowered that ceiling below 512 refuses the package's manifest (<code>field_invalid</code>), and that holds every plugin back: a reload is refused whole, and a start comes up with no plugin loaded. Raise the ceiling to 512 or more and run <code>jason plugin reload</code>, or run <code>jason plugin remove hunter</code>.</p>\n<h3>What leaves the machine, and what is kept</h3>\n<p>Requests to <code>api.hunter.io</code> with the domains and filters in the query and the key in the <code>X-API-KEY</code> header, never in a URL. No person is named in a request. The plugin writes no address, name, domain or key to a log: only how many people were found and how many credits Hunter says the search used.</p>\n<p>Hunter gives a person no identifier of their own. The identifier Jason keeps for them, which its journal shows, is a digest of their address, not the address. Hunter's record of the person is kept beside them without its list of source pages; on a very large search some records are left out, never the people. A LinkedIn link Hunter gives is kept as it is, and a bare name is taken for the name in a profile link.</p>",
+ "changelogHtml": "<h2>Changelog</h2>\n<p>This package versions independently of the Jason runtime, under SemVer.</p>\n<h3>1.0.2</h3>\n<p>The version number alone. A release candidate of Jason 0.54.0 carried 1.0.1 under the number 1.0.0, so this is the first package after 1.0.0 that names its own version. What the plugin does is unchanged.</p>\n<h3>1.0.1</h3>\n<p>Words only. The README says to start the campaign before the first search, since a draft's work waits, and what the start sets going. What the plugin does is unchanged.</p>\n<h3>1.0.0</h3>\n<p>The first version: the audience operations over Hunter's API. A search finds the people Hunter knows at a list of company domains, a preview counts them for free, and the credits left are said before anything is spent. A repeat after a lost answer makes the same requests again, which Hunter does not charge for in the same billing period, and searches nothing where the period may have renewed.</p>",
  "related": [
   "apollo",
   "people-data-labs",
-  "reply",
-  "gmail"
+  "gmail",
+  "reply"
  ]
 }

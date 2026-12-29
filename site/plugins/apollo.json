@@ -2,31 +2,56 @@
  "schemaVersion": 2,
  "id": "apollo",
  "name": "Apollo",
- "description": "Builds an audience from Apollo's people search: preview the count, run the search, land the people in Jason.",
+ "description": "Finds people in Apollo's database by job title, seniority, place, company, industry and company size, gets their work email addresses, and lands them as a campaign's audience. Counting an audience is free; each person taken costs one Apollo credit.",
  "author": "reply-team",
- "version": null,
+ "version": "1.0.2",
  "kind": "provider",
  "sourceType": "official",
- "availability": "coming-soon",
+ "availability": "installable",
  "category": "Audience",
  "tags": [
   "prospecting",
   "b2b-data"
  ],
- "repo": null,
- "path": null,
- "commit": null,
- "digest": null,
- "contracts": null,
- "operations": [],
- "capabilities": null,
- "installCommand": null,
- "license": null,
+ "repo": "https://github.com/reply-team/jason-ai",
+ "path": "plugins/apollo",
+ "commit": "cd816102d202916e63a21818930ed880018be4fc",
+ "digest": "sha256:17f74f68f7e0f60ac4ff2aedc0cc31a4ed1ac8e3ace99fd58aa85020d9c96292",
+ "contracts": {
+  "protocol": [
+   1
+  ],
+  "operations": [
+   1
+  ]
+ },
+ "operations": [
+  "audience.preview",
+  "audience.search",
+  "audience.search_status",
+  "audience.search_cancel",
+  "audience.availability"
+ ],
+ "capabilities": {
+  "http": [
+   "api.apollo.io"
+  ],
+  "httpAnyGrantedHost": false,
+  "exec": [],
+  "env": [
+   "APOLLO_API_KEY"
+  ],
+  "api": [],
+  "files": false,
+  "subscriptions": []
+ },
+ "installCommand": "jason plugin install apollo",
+ "license": "MIT",
  "stars": null,
- "addedAt": null,
- "repositoryUpdatedAt": null,
- "verificationStatus": null,
- "url": null,
+ "addedAt": "2026-12-29T01:26:41.000Z",
+ "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+ "verificationStatus": "verified",
+ "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/apollo",
  "icon": "assets/icons/apollo.svg",
  "screenshots": [
   {
@@ -34,18 +59,29 @@
    "caption": "An audience from a people search"
   }
  ],
- "homepage": null,
- "install": null,
- "grantCommands": [],
- "aiPrompt": null,
+ "homepage": "https://github.com/reply-team/jason-ai/tree/main/plugins/apollo",
+ "install": {
+  "command": "jason plugin install apollo",
+  "unix": [
+   "jason plugin install apollo"
+  ],
+  "windows": [
+   "jason plugin install apollo"
+  ]
+ },
+ "grantCommands": [
+  "jason plugin grant apollo --http api.apollo.io --actor human:<Name>",
+  "jason plugin grant apollo --env APOLLO_API_KEY --actor human:<Name>"
+ ],
+ "aiPrompt": "Run \"jason plugin info apollo\" and show me what the plugin asks for. After I say yes, run \"jason plugin install apollo\", then grant only what I confirm.",
  "execRequirements": [],
  "binding": null,
- "readmeHtml": null,
- "changelogHtml": null,
+ "readmeHtml": "<h2>The Apollo plugin</h2>\n<p>People found in the database of <a href=\"https://www.apollo.io\" rel=\"noopener noreferrer nofollow\">Apollo</a> by job title, seniority, place, company, industry and company size, with their work email addresses, and landed as a campaign's audience.</p>\n<h3>What it does</h3>\n<table><thead><tr><th>Operation</th><th>What it asks Apollo</th><th>Cost</th></tr></thead><tbody>\n<tr><td><a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.preview.md\" rel=\"noopener noreferrer nofollow\"><code>audience.preview</code></a></td><td>how many people match, and 25 of them (<code>mixed_people/api_search</code>)</td><td>free</td></tr>\n<tr><td><a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.search.md\" rel=\"noopener noreferrer nofollow\"><code>audience.search</code></a></td><td>who matches (<code>mixed_people/api_search</code>), then the addresses of those it takes (<code>people/bulk_match</code>)</td><td>the first is free, the second <strong>1 credit a person</strong></td></tr>\n<tr><td><a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.availability.md\" rel=\"noopener noreferrer nofollow\"><code>audience.availability</code></a></td><td>the credits left (<code>usage_stats/credit_usage_stats</code>)</td><td>free</td></tr>\n</tbody></table>\n<p>A search ends inside its call, so <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.search_status.md\" rel=\"noopener noreferrer nofollow\"><code>audience.search_status</code></a> and <a href=\"https://github.com/reply-team/jason-ai/blob/cd816102d202916e63a21818930ed880018be4fc/docs/contracts/operations/audience.search_cancel.md\" rel=\"noopener noreferrer nofollow\"><code>audience.search_cancel</code></a> have nothing to read or stop: they answer <code>search_not_found</code>, and Jason never makes them for an Apollo search. Apollo's API lists no values for its filters, so <code>jason audience filter-values</code> answers <code>plugin_operation_unsupported</code>; the definition below says what each filter takes.</p>\n<p>It sends no message and performs no other operation, so another provider goes on sending for the campaign.</p>\n<h3>What a search costs</h3>\n<p>One Apollo credit for each person whose details Apollo gives, by <a href=\"https://docs.apollo.io/docs/api-pricing\" rel=\"noopener noreferrer nofollow\">its price list</a>; a workspace on an older plan may pay another price. <strong>A search never pays for more people than its <code>count</code></strong>, and Jason asks you to approve it, with its count and definition, before anything is spent, unless you gave that audience an allowance.</p>\n<p>Apollo's free search names people without a way to reach them. The plugin chooses from it before it pays: it takes only people Apollo has a verified email address for, and one person of a company unless <code>people_per_company</code> says more. It may still land fewer than it pays for: the free search tells companies apart by name alone, and a person whose address Apollo then does not give is left out.</p>\n<p><strong>After a lost answer nothing is asked again.</strong> The people in an answer that never arrived may have been charged for.</p>\n<ul>\n<li>Lost at the first addresses: the work item ends with <code>provider_answer_lost</code>, and Jason's next attempt searches nothing and says the same. Look at the credit usage in Apollo's settings, then make a new search if you want one.\n</li>\n<li>Lost, refused or limited later on: the people already paid for still land, and the search ends there, so it may hold fewer than you asked for. The plugin's log says that it was cut short and how many more credits may have been spent.\n</li>\n</ul>\n<p><strong>Asking for more of the same audience may pay for the same people again.</strong> Apollo is not told whom an earlier search found. Raise <code>people_per_company</code>, or change the definition, such as another place or company size.</p>\n<p><strong>About 500 people is the most one search takes</strong>, since Apollo gives ten addresses a request. A free Apollo account is given 20 such requests a minute, so there it is about 200.</p>\n<h3>The definition</h3>\n<pre><code data-lang=\"json\">{ &quot;job_titles&quot;: [&quot;head of operations&quot;], &quot;company_sizes&quot;: [&quot;51-200&quot;, &quot;201-500&quot;], &quot;places&quot;: [&quot;france&quot;] }</code></pre>\n<p>At least one of these. A person matches when they match every key given, by any of its values.</p>\n<table><thead><tr><th>Key</th><th>What it takes</th></tr></thead><tbody>\n<tr><td><code>job_titles</code></td><td>up to 25 titles held now. Similar titles are not taken, so name each one you want</td></tr>\n<tr><td><code>seniorities</code></td><td>any of <code>owner</code>, <code>founder</code>, <code>c_suite</code>, <code>partner</code>, <code>vp</code>, <code>head</code>, <code>director</code>, <code>manager</code>, <code>senior</code>, <code>entry</code>, <code>intern</code></td></tr>\n<tr><td><code>places</code></td><td>up to 25 cities, US states or countries the person lives in</td></tr>\n<tr><td><code>company_domains</code></td><td>up to 50 company domains, with no <code>https://</code> and no path. Apollo matches an employer now <strong>or before</strong>, so somebody who has left may be among them</td></tr>\n<tr><td><code>industries</code></td><td>up to 25, exactly as Apollo writes them, such as <code>information technology &amp; services</code></td></tr>\n<tr><td><code>company_sizes</code></td><td>any of <code>1-10</code>, <code>11-50</code>, <code>51-200</code>, <code>201-500</code>, <code>501-1000</code>, <code>1001-5000</code>, <code>5001-10000</code>, <code>10001+</code></td></tr>\n<tr><td><code>company_places</code></td><td>up to 25 cities, US states or countries the company has its headquarters in</td></tr>\n</tbody></table>\n<p>A value Apollo does not know finds nobody and costs nothing. <strong>Preview the definition first</strong>: it is free, and it counts the people with a verified address, before <code>people_per_company</code> is applied.</p>\n<p>The address is the person's work address; a personal one is never asked for. With <code>&quot;include_without_email&quot;: true</code> people without an address are taken too, to be reached on LinkedIn, and each costs a credit as well.</p>\n<p><strong>Phone numbers are not taken.</strong> Apollo delivers a number later, apart from its answer. A search with <code>&quot;find_phones&quot;: true</code> is refused with <code>capability_not_offered</code>, and nothing is spent.</p>\n<h3>What you need</h3>\n<ul>\n<li><strong>An Apollo account.</strong> Every plan includes the API. A free account has to be registered with a work email address to search people and get their addresses, and Apollo may ask more of it.\n</li>\n<li><strong>An API key</strong>, which an admin of the Apollo account makes under Settings, Integrations, API Keys (<a href=\"https://docs.apollo.io/docs/create-api-key\" rel=\"noopener noreferrer nofollow\">Apollo's page</a>). Give it these three endpoints; a master key is not needed:\n<ul>\n<li><code>api/v1/mixed_people/api_search</code>\n</li>\n<li><code>api/v1/people/bulk_match</code>\n</li>\n<li><code>api/v1/usage_stats/credit_usage_stats</code>\n</li>\n</ul>\n</li>\n<li><strong>A Jason release that publishes the package</strong>, from 0.54.0 on.\n</li>\n</ul>\n<h3>Setting it up</h3>\n<p>The Plugins page of Jason Desktop can install the plugin, take the key and grant the host. It cannot send a campaign's searches to Apollo: step 4 is done on the command line.</p>\n<p><strong>1. Install the package.</strong></p>\n<pre><code data-lang=\"sh\">jason plugin install apollo</code></pre>\n<p><strong>2. Give it the key.</strong> The command asks for it without showing it, and never takes it as an argument:</p>\n<pre><code data-lang=\"sh\">jason plugin set-config apollo api_key --actor human:&lt;Your name&gt;</code></pre>\n<p>This writes the key to Jason's settings file. To keep it out of that file, set <code>APOLLO_API_KEY</code> in the runtime's environment instead, restart the runtime, and add <code>jason plugin grant apollo --env APOLLO_API_KEY --actor human:&lt;Your name&gt;</code>.</p>\n<p><strong>3. Grant it Apollo's API</strong>, the one host it asks for:</p>\n<pre><code data-lang=\"sh\">jason plugin grant apollo --http api.apollo.io --actor human:&lt;Your name&gt;</code></pre>\n<p><strong>4. Send searches to it.</strong> For every campaign:</p>\n<pre><code data-lang=\"sh\">jason route set --global --operation audience.search --plugin apollo --actor human:&lt;Your name&gt;</code></pre>\n<p>or for one, which also outranks a default route that campaign has of its own:</p>\n<pre><code data-lang=\"sh\">jason route set --campaign &lt;cmp_id&gt; --operation audience.search --plugin apollo --actor human:&lt;Your name&gt;</code></pre>\n<p>The one route serves the preview and the credits too. Everything else the campaign does goes where it went before.</p>\n<p><strong>5. Try it</strong>, for free:</p>\n<pre><code data-lang=\"sh\">jason audience availability --campaign &lt;cmp_id&gt; --human</code></pre>\n<p><strong>Then a search.</strong> Start the campaign first if it is still a draft: a draft's work waits, so the search would never come to you for approval.</p>\n<pre><code data-lang=\"sh\">jason campaign start &lt;cmp_id&gt;</code></pre>\n<p>This starts Jason's own work on the campaign, and nothing at a provider. Jason's manager looks the campaign over now, and again when the search ends, and may have messages prepared for the people it found. A message to a person waits for your approval unless you chose to let messages go on their own. <code>jason campaign pause &lt;cmp_id&gt;</code> holds the campaign again.</p>\n<p>The search, of at most five people, waits for your approval and then spends up to five credits:</p>\n<pre><code data-lang=\"sh\">jason workitem create &lt;cmp_id&gt; --kind provider_op --operation audience.search --input '{&quot;definition&quot;:{&quot;job_titles&quot;:[&quot;head of operations&quot;],&quot;places&quot;:[&quot;france&quot;]},&quot;count&quot;:5}'</code></pre>\n<p>Windows PowerShell 5.1 strips the quotes inside the JSON; use PowerShell 7 or Git Bash for the last one.</p>\n<h3>When it fails</h3>\n<table><thead><tr><th>Code</th><th>What it means</th></tr></thead><tbody>\n<tr><td><code>unauthorized</code></td><td>no key is set</td></tr>\n<tr><td><code>capability_not_granted</code>, <code>http_host_not_allowed</code></td><td>step 3 was not done</td></tr>\n<tr><td><code>provider_blocked</code>, credential</td><td>Apollo does not accept the key, or the key lacks one of the three endpoints, or the plan does not include the API; Apollo's own code is in the message</td></tr>\n<tr><td><code>provider_blocked</code>, billing</td><td>the credits are used up: wait for the next cycle, or buy more</td></tr>\n<tr><td><code>feature_unavailable</code></td><td>Apollo charged for people and gave no address for any of them: see the plan and the credits left</td></tr>\n<tr><td><code>rate_limited</code>, <code>provider_unavailable</code></td><td>passing, and nothing was spent; Jason tries again by itself</td></tr>\n<tr><td><code>provider_answer_lost</code></td><td>an answer was lost and may have been charged for; nothing is asked again, as above</td></tr>\n<tr><td><code>definition_rejected</code></td><td>Apollo refused the definition, or it is too long for one request; nothing was spent</td></tr>\n<tr><td><code>capability_not_offered</code></td><td>the search asked for phone numbers</td></tr>\n</tbody></table>\n<h3>What leaves the machine, and what is kept</h3>\n<p>Requests to <code>api.apollo.io</code>, with the filters in the query of a URL, which Jason does not log, and the key in the <code>x-api-key</code> header, never in a URL. The people whose addresses are asked for are named by Apollo's own identifiers. The plugin writes no address, name, value of a definition or key to a log: only how many people were paid for and kept, and the credits spent.</p>\n<p>Apollo's identifier of a person is kept as theirs. Its record of them is kept too, without your Apollo workspace's own data on their company; on a very large search some records are left out, never the people.</p>",
+ "changelogHtml": "<h2>Changelog</h2>\n<p>This package versions independently of the Jason runtime, under SemVer.</p>\n<h3>1.0.2</h3>\n<p>The version number alone. A release candidate of Jason 0.54.0 carried 1.0.1 under the number 1.0.0, so this is the first package after 1.0.0 that names its own version. What the plugin does is unchanged.</p>\n<h3>1.0.1</h3>\n<p>Words only. The README says to start the campaign before the first search, since a draft's work waits, and what the start sets going. What the plugin does is unchanged.</p>\n<h3>1.0.0</h3>\n<p>The first version: the audience operations over Apollo's API. A search finds people by job title, seniority, place, company, industry and company size with the free people search, and gets addresses only for those the audience has room for, a credit each. It never asks for the same addresses again after a lost answer, since they may have been charged for. A preview counts the audience for free, and so are the credits left read.</p>",
  "related": [
   "people-data-labs",
   "hunter",
-  "reply",
-  "gmail"
+  "gmail",
+  "reply"
  ]
 }

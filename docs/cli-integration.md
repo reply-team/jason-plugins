@@ -37,8 +37,7 @@ A catalog entry can run ahead of a release: a ready plugin of ours may be one th
 
 ## Ids
 
-Short ids (`reply`, `ntfy`, `slack`, `telegram`, `journal-forwarder`) are reserved for plugins of ours, and so is the id
-of every Coming soon entry. An outside author's plugin id carries its author's name: `<author>-<name>`, for example
+Short ids (`reply`, `ntfy`, `slack` and the rest of our own) are reserved for plugins of ours. An outside author's plugin id carries its author's name: `<author>-<name>`, for example
 `yourname-hubspot`. The manifest rule is `^[a-z][a-z0-9-]{1,63}$` (Jason's docs/plugins.md §3), because the id is also
 the folder name and part of settings keys (`Plugins:Grants:<id>`), where a dot is a separator. `validate` and the
 catalog's check both hold an id to this.

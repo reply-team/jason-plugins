@@ -111,6 +111,9 @@ function render() {
 }
 
 // ---------- the store front ----------
+// A category no plugin is listed in offers nothing to browse.
+const filledCategories = () => catalog.categories.filter((category) => catalog.plugins.some((plugin) => plugin.category === category));
+
 function storeFront() {
   const byId = new Map(catalog.plugins.map((plugin) => [plugin.id, plugin]));
   const featured = (catalog.featured ?? []).map((id) => byId.get(id)).filter(Boolean);
@@ -128,7 +131,7 @@ function storeFront() {
         el('span', { class: 'pchip__meta', text: `Updated ${formatDate(plugin.repositoryUpdatedAt)}` }))))));
   $('recent').hidden = installable.length === 0;
 
-  $('cat-list').replaceChildren(...catalog.categories.map((category) => {
+  $('cat-list').replaceChildren(...filledCategories().map((category) => {
     const inside = catalog.plugins.filter((plugin) => plugin.category === category).sort(byStars);
     return el('li', {}, el('button', { type: 'button', class: 'cat', 'data-category': category },
       el('span', { class: 'cat__stack', 'aria-hidden': 'true' }, inside.slice(0, 4).map((plugin) => logo(plugin, 28))),
@@ -136,7 +139,7 @@ function storeFront() {
         el('span', { class: 'cat__name', text: category }),
         el('span', { class: 'cat__count', text: `${inside.length} ${inside.length === 1 ? 'plugin' : 'plugins'}` }))));
   }));
-  $('cats').hidden = catalog.categories.length === 0;
+  $('cats').hidden = filledCategories().length === 0;
 }
 
 function setup() {
@@ -155,7 +158,7 @@ function setup() {
   const sources = new Set(catalog.plugins.map((plugin) => plugin.sourceType));
   document.querySelector('[data-filter="source"]').hidden = sources.size < 2;
 
-  $('categories').append(...catalog.categories.map((category) =>
+  $('categories').append(...filledCategories().map((category) =>
     el('button', { type: 'button', class: 'pill', 'data-value': category, 'aria-pressed': 'false', text: category })));
   storeFront();
 
