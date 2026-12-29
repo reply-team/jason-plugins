@@ -78,7 +78,9 @@ test("an id belongs to the repository that listed it; the same repository may up
 });
 
 test("the id of a Coming soon entry is not taken by a submission", async () => {
-  const result = await checkSubmission(parseIssueBody(body({ Repository: "https://github.com/google/jason-sheets" })), registry, io({ readPackage: async () => pkg("google-sheets") }));
+  const planned = { id: "whatsapp-cloud", availability: "coming-soon", name: "WhatsApp", description: "Does a thing.", kind: "notification", category: "Notifications", tags: ["chat"], sourceType: "official" };
+  const withPlanned = { ...registry, plugins: [...registry.plugins, planned] };
+  const result = await checkSubmission(parseIssueBody(body({ Repository: "https://github.com/whatsapp/jason-cloud" })), withPlanned, io({ readPackage: async () => pkg("whatsapp-cloud") }));
   assert.deepEqual(result.problems.map((p) => p.code), ["id_reserved"]);
 });
 

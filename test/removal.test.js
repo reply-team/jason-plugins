@@ -16,6 +16,7 @@ const listed = {
   ...registry,
   plugins: [...registry.plugins,
     { id: "someone-ntfy", repo: "https://github.com/someone/jason-ntfy", commit: COMMIT, path: "plugins/ntfy", category: "Notifications", tags: ["push"], sourceType: "community", addedAt: "2026-11-01T00:00:00.000Z" },
+    { id: "planned-one", availability: "coming-soon", name: "Planned", description: "Does a thing.", kind: "provider", category: "CRM", tags: ["crm"], sourceType: "official" },
     { id: "acme-crm", repo: "https://github.com/acme/jason-crm", commit: COMMIT, path: "", category: "CRM", tags: ["crm"], sourceType: "community", addedAt: "2026-11-01T00:00:00.000Z" }],
   featured: [...registry.featured, "someone-ntfy"],
 };
@@ -57,7 +58,7 @@ test("only an id the catalog lists as installable can be removed", async () => {
   let asked = false;
   const watch = io({ publicMember: async () => { asked = true; return true; } });
   assert.deepEqual(await codes(body("nobody-here"), "someone", watch), ["id_not_listed"]);
-  assert.deepEqual(await codes(body("notion"), "reply-team", watch), ["id_not_listed"], "a Coming soon entry is the Reply team's plan");
+  assert.deepEqual(await codes(body("planned-one"), "reply-team", watch), ["id_not_listed"], "a Coming soon entry is the Reply team's plan");
   assert.deepEqual(await codes(body("Not an id!"), "someone", watch), ["id_invalid"]);
   assert.deepEqual(await codes(body("someone-ntfy", "<!-- x -->"), "someone", watch), ["issue_body_invalid"]);
   assert.equal(asked, false, "nothing is asked of GitHub for a request that is refused on its face");

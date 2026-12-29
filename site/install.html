@@ -87,8 +87,7 @@ jason plugin search telegram
 jason plugin info telegram</code></pre>
         </div>
         <div class="prose">
-          <p><code>search</code> reads the same <a href="catalog.json"><code>catalog.json</code></a> this site is built from: every entry with no words, and with words the entries every word occurs in. The words are matched on your machine and are never sent anywhere. <code>info</code> shows one entry whole: whether it is ready or Coming soon, the version, the digest, who wrote it and what it asks for.</p>
-          <p>A <strong>ready</strong> plugin has a package. A <strong>Coming soon</strong> plugin is one the Reply team plans and has not written: it has no package, and <code>install</code> cannot place it.</p>
+          <p><code>search</code> reads the same <a href="catalog.json"><code>catalog.json</code></a> this site is built from: every entry with no words, and with words the entries every word occurs in. The words are matched on your machine and are never sent anywhere. <code>info</code> shows one entry whole: the version, the digest, who wrote it and what it asks for.</p>
         </div>
       </section>
 
@@ -101,7 +100,7 @@ jason plugin info telegram</code></pre>
           </div>
           <pre tabindex="0" aria-label="install command"><code>jason plugin install telegram            <span class="c"># a plugin of ours</span></code></pre>
         </div>
-        <div class="prose"><p><code>install</code> places the plugins the Reply team publishes with a Jason release: <code>reply</code>, <code>journal-forwarder</code>, <code>ntfy</code>, <code>slack</code> and <code>telegram</code>. It takes the package of the release you run. The catalog can run ahead of your release: when it lists a ready plugin of ours that your release does not publish, <code>jason update check</code> says whether a newer release does. Any other id is refused, and the refusal points at <code>jason plugin info &lt;id&gt;</code>.</p></div>
+        <div class="prose"><p><code>install</code> places the plugins the Reply team publishes with a Jason release, such as <code>reply</code>, <code>journal-forwarder</code>, <code>ntfy</code>, <code>slack</code> and <code>telegram</code>. It takes the package of the release you run. The catalog can run ahead of your release: when it lists a ready plugin of ours that your release does not publish, <code>jason update check</code> says whether a newer release does. Any other id is refused, and the refusal points at <code>jason plugin info &lt;id&gt;</code>.</p></div>
         <div class="prose"><p>Every install runs the same five steps.</p></div>
         <ol class="flow" role="list">
           <li><span class="flow__num" aria-hidden="true">1</span><h3>Download</h3><p>The package file the release names, from that release's own directory.</p></li>
@@ -192,7 +191,7 @@ jason plugin list</code></pre>
 
       <section class="step" id="agent" aria-labelledby="agent-title">
         <div class="step__head"><span class="step__num" aria-hidden="true">07</span><h2 id="agent-title">With an AI agent</h2></div>
-        <div class="prose"><p>Ask in your own words. The agent searches the catalog with <code>jason plugin search</code>, shows you what the plugin asks for, installs a ready plugin of ours after your yes, and grants only what you confirm. A Coming soon plugin it names as planned.</p></div>
+        <div class="prose"><p>Ask in your own words. The agent searches the catalog with <code>jason plugin search</code>, shows you what the plugin asks for, installs a ready plugin of ours after your yes, and grants only what you confirm.</p></div>
         <div class="chat" role="group" aria-label="Two example conversations with an AI agent">
           <p class="chat__msg chat__msg--you"><span class="chat__who">You</span>Is there a Jason plugin for Telegram?</p>
           <div class="chat__msg chat__msg--agent">

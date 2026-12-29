@@ -10,9 +10,7 @@ jason plugin search telegram           # the entries every word occurs in
 jason plugin info telegram             # one entry whole: its state, version, digest, author, what it asks for
 ```
 
-`search` reads the catalog's `catalog.json`. The words are matched on your machine and are never sent anywhere. An entry
-is **ready** (it has a package) or **Coming soon** (the Reply team plans it and has not written it: no package, version
-or digest, and `install` cannot place it).
+`search` reads the catalog's `catalog.json`. The words are matched on your machine and are never sent anywhere.
 
 Or browse the catalog site. Every plugin page shows the same facts.
 
@@ -22,8 +20,8 @@ Or browse the catalog site. Every plugin page shows the same facts.
 jason plugin install telegram          # a plugin of ours
 ```
 
-`install` places the plugins the Reply team publishes with a Jason release: `reply`, `journal-forwarder`, `ntfy`,
-`slack` and `telegram`. It takes the package of the release you run. The catalog can run ahead of a release: when it
+`install` places the plugins the Reply team publishes with a Jason release, such as `reply`, `journal-forwarder`,
+`ntfy`, `slack` and `telegram`. It takes the package of the release you run. The catalog can run ahead of a release: when it
 lists a ready plugin of ours that your release does not publish, `jason update check` says whether a newer release does.
 Any other id is refused, and the refusal points at `jason plugin info <id>`.
 
@@ -89,7 +87,7 @@ On Windows the plugins folder is `%USERPROFILE%\.jason\plugins`. `validate` load
 
 Ask in your own words: "is there a Jason plugin for Telegram?" The agent searches the catalog with
 `jason plugin search`, shows you what the plugin asks for, installs a ready plugin of ours after your yes, and grants
-only what you confirm. A Coming soon plugin it names as planned and does not try to install. Each ready plugin's page has
+only what you confirm. Each ready plugin's page has
 a **Copy prompt for your AI** button with exactly that request.
 
 ## What a listing means

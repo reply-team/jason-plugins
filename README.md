@@ -5,7 +5,7 @@ A static site and one JSON file: no server, no accounts, no trackers.
 
 | | |
 |---|---|
-| `registry.json` | The source of truth: one entry per plugin (repository, pinned commit, folder, category, tags; for a Coming soon entry, the plugin's name, description and kind instead of a package). Changed only by pull request. |
+| `registry.json` | The source of truth: one entry per plugin (repository, pinned commit, folder, category, tags; for a Coming soon entry, the plugin's name, description and kind instead of a package; an entry of ours may carry its own `description` in place of the package's). Changed only by pull request. |
 | `scripts/build-catalog.mjs` | Reads each package at its pinned commit, checks `plugin.yaml`, computes the content digest, and writes `site/catalog.json`, `site/plugins/<id>.json` and `site/llms.txt`. |
 | `site/` | The website: HTML, CSS and plain JavaScript modules, no build step. |
 | `templates/` | A working skeleton for each kind of plugin (`notification`, `subscriber`, `provider`): the shape `jason plugin new` writes. |
@@ -91,8 +91,8 @@ they are not screenshots of running software. A submitted plugin may bring its o
 
 ## Ids
 
-A plugin's id is also its folder name, and Jason allows `^[a-z][a-z0-9-]{1,63}$`. The five official ids (`reply`, `ntfy`,
-`slack`, `telegram`, `journal-forwarder`) are reserved, and so is the id of every Coming soon entry. A community id starts with its author's GitHub name:
+A plugin's id is also its folder name, and Jason allows `^[a-z][a-z0-9-]{1,63}$`. The ids of our own plugins (`reply`, `ntfy`,
+`slack` and the rest listed as ready) are reserved, and so is the id of any Coming soon entry. A community id starts with its author's GitHub name:
 `<author>-<name>`, for example `yourname-hubspot`.
 
 ## Submitting a plugin

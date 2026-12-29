@@ -41,10 +41,10 @@
   "subscriptions": []
  },
  "installCommand": "jason plugin install pushover",
- "license": null,
+ "license": "MIT",
  "stars": null,
  "addedAt": "2026-12-20T00:00:00.000Z",
- "repositoryUpdatedAt": null,
+ "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
  "verificationStatus": "verified",
  "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/pushover",
  "icon": "assets/icons/pushover.svg",
@@ -82,6 +82,6 @@
   "ntfy",
   "telegram",
   "discord",
-  "resend-email"
+  "matrix"
  ]
 }

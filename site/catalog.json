@@ -1,6 +1,6 @@
 {
  "schemaVersion": 2,
- "generatedAt": "2026-12-28T16:18:54.599Z",
+ "generatedAt": "2026-12-29T01:28:52.387Z",
  "marketplace": "https://github.com/reply-team/jason-plugins",
  "runtime": "https://github.com/reply-team/jason-ai",
  "links": {
@@ -24,45 +24,69 @@
   "reply",
   "telegram",
   "slack",
-  "hubspot",
-  "n8n"
+  "hubspot"
  ],
  "counts": {
-  "plugins": 21,
-  "installable": 11,
-  "comingSoon": 10,
+  "plugins": 19,
+  "installable": 19,
+  "comingSoon": 0,
   "authors": 1,
-  "official": 21
+  "official": 19
  },
  "plugins": [
   {
    "id": "apollo",
    "name": "Apollo",
-   "description": "Builds an audience from Apollo's people search: preview the count, run the search, land the people in Jason.",
+   "description": "Finds people in Apollo's database by job title, seniority, place, company, industry and company size, gets their work email addresses, and lands them as a campaign's audience. Counting an audience is free; each person taken costs one Apollo credit.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "provider",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "Audience",
    "tags": [
     "prospecting",
     "b2b-data"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
-   "operations": [],
-   "capabilities": null,
-   "installCommand": null,
-   "license": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/apollo",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:17f74f68f7e0f60ac4ff2aedc0cc31a4ed1ac8e3ace99fd58aa85020d9c96292",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": [
+     1
+    ]
+   },
+   "operations": [
+    "audience.preview",
+    "audience.search",
+    "audience.search_status",
+    "audience.search_cancel",
+    "audience.availability"
+   ],
+   "capabilities": {
+    "http": [
+     "api.apollo.io"
+    ],
+    "httpAnyGrantedHost": false,
+    "exec": [],
+    "env": [
+     "APOLLO_API_KEY"
+    ],
+    "api": [],
+    "files": false,
+    "subscriptions": []
+   },
+   "installCommand": "jason plugin install apollo",
+   "license": "MIT",
    "stars": null,
-   "addedAt": null,
-   "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "addedAt": "2026-12-29T01:26:41.000Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/apollo",
    "icon": "assets/icons/apollo.svg",
    "screenshots": [
     {
@@ -74,37 +98,58 @@
   {
    "id": "attio",
    "name": "Attio",
-   "description": "Mirrors Jason's contacts and conversation outcomes into an Attio list, one record per person.",
+   "description": "Adds a note to the Attio person for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out - facts and classification, never a reply's text. It changes and deletes nothing in Attio; where you turn it on, it creates a person for a message Jason sent, and adds that person to a list you name.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "subscriber",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "CRM",
    "tags": [
     "crm"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/attio",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:a26005bdd55562286e00709cb38fc5aaa529d060d0efe4cb5817912a78d6eb7e",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": []
+   },
    "operations": [],
-   "capabilities": null,
-   "installCommand": null,
-   "license": null,
+   "capabilities": {
+    "http": [
+     "api.attio.com"
+    ],
+    "httpAnyGrantedHost": false,
+    "exec": [],
+    "env": [
+     "ATTIO_ACCESS_TOKEN"
+    ],
+    "api": [
+     "read"
+    ],
+    "files": false,
+    "subscriptions": [
+     "message_sent_observed",
+     "provider_send_observed",
+     "message_bounce_observed",
+     "inbound_reply_observed",
+     "reply_classified",
+     "suppression_added"
+    ]
+   },
+   "installCommand": "jason plugin install attio",
+   "license": "MIT",
    "stars": null,
-   "addedAt": null,
-   "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "addedAt": "2026-12-29T01:26:41.000Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/attio",
    "icon": "assets/icons/attio.svg",
-   "screenshots": [
-    {
-     "src": "assets/shots/attio-1.jpg",
-     "caption": "Outcomes mirrored into a list"
-    }
-   ]
+   "screenshots": []
   },
   {
    "id": "discord",
@@ -147,10 +192,10 @@
     "subscriptions": []
    },
    "installCommand": "jason plugin install discord",
-   "license": null,
+   "license": "MIT",
    "stars": null,
    "addedAt": "2026-12-20T00:00:00.000Z",
-   "repositoryUpdatedAt": null,
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
    "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/discord",
    "icon": "assets/icons/discord.svg",
@@ -164,31 +209,54 @@
   {
    "id": "gmail",
    "name": "Gmail",
-   "description": "One-to-one email from a Gmail or Google Workspace mailbox: send, follow up in the same thread, read and answer replies.",
+   "description": "Sends Jason's letters from your own Gmail mailbox, one at a time, each follow-up in the thread of the letter it follows, and notices and reads the answers to them, and no other letter. It signs in with a Google app password and runs curl to do it.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "provider",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "Channels",
    "tags": [
     "email",
     "mailbox"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
-   "operations": [],
-   "capabilities": null,
-   "installCommand": null,
-   "license": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/gmail",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:4e2b5acc76b386993c17dd51cb41edae43a3ba0decf23f1cf8a884be0c5cfd6f",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": [
+     1
+    ]
+   },
+   "operations": [
+    "message.send",
+    "conversation.get",
+    "conversation.list",
+    "conversation.reply",
+    "sender.list"
+   ],
+   "capabilities": {
+    "http": [],
+    "httpAnyGrantedHost": false,
+    "exec": [
+     "curl"
+    ],
+    "env": [],
+    "api": [],
+    "files": false,
+    "subscriptions": []
+   },
+   "installCommand": "jason plugin install gmail",
+   "license": "MIT",
    "stars": null,
-   "addedAt": null,
-   "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "addedAt": "2026-12-29T01:26:41.000Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/gmail",
    "icon": "assets/icons/gmail.svg",
    "screenshots": [
     {
@@ -198,47 +266,11 @@
    ]
   },
   {
-   "id": "google-sheets",
-   "name": "Google Sheets",
-   "description": "Adds one row per journal line you grant it to a Google Sheet: a running log of sends, replies and outcomes.",
-   "author": "reply-team",
-   "version": null,
-   "kind": "subscriber",
-   "sourceType": "official",
-   "availability": "coming-soon",
-   "category": "Data & automation",
-   "tags": [
-    "spreadsheet",
-    "reporting"
-   ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
-   "operations": [],
-   "capabilities": null,
-   "installCommand": null,
-   "license": null,
-   "stars": null,
-   "addedAt": null,
-   "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
-   "icon": "assets/icons/google-sheets.svg",
-   "screenshots": [
-    {
-     "src": "assets/shots/google-sheets-1.jpg",
-     "caption": "One row per journal line"
-    }
-   ]
-  },
-  {
    "id": "hubspot",
    "name": "HubSpot",
    "description": "Adds a note to the HubSpot contact for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out - facts and classification, never a reply's text. It changes no field a person set and deletes nothing, and creates a contact only for a message Jason sent, where you turn that on.",
    "author": "reply-team",
-   "version": "1.1.5",
+   "version": "1.1.7",
    "kind": "subscriber",
    "sourceType": "official",
    "availability": "installable",
@@ -249,8 +281,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/hubspot",
-   "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
-   "digest": "sha256:215eb4bc4c7d5b14c59a7e395b5580e579c00cec3708f5cbbcc86c6e5d96401b",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:7c3c572091b7b122cd2d8e5a97ca0cb97d96dd3650460191789ffd498655ed08",
    "contracts": {
     "protocol": [
      1
@@ -281,12 +313,12 @@
     ]
    },
    "installCommand": "jason plugin install hubspot",
-   "license": null,
+   "license": "MIT",
    "stars": null,
    "addedAt": "2026-12-20T00:00:00.000Z",
-   "repositoryUpdatedAt": null,
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/hubspot",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/hubspot",
    "icon": "assets/icons/hubspot.svg",
    "screenshots": [
     {
@@ -298,30 +330,56 @@
   {
    "id": "hunter",
    "name": "Hunter",
-   "description": "Finds the people at a list of company domains with Hunter's domain search and lands them as an audience.",
+   "description": "Finds the people Hunter knows at a list of company domains, with their work email addresses, and lands them as a campaign's audience. It counts an audience for free before anything is spent, and says how many credits are left.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "provider",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "Audience",
    "tags": [
     "email-finder"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
-   "operations": [],
-   "capabilities": null,
-   "installCommand": null,
-   "license": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/hunter",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:89cc0fc29d404aed5740b97608b48a1de1cce4e10ad871c3d67af6602c42c4cd",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": [
+     1
+    ]
+   },
+   "operations": [
+    "audience.preview",
+    "audience.search",
+    "audience.search_status",
+    "audience.search_cancel",
+    "audience.filter_values",
+    "audience.availability"
+   ],
+   "capabilities": {
+    "http": [
+     "api.hunter.io"
+    ],
+    "httpAnyGrantedHost": false,
+    "exec": [],
+    "env": [
+     "HUNTER_API_KEY"
+    ],
+    "api": [],
+    "files": false,
+    "subscriptions": []
+   },
+   "installCommand": "jason plugin install hunter",
+   "license": "MIT",
    "stars": null,
-   "addedAt": null,
-   "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "addedAt": "2026-12-29T01:26:41.000Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/hunter",
    "icon": "assets/icons/hunter.svg",
    "screenshots": [
     {
@@ -333,21 +391,22 @@
   {
    "id": "journal-forwarder",
    "name": "Journal forwarder",
-   "description": "Pushes each journal line of a kind it was granted, as JSON, to one URL the person names, a file in a directory they grant, or both - the smallest complete subscriber.",
+   "description": "Sends each journal line of the kinds you grant to one URL of yours, such as an n8n Webhook node that starts a workflow or a Google Sheet through n8n or an Apps Script, or appends it to a file.",
    "author": "reply-team",
-   "version": "1.9.0",
+   "version": "1.12.4",
    "kind": "subscriber",
    "sourceType": "official",
    "availability": "installable",
    "category": "Data & automation",
    "tags": [
-    "webhook",
-    "logging"
+    "n8n",
+    "google-sheets",
+    "webhook"
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/journal-forwarder",
-   "commit": "7b4b5898964e3f3283329c8b8ee5a901c4967305",
-   "digest": "sha256:51db65380756347c600f018304c558c3b81152b415df51da10424cec46708a01",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:ea7aef86801ecd5cfd6d5a1802280756fb6176c6da590d4e38d22dfd6dd25783",
    "contracts": {
     "protocol": [
      1
@@ -411,8 +470,11 @@
      "message_bounce_observed",
      "message_sent_observed",
      "message_unsent_observed",
+     "notification_channel_named",
      "notification_channel_updated",
      "notification_sent",
+     "notification_tested",
+     "plugin_config_updated",
      "plugin_grants_updated",
      "plugins_reloaded",
      "preference_set",
@@ -457,9 +519,9 @@
    "license": "MIT",
    "stars": null,
    "addedAt": "2026-11-05T10:58:46.000Z",
-   "repositoryUpdatedAt": "2026-12-18T09:09:23Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/7b4b5898964e3f3283329c8b8ee5a901c4967305/plugins/journal-forwarder",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/journal-forwarder",
    "icon": "assets/icons/journal-forwarder.svg",
    "screenshots": [
     {
@@ -475,31 +537,50 @@
   {
    "id": "matrix",
    "name": "Matrix",
-   "description": "Delivers Jason's pointer to a Matrix room on matrix.org or a homeserver you grant.",
+   "description": "Delivers Jason's notifications to one unencrypted Matrix room, on a homeserver that runs Synapse or Dendrite - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.0",
    "kind": "notification",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "Notifications",
    "tags": [
     "chat",
     "self-hosted"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/matrix",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:c76bcc3893cd0d1c46b4bbafa31f17a9badf0c1d0fa9b1d5936a777a376dff93",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": [
+     1
+    ]
+   },
    "operations": [],
-   "capabilities": null,
-   "installCommand": null,
-   "license": null,
+   "capabilities": {
+    "http": [
+     "matrix-client.matrix.org"
+    ],
+    "httpAnyGrantedHost": true,
+    "exec": [],
+    "env": [
+     "MATRIX_ACCESS_TOKEN"
+    ],
+    "api": [],
+    "files": false,
+    "subscriptions": []
+   },
+   "installCommand": "jason plugin install matrix",
+   "license": "MIT",
    "stars": null,
-   "addedAt": null,
-   "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "addedAt": "2026-12-29T01:26:41.000Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/matrix",
    "icon": "assets/icons/matrix.svg",
    "screenshots": [
     {
@@ -509,88 +590,64 @@
    ]
   },
   {
-   "id": "n8n",
-   "name": "n8n",
-   "description": "Triggers an n8n workflow for each journal line you grant it, on a local n8n or a host you name.",
-   "author": "reply-team",
-   "version": null,
-   "kind": "subscriber",
-   "sourceType": "official",
-   "availability": "coming-soon",
-   "category": "Data & automation",
-   "tags": [
-    "automation",
-    "webhook",
-    "self-hosted"
-   ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
-   "operations": [],
-   "capabilities": null,
-   "installCommand": null,
-   "license": null,
-   "stars": null,
-   "addedAt": null,
-   "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
-   "icon": "assets/icons/n8n.svg",
-   "screenshots": [
-    {
-     "src": "assets/shots/n8n-1.jpg",
-     "caption": "A workflow started by a journal line"
-    },
-    {
-     "src": "assets/shots/n8n-2.jpg",
-     "caption": "Every line it handled"
-    }
-   ]
-  },
-  {
    "id": "notion",
    "name": "Notion",
-   "description": "Keeps a Notion database of positive replies and booked conversations, one page per person.",
+   "description": "Keeps a Notion database of positive replies and booked conversations, one page per person, with each later verdict and an opt-out as a comment on that page - facts and classification, never a reply's text. It edits and deletes nothing.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "subscriber",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "Data & automation",
    "tags": [
     "notes",
     "reporting"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/notion",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:15f196b78ba4b9311d68806cbf7a135d44b32f25ec8545815d8086ab52ef46ea",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": []
+   },
    "operations": [],
-   "capabilities": null,
-   "installCommand": null,
-   "license": null,
+   "capabilities": {
+    "http": [
+     "api.notion.com"
+    ],
+    "httpAnyGrantedHost": false,
+    "exec": [],
+    "env": [
+     "NOTION_TOKEN"
+    ],
+    "api": [
+     "read"
+    ],
+    "files": false,
+    "subscriptions": [
+     "reply_classified",
+     "suppression_added"
+    ]
+   },
+   "installCommand": "jason plugin install notion",
+   "license": "MIT",
    "stars": null,
-   "addedAt": null,
-   "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "addedAt": "2026-12-29T01:26:41.000Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/notion",
    "icon": "assets/icons/notion.svg",
-   "screenshots": [
-    {
-     "src": "assets/shots/notion-1.jpg",
-     "caption": "Positive replies, one page per person"
-    }
-   ]
+   "screenshots": []
   },
   {
    "id": "ntfy",
    "name": "ntfy",
    "description": "Delivers Jason's notifications to an ntfy topic - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": "1.0.3",
+   "version": "1.1.1",
    "kind": "notification",
    "sourceType": "official",
    "availability": "installable",
@@ -601,8 +658,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/ntfy",
-   "commit": "7b4b5898964e3f3283329c8b8ee5a901c4967305",
-   "digest": "sha256:d50982cc87d84c724eab1ae6bc216daed0d11055b0bd5e4592a88e8870f5d87f",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:185222e6d382c30468c2d59c0d39bb8a5585cb68180b3e9722a27e4e452d6604",
    "contracts": {
     "protocol": [
      1
@@ -629,9 +686,9 @@
    "license": "MIT",
    "stars": null,
    "addedAt": "2026-10-02T05:47:58.000Z",
-   "repositoryUpdatedAt": "2026-12-18T09:09:23Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/7b4b5898964e3f3283329c8b8ee5a901c4967305/plugins/ntfy",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/ntfy",
    "icon": "assets/icons/ntfy.svg",
    "screenshots": [
     {
@@ -643,44 +700,64 @@
   {
    "id": "people-data-labs",
    "name": "People Data Labs",
-   "description": "Audience search over the People Data Labs person dataset, with its filter values exposed as suggestions.",
+   "description": "Finds people in People Data Labs' database by job title, seniority, company, industry, company size and place, and lands them as a campaign's audience. Each person found costs one credit. The free plan gives no email addresses or phone numbers.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "provider",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "Audience",
    "tags": [
     "b2b-data"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
-   "operations": [],
-   "capabilities": null,
-   "installCommand": null,
-   "license": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/people-data-labs",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:2374c959d277fd8c44afe32515f10df943df4b63f9624f91ec5dc978493785fb",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": [
+     1
+    ]
+   },
+   "operations": [
+    "audience.search",
+    "audience.search_status",
+    "audience.search_cancel",
+    "audience.filter_values",
+    "audience.availability"
+   ],
+   "capabilities": {
+    "http": [
+     "api.peopledatalabs.com"
+    ],
+    "httpAnyGrantedHost": false,
+    "exec": [],
+    "env": [
+     "PDL_API_KEY"
+    ],
+    "api": [],
+    "files": false,
+    "subscriptions": []
+   },
+   "installCommand": "jason plugin install people-data-labs",
+   "license": "MIT",
    "stars": null,
-   "addedAt": null,
-   "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "addedAt": "2026-12-29T01:26:41.000Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/people-data-labs",
    "icon": "assets/icons/people-data-labs.svg",
-   "screenshots": [
-    {
-     "src": "assets/shots/people-data-labs-1.jpg",
-     "caption": "A preview of how many people a definition finds"
-    }
-   ]
+   "screenshots": []
   },
   {
    "id": "pipedrive",
    "name": "Pipedrive",
    "description": "Adds a note to the Pipedrive person for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out - facts and classification, never a reply's text. It changes no field a person set and deletes nothing, and creates a person only for a message Jason sent, where you turn that on.",
    "author": "reply-team",
-   "version": "1.1.5",
+   "version": "1.1.7",
    "kind": "subscriber",
    "sourceType": "official",
    "availability": "installable",
@@ -691,8 +768,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/pipedrive",
-   "commit": "4aa22e920c500ffc7c93169e16c1e239a925da52",
-   "digest": "sha256:e7cc2a2821ca14cfe84880efe5d34c555c9385a746a129687d7d5a4e04ccbf4b",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:0761c2479734fe2931be3067e428f4975a580f5e10f7d59e6590c0370ad23613",
    "contracts": {
     "protocol": [
      1
@@ -723,12 +800,12 @@
     ]
    },
    "installCommand": "jason plugin install pipedrive",
-   "license": null,
+   "license": "MIT",
    "stars": null,
    "addedAt": "2026-12-20T00:00:00.000Z",
-   "repositoryUpdatedAt": null,
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/pipedrive",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/pipedrive",
    "icon": "assets/icons/pipedrive.svg",
    "screenshots": []
   },
@@ -774,10 +851,10 @@
     "subscriptions": []
    },
    "installCommand": "jason plugin install pushover",
-   "license": null,
+   "license": "MIT",
    "stars": null,
    "addedAt": "2026-12-20T00:00:00.000Z",
-   "repositoryUpdatedAt": null,
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
    "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/pushover",
    "icon": "assets/icons/pushover.svg",
@@ -793,7 +870,7 @@
    "name": "Reply",
    "description": "Jason's canonical provider operations, performed against a Reply account through the Reply CLI, which owns the credential and keeps it out of this package entirely.",
    "author": "reply-team",
-   "version": "0.20.1",
+   "version": "0.22.2",
    "kind": "provider",
    "sourceType": "official",
    "availability": "installable",
@@ -805,8 +882,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/reply",
-   "commit": "7b4b5898964e3f3283329c8b8ee5a901c4967305",
-   "digest": "sha256:60de4aba54afdbab2d7f6d20228d7964b6c5216e74141a6afbfc9816ff569630",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:d6f84aa2b405ef82805124f08b189378b9da5a1376379e2edb474fdb2004f5d2",
    "contracts": {
     "protocol": [
      1
@@ -862,9 +939,9 @@
    "license": "MIT",
    "stars": null,
    "addedAt": "2026-09-17T03:56:11.000Z",
-   "repositoryUpdatedAt": "2026-12-18T09:09:23Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/7b4b5898964e3f3283329c8b8ee5a901c4967305/plugins/reply",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/reply",
    "icon": "assets/icons/reply.svg",
    "screenshots": [
     {
@@ -919,10 +996,10 @@
     "subscriptions": []
    },
    "installCommand": "jason plugin install resend-email",
-   "license": null,
+   "license": "MIT",
    "stars": null,
    "addedAt": "2026-12-20T00:00:00.000Z",
-   "repositoryUpdatedAt": null,
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
    "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/resend-email",
    "icon": "assets/icons/resend-email.svg",
@@ -936,45 +1013,66 @@
   {
    "id": "salesforce",
    "name": "Salesforce",
-   "description": "Logs Jason's sends and replies as activities on the Salesforce lead or contact, through the Salesforce CLI that holds the sign-in.",
+   "description": "Logs a completed task on the Salesforce contact or lead for each message Jason sent, each reply and Jason's verdict on it, each bounce and each opt-out, through the sf CLI that holds the sign-in - facts and classification, never a reply's text. It changes no field a person set and deletes nothing, and creates a lead only for a message Jason sent, where you turn that on.",
    "author": "reply-team",
-   "version": null,
+   "version": "1.0.2",
    "kind": "subscriber",
    "sourceType": "official",
-   "availability": "coming-soon",
+   "availability": "installable",
    "category": "CRM",
    "tags": [
     "crm",
     "activities"
    ],
-   "repo": null,
-   "path": null,
-   "commit": null,
-   "digest": null,
-   "contracts": null,
+   "repo": "https://github.com/reply-team/jason-ai",
+   "path": "plugins/salesforce",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:66238c5b8311a37dbc855944a4a4d2cb733f7fc00c3214d67e0046411111c2a5",
+   "contracts": {
+    "protocol": [
+     1
+    ],
+    "operations": []
+   },
    "operations": [],
-   "capabilities": null,
-   "installCommand": null,
-   "license": null,
+   "capabilities": {
+    "http": [
+     "mydomainname.my.salesforce.com"
+    ],
+    "httpAnyGrantedHost": true,
+    "exec": [
+     "sf"
+    ],
+    "env": [],
+    "api": [
+     "read"
+    ],
+    "files": false,
+    "subscriptions": [
+     "message_sent_observed",
+     "provider_send_observed",
+     "message_bounce_observed",
+     "inbound_reply_observed",
+     "reply_classified",
+     "suppression_added"
+    ]
+   },
+   "installCommand": "jason plugin install salesforce",
+   "license": "MIT",
    "stars": null,
-   "addedAt": null,
-   "repositoryUpdatedAt": null,
-   "verificationStatus": null,
-   "url": null,
+   "addedAt": "2026-12-29T01:26:41.000Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
+   "verificationStatus": "verified",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/salesforce",
    "icon": "assets/icons/salesforce.svg",
-   "screenshots": [
-    {
-     "src": "assets/shots/salesforce-1.jpg",
-     "caption": "Sends and replies, logged as activities"
-    }
-   ]
+   "screenshots": []
   },
   {
    "id": "slack",
    "name": "Slack",
    "description": "Delivers Jason's notifications to a Slack channel - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": "1.0.0",
+   "version": "1.1.1",
    "kind": "notification",
    "sourceType": "official",
    "availability": "installable",
@@ -984,8 +1082,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/slack",
-   "commit": "7b4b5898964e3f3283329c8b8ee5a901c4967305",
-   "digest": "sha256:cba4bc14aa70fd27feceb24ebdb608149fe4648ff35fde4940927c2133e448c9",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:791486b2811342cec6fc48d116ee5961260889c2ef301c680154888381692813",
    "contracts": {
     "protocol": [
      1
@@ -1012,9 +1110,9 @@
    "license": "MIT",
    "stars": null,
    "addedAt": "2026-11-07T13:15:36.000Z",
-   "repositoryUpdatedAt": "2026-12-18T09:09:23Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/7b4b5898964e3f3283329c8b8ee5a901c4967305/plugins/slack",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/slack",
    "icon": "assets/icons/slack.svg",
    "screenshots": [
     {
@@ -1067,10 +1165,10 @@
     "subscriptions": []
    },
    "installCommand": "jason plugin install teams",
-   "license": null,
+   "license": "MIT",
    "stars": null,
    "addedAt": "2026-12-20T00:00:00.000Z",
-   "repositoryUpdatedAt": null,
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
    "url": "https://github.com/reply-team/jason-ai/tree/4aa22e920c500ffc7c93169e16c1e239a925da52/plugins/teams",
    "icon": "assets/icons/teams.svg",
@@ -1086,7 +1184,7 @@
    "name": "Telegram",
    "description": "Delivers Jason's notifications to a Telegram chat - the pointer the runtime composes, and nothing else.",
    "author": "reply-team",
-   "version": "1.0.0",
+   "version": "1.1.2",
    "kind": "notification",
    "sourceType": "official",
    "availability": "installable",
@@ -1097,8 +1195,8 @@
    ],
    "repo": "https://github.com/reply-team/jason-ai",
    "path": "plugins/telegram",
-   "commit": "7b4b5898964e3f3283329c8b8ee5a901c4967305",
-   "digest": "sha256:808fcbbd7cc58860ed128a6ed98d348ad2dbf1b6c11d5e89fcba6a12376cdaa9",
+   "commit": "cd816102d202916e63a21818930ed880018be4fc",
+   "digest": "sha256:3f8c360a54a8e55ce1dee883115cdfc9f8a85d43f7e9b7615af0c53291565a3e",
    "contracts": {
     "protocol": [
      1
@@ -1125,9 +1223,9 @@
    "license": "MIT",
    "stars": null,
    "addedAt": "2026-11-07T13:15:36.000Z",
-   "repositoryUpdatedAt": "2026-12-18T09:09:23Z",
+   "repositoryUpdatedAt": "2026-12-29T01:28:35Z",
    "verificationStatus": "verified",
-   "url": "https://github.com/reply-team/jason-ai/tree/7b4b5898964e3f3283329c8b8ee5a901c4967305/plugins/telegram",
+   "url": "https://github.com/reply-team/jason-ai/tree/cd816102d202916e63a21818930ed880018be4fc/plugins/telegram",
    "icon": "assets/icons/telegram.svg",
    "screenshots": [
     {
